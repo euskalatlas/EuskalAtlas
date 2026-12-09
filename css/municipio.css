@@ -1004,3 +1004,210 @@ body.texto-grande .bibliografia li{
     font-size:25px;
     line-height:1.6;
 }
+
+
+/* =========================================================
+   AJUSTES MÓVIL — FICHA DE MUNICIPIO
+   Solo presentación normal; escritorio y A+ se mantienen.
+========================================================= */
+
+@media (max-width:768px) {
+
+    body:not(.texto-grande) header {
+        padding:12px 12px 14px;
+    }
+
+    body:not(.texto-grande) .cabecera {
+        gap:8px;
+    }
+
+    body:not(.texto-grande) .izquierda {
+        gap:7px;
+    }
+
+    body:not(.texto-grande) .logo {
+        width:50px;
+        height:50px;
+    }
+
+    body:not(.texto-grande) .titulo h1 {
+        font-size:1.65rem;
+        line-height:1.12;
+        overflow-wrap:anywhere;
+    }
+
+    body:not(.texto-grande) .titulo p {
+        font-size:.9rem;
+        margin-top:3px;
+    }
+
+    body:not(.texto-grande) .volver {
+        gap:7px;
+        margin-top:7px;
+    }
+
+    body:not(.texto-grande) .volver a {
+        font-size:14px;
+        line-height:1.25;
+    }
+
+    /* CONTENIDO GENERAL */
+    body:not(.texto-grande) .contenido {
+        padding-left:14px;
+        padding-right:14px;
+        margin:8px auto 24px;
+    }
+
+    body:not(.texto-grande) .informacion {
+        display:flex;
+        flex-direction:column;
+        gap:18px;
+    }
+
+    body:not(.texto-grande) .bloque {
+        width:100%;
+        margin-top:8px;
+        margin-bottom:0;
+    }
+
+    /* TARJETAS DE RESUMEN */
+    body:not(.texto-grande) .resumen {
+        display:grid;
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:9px;
+        width:100%;
+        max-width:100%;
+        margin:0 auto;
+    }
+
+    body:not(.texto-grande) .tarjeta {
+        width:100%;
+        max-width:none;
+        min-width:0;
+        box-sizing:border-box;
+        gap:7px;
+        padding:9px 7px;
+        border-radius:12px;
+    }
+
+    body:not(.texto-grande) .icono-tarjeta {
+        width:32px;
+        height:32px;
+    }
+
+    body:not(.texto-grande) .tarjeta img {
+        width:36px;
+        height:36px;
+    }
+
+    body:not(.texto-grande) .numero {
+        font-size:1.5rem;
+        line-height:1;
+    }
+
+    body:not(.texto-grande) .texto {
+        margin-top:3px;
+        font-size:12px;
+        line-height:1.2;
+    }
+
+    /* TÍTULOS DE SECCIÓN */
+    body:not(.texto-grande) .bloque h3 {
+        display:block;
+        font-size:18px;
+        line-height:1.2;
+        font-weight:600;
+        margin-top:17px;
+        margin-bottom:9px;
+        padding-bottom:6px;
+        border-bottom:2px solid #1b4332;
+    }
+
+    body:not(.texto-grande) .bloque h3::after {
+        content:none;
+    }
+
+    body:not(.texto-grande) .bloque > p {
+        font-size:14px;
+        line-height:1.45;
+        margin-top:0;
+        margin-bottom:12px;
+    }
+
+    /* SUBCATEGORÍAS MITOLÓGICAS */
+    body:not(.texto-grande) .categoria-numenes {
+        margin-top:13px;
+    }
+
+    body:not(.texto-grande) .categoria-numenes h4 {
+        font-size:13px;
+        line-height:1.3;
+        font-weight:600;
+        letter-spacing:.15px;
+        text-align:left;
+        margin:0 0 8px;
+        padding-bottom:5px;
+    }
+
+    /* ETIQUETAS DE SERES MITOLÓGICOS */
+    body:not(.texto-grande) .lista-numenes {
+        gap:6px;
+        margin-bottom:12px;
+    }
+
+    body:not(.texto-grande) .numen {
+        font-size:12px;
+        line-height:1.2;
+        padding:6px 9px;
+        border-radius:16px;
+        max-width:100%;
+        box-sizing:border-box;
+    }
+
+    /* BIBLIOGRAFÍA */
+    body:not(.texto-grande) .bibliografia {
+        padding-left:18px;
+    }
+
+    body:not(.texto-grande) .bibliografia li {
+        font-size:14px;
+        line-height:1.45;
+        margin-bottom:7px;
+    }
+
+    /* MENSAJE SIN DATOS */
+    body:not(.texto-grande) .sin-datos {
+        padding:13px;
+        margin-bottom:16px;
+    }
+
+    body:not(.texto-grande) .sin-datos h3 {
+        font-size:18px;
+    }
+
+    body:not(.texto-grande) .sin-datos p {
+        font-size:14px;
+        line-height:1.45;
+    }
+
+    /* PIE DE PÁGINA */
+    body:not(.texto-grande) footer {
+        margin-top:28px;
+        padding:22px 14px;
+    }
+
+    body:not(.texto-grande) .footerContenido h3 {
+        font-size:1.45rem;
+    }
+
+    body:not(.texto-grande) .footerContenido p,
+    body:not(.texto-grande) .footerContenido a {
+        font-size:13px;
+        line-height:1.45;
+    }
+
+    body:not(.texto-grande) .footerLinks {
+        gap:12px;
+        margin:13px 0 10px;
+    }
+}
