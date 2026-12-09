@@ -53,8 +53,8 @@ const textos = {
         textoGrandeDesactivado: "Texto grande desactivado",
 
 
-        seleccionarTodas: "Seleccionar todas",
-        deseleccionarTodas: "Deseleccionar todas",
+        seleccionarTodas: "Seleccionar todo",
+        deseleccionarTodas: "Deseleccionar todo",
         aceptar: "Aceptar",
 
         copyright: "© 2026 Euskal Atlas. Todos los derechos reservados.",

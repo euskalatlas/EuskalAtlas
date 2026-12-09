@@ -132,7 +132,13 @@ Promise.all([
 
 ]).then(([euskadi, iparralde, navarra]) => {
 
-    euskadi.features.push(...iparralde.features);
+    // Iparralde corresponde al departamento francés 64 (Pyrénées-Atlantiques).
+    // Evita incorporar municipios homónimos de otros departamentos.
+    const municipiosIparralde = iparralde.features.filter(feature =>
+        String(feature.properties?.ud_kodea || "").startsWith("64")
+    );
+
+    euskadi.features.push(...municipiosIparralde);
     euskadi.features.push(...navarra.features);
 
     geojsonMunicipios = euskadi;

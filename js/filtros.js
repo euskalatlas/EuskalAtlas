@@ -275,8 +275,7 @@ if(
             // ==========================
 
             if(
-                r.provincia &&
-        !provinciasSeleccionadas.includes(r.provincia)
+                !provinciasSeleccionadas.includes(r.provincia)
             ){
                 return false;
             }
@@ -325,8 +324,7 @@ function aplicarFiltrosSinNumenes(registros){
 
         // Provincia
         if(
-             r.provincia &&
-    !provinciasSeleccionadas.includes(r.provincia)
+            !provinciasSeleccionadas.includes(r.provincia)
         ){
             return false;
         }
