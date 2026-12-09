@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="eu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EuskalAtlasen egutegia: euskal kultur ondarearekin lotutako ekitaldi eta datak.">
+  <title>Egutegia | EuskalAtlas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+  <style>
+    .egutegiaPagina{max-width:1100px;width:calc(100% - 36px);margin:38px auto 70px;background:#fff;border:1px solid #e2ded6;border-radius:18px;padding:28px;box-shadow:0 8px 24px rgba(0,0,0,.05)}
+    .egutegiaPagina h2{font-family:Cinzel,serif;color:#1b4332;margin:0 0 8px}.egutegiaPagina .intro{color:#777;margin:0 0 24px}.egutegiaLista{display:grid;gap:12px}.egutegiaVacioPagina,.egutegiaItem{padding:18px;border:1px solid #e6e2da;border-radius:12px;background:#faf9f6}.egutegiaItem h3{margin:0 0 6px;color:#1b4332}.egutegiaItem p{margin:4px 0}.egutegiaAtzera{display:inline-block;margin-top:24px;color:#1b4332;font-weight:700}
+    @media(max-width:600px){.egutegiaPagina{padding:19px;margin:22px auto 40px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="cabecera">
+    <div class="izquierda"><a href="index.html"><img src="imagenes/logo.webp" class="logo" alt="EuskalAtlas"></a><div class="titulo"><h1>EUSKAL ATLAS</h1><p data-i18n="subtitulo">Euskal kultur ondarearen atlas digitala</p></div></div>
+    <div class="selectorIdiomas" aria-label="Language"><button type="button" id="btnEU" onclick="cambiarIdioma('eu')">EU</button><span>|</span><button type="button" id="btnES" onclick="cambiarIdioma('es')">ES</button><span>|</span><button type="button" id="btnEN" onclick="cambiarIdioma('en')">EN</button><span>|</span><button type="button" id="btnFR" onclick="cambiarIdioma('fr')">FR</button></div>
+  </div>
+  <nav class="navegacionPrincipal"><a href="index.html#mapa" data-i18n="navAtlas">Atlas</a><a href="egutegia.html" class="activo" data-i18n="navEgutegia">Egutegia</a><a href="index.html#sobreProyecto" data-i18n="navProyecto">Guri buruz</a></nav>
+</header>
+<main class="egutegiaPagina">
+  <h2 data-i18n="egutegiaTitulo">Egutegia</h2>
+  <p class="intro" data-i18n="egutegiaSubtitulo">Próximas fechas</p>
+  <div id="egutegiaOsoa" class="egutegiaLista" aria-live="polite"><p class="egutegiaVacioPagina" data-i18n="egutegiaSinFechas">Oraindik ez dago dokumentatutako datarik.</p></div>
+  <a class="egutegiaAtzera" href="index.html#mapa" data-i18n="volverMapa">Atlasera itzuli</a>
+</main>
+<footer><div class="footerContenido"><img src="imagenes/logo.webp" class="footerLogo" alt="EuskalAtlas"><h3>EUSKAL ATLAS</h3><p>euskalatlas@gmail.com</p><p><a href="https://www.instagram.com/euskalatlas/" target="_blank" rel="noopener noreferrer">Instagram · @euskalatlas</a></p></div></footer>
+<script src="js/idioma.js"></script>
+<script>
+(async function(){const box=document.getElementById('egutegiaOsoa');const lang=()=>window.idioma||document.documentElement.lang||'eu';const empty={eu:'Oraindik ez dago dokumentatutako datarik.',es:'Todavía no hay fechas documentadas.',en:'There are no documented dates yet.',fr:'Aucune date n’est encore documentée.'};try{const r=await fetch('datos/egutegia.json',{cache:'no-cache'});if(!r.ok)throw new Error(r.status);const raw=(await r.text()).trim();const data=raw?JSON.parse(raw):[];const events=Array.isArray(data)?data:(Array.isArray(data.eventos)?data.eventos:[]);box.replaceChildren();if(!events.length){const p=document.createElement('p');p.className='egutegiaVacioPagina';p.textContent=empty[lang()]||empty.eu;box.appendChild(p);return;}events.forEach(e=>{const a=document.createElement('article');a.className='egutegiaItem';const h=document.createElement('h3');h.textContent=e.titulo||e.nombre||e.evento||'Ekitaldia';a.appendChild(h);const p=document.createElement('p');p.textContent=[e.fecha,e.municipio||e.herria,e.descripcion].filter(Boolean).join(' · ');if(p.textContent)a.appendChild(p);box.appendChild(a);});}catch(err){console.warn('Egutegia ezin izan da kargatu',err);box.textContent=empty[lang()]||empty.eu;}})();
+</script>
+</body>
+</html>

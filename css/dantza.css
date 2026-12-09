@@ -1,0 +1,6 @@
+.contenidoDantza{width:min(1120px,calc(100% - 32px));margin:34px auto 60px;min-height:45vh}
+.dantzaEstado,.dantzaVacio{padding:18px 20px;border:1px solid #e6e0d6;border-radius:12px;background:#fff;color:#5f625e;line-height:1.6}
+.dantzaFicha{background:#fff;border:1px solid #e6e0d6;border-radius:16px;padding:26px;box-shadow:0 5px 18px rgba(30,55,43,.05)}
+.dantzaFicha h2{font:600 1.8rem Cinzel,serif;color:#1b4332;margin:0 0 18px}
+.dantzaCampo{padding:12px 0;border-bottom:1px solid #eee9e1}.dantzaCampo:last-child{border-bottom:0}.dantzaCampo strong{display:block;color:#1b4332;margin-bottom:4px}
+@media(max-width:650px){.contenidoDantza{width:calc(100% - 22px);margin:20px auto}.dantzaFicha{padding:18px}.dantzaFicha h2{font-size:1.4rem}}

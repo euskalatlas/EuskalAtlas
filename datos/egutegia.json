@@ -1,0 +1,1197 @@
+{
+  "eventos": [
+    {
+      "titulo": "Santa Ageda / Agate Deuna",
+      "dia": "4",
+      "dia_inicio": 4,
+      "dia_fin": 4,
+      "meses": [
+        2
+      ],
+      "tipo_fecha": "Fecha fija anual",
+      "territorio": "Euskal Herria",
+      "municipio": "Varias localidades"
+    },
+    {
+      "titulo": "Zortziko de Altsasu – Santa Águeda",
+      "dia": "5–9",
+      "dia_inicio": 5,
+      "dia_fin": 9,
+      "meses": [
+        2
+      ],
+      "tipo_fecha": "Periodo anual",
+      "territorio": "Navarra",
+      "municipio": "Altsasu / Alsasua"
+    },
+    {
+      "titulo": "Maskaradak de Zuberoa",
+      "dia": "Domingos",
+      "dia_inicio": null,
+      "dia_fin": null,
+      "meses": [
+        2,
+        3,
+        4
+      ],
+      "tipo_fecha": "Periodo anual",
+      "territorio": "Zuberoa",
+      "municipio": "Varias localidades de Zuberoa"
+    },
+    {
+      "titulo": "Kaskarotak – Carnaval",
+      "dia": "Domingo de Carnaval",
+      "dia_inicio": null,
+      "dia_fin": null,
+      "meses": [
+        2,
+        3
+      ],
+      "tipo_fecha": "Fecha variable anual",
+      "territorio": "Lapurdi",
+      "municipio": "Uztaritze / Ustaritz"
+    },
+    {
+      "titulo": "Kaskarotak – Carnaval",
+      "dia": "Domingo de Carnaval",
+      "dia_inicio": null,
+      "dia_fin": null,
+      "meses": [
+        2,
+        3
+      ],
+      "tipo_fecha": "Fecha variable anual",
+      "territorio": "Lapurdi",
+      "municipio": "Hazparne / Hasparren"
+    },
+    {
+      "titulo": "Kaskarotak – Carnaval",
+      "dia": "Domingo de Carnaval",
+      "dia_inicio": null,
+      "dia_fin": null,
+      "meses": [
+        2,
+        3
+      ],
+      "tipo_fecha": "Fecha variable anual",
+      "territorio": "Lapurdi",
+      "municipio": "Ezpeleta / Espelette"
+    },
+    {
+      "titulo": "Talai-dantza – Carnaval",
+      "dia": "Domingo de Carnaval",
+      "dia_inicio": null,
+      "dia_fin": null,
+      "meses": [
+        2,
+        3
+      ],
+      "tipo_fecha": "Fecha variable anual",
+      "territorio": "Gipuzkoa",
+      "municipio": "Amezketa"
+    },
+    {
+      "titulo": "Txantxo-dantza – Carnaval",
+      "dia": "Domingo de Carnaval",
+      "dia_inicio": null,
+      "dia_fin": null,
+      "meses": [
+        2,
+        3
+      ],
+      "tipo_fecha": "Fecha variable anual",
+      "territorio": "Gipuzkoa",
+      "municipio": "Abaltzisketa"
+    },
+    {
+      "titulo": "Zahagi-dantza – Carnaval",
+      "dia": "Domingo de Carnaval",
+      "dia_inicio": null,
+      "dia_fin": null,
+      "meses": [
+        2,
+        3
+      ],
+      "tipo_fecha": "Fecha variable anual",
+      "territorio": "Bizkaia",
+      "municipio": "Markina-Xemein"
+    },
+    {
+      "titulo": "Sorgin-dantza – Carnaval",
+      "dia": "Domingo de Carnaval",
+      "dia_inicio": null,
+      "dia_fin": null,
+      "meses": [
+        2,
+        3
+      ],
+      "tipo_fecha": "Fecha variable anual",
+      "territorio": "Gipuzkoa",
+      "municipio": "Antzuola"
+    },
+    {
+      "titulo": "Zortziko – Carnaval",
+      "dia": "Martes de Carnaval",
+      "dia_inicio": null,
+      "dia_fin": null,
+      "meses": [
+        2,
+        3
+      ],
+      "tipo_fecha": "Fecha variable anual",
+      "territorio": "Navarra",
+      "municipio": "Lantz"
+    },
+    {
+      "titulo": "Sagar-dantza – Carnaval",
+      "dia": "Martes de Carnaval",
+      "dia_inicio": null,
+      "dia_fin": null,
+      "meses": [
+        2,
+        3
+      ],
+      "tipo_fecha": "Fecha variable anual",
+      "territorio": "Navarra",
+      "municipio": "Arizkun (Baztan)"
+    },
+    {
+      "titulo": "Momotxorroak – Carnaval",
+      "dia": "Martes de Carnaval",
+      "dia_inicio": null,
+      "dia_fin": null,
+      "meses": [
+        2,
+        3
+      ],
+      "tipo_fecha": "Fecha variable anual",
+      "territorio": "Navarra",
+      "municipio": "Altsasu / Alsasua"
+    },
+    {
+      "titulo": "Bolantak – Domingo de Pascua",
+      "dia": "Domingo de Pascua",
+      "dia_inicio": null,
+      "dia_fin": null,
+      "meses": [
+        3,
+        4
+      ],
+      "tipo_fecha": "Fecha variable anual",
+      "territorio": "Navarra",
+      "municipio": "Luzaide / Valcarlos"
+    },
+    {
+      "titulo": "Kabalkadak",
+      "dia": "Fechas variables",
+      "dia_inicio": null,
+      "dia_fin": null,
+      "meses": [],
+      "tipo_fecha": "Fecha variable anual",
+      "territorio": "Baja Navarra",
+      "municipio": "Uharte-Garazi / Saint-Jean-Pied-de-Port"
+    },
+    {
+      "titulo": "Kabalkadak",
+      "dia": "Fechas variables",
+      "dia_inicio": null,
+      "dia_fin": null,
+      "meses": [],
+      "tipo_fecha": "Fecha variable anual",
+      "territorio": "Baja Navarra",
+      "municipio": "Lasa / Lasse"
+    },
+    {
+      "titulo": "Kabalkadak",
+      "dia": "Fechas variables",
+      "dia_inicio": null,
+      "dia_fin": null,
+      "meses": [],
+      "tipo_fecha": "Fecha variable anual",
+      "territorio": "Baja Navarra",
+      "municipio": "Izpura / Ispoure"
+    },
+    {
+      "titulo": "Kabalkadak",
+      "dia": "Fechas variables",
+      "dia_inicio": null,
+      "dia_fin": null,
+      "meses": [],
+      "tipo_fecha": "Fecha variable anual",
+      "territorio": "Baja Navarra",
+      "municipio": "Arnegi / Arnéguy"
+    },
+    {
+      "titulo": "Ezpata-dantza – Santa Cruz",
+      "dia": "3",
+      "dia_inicio": 3,
+      "dia_fin": 3,
+      "meses": [
+        5
+      ],
+      "tipo_fecha": "Fecha fija anual",
+      "territorio": "Gipuzkoa",
+      "municipio": "Legazpi"
+    },
+    {
+      "titulo": "Dantzari-dantza y erregelak – San Trokaz",
+      "dia": "15",
+      "dia_inicio": 15,
+      "dia_fin": 15,
+      "meses": [
+        5
+      ],
+      "tipo_fecha": "Fecha fija anual",
+      "territorio": "Bizkaia",
+      "municipio": "Abadiño"
+    },
+    {
+      "titulo": "Ezpata-dantza – Ascensión",
+      "dia": "Día de la Ascensión",
+      "dia_inicio": null,
+      "dia_fin": null,
+      "meses": [
+        5
+      ],
+      "tipo_fecha": "Fecha variable anual",
+      "territorio": "Gipuzkoa",
+      "municipio": "Beasain (San Martín de Loinaz)"
+    },
+    {
+      "titulo": "Corpus Christi / Besta Berri",
+      "dia": "Jueves de Corpus o fecha local",
+      "dia_inicio": null,
+      "dia_fin": null,
+      "meses": [
+        5,
+        6
+      ],
+      "tipo_fecha": "Fecha variable anual",
+      "territorio": "Gipuzkoa",
+      "municipio": "Oñati"
+    },
+    {
+      "titulo": "Besta Berri – Corpus Christi",
+      "dia": "Jueves de Corpus o domingo local",
+      "dia_inicio": null,
+      "dia_fin": null,
+      "meses": [
+        5,
+        6
+      ],
+      "tipo_fecha": "Fecha variable anual",
+      "territorio": "Lapurdi",
+      "municipio": "Heleta / Hélette"
+    },
+    {
+      "titulo": "Besta Berri – Corpus Christi",
+      "dia": "Jueves de Corpus o domingo local",
+      "dia_inicio": null,
+      "dia_fin": null,
+      "meses": [
+        5,
+        6
+      ],
+      "tipo_fecha": "Fecha variable anual",
+      "territorio": "Lapurdi",
+      "municipio": "Lekorne / Mendionde"
+    },
+    {
+      "titulo": "Besta Berri – Corpus Christi",
+      "dia": "Jueves de Corpus o domingo local",
+      "dia_inicio": null,
+      "dia_fin": null,
+      "meses": [
+        5,
+        6
+      ],
+      "tipo_fecha": "Fecha variable anual",
+      "territorio": "Lapurdi",
+      "municipio": "Itsasu / Itxassou"
+    },
+    {
+      "titulo": "Besta Berri – Corpus Christi",
+      "dia": "Jueves de Corpus o domingo local",
+      "dia_inicio": null,
+      "dia_fin": null,
+      "meses": [
+        5,
+        6
+      ],
+      "tipo_fecha": "Fecha variable anual",
+      "territorio": "Baja Navarra",
+      "municipio": "Armendaritze / Armendarits"
+    },
+    {
+      "titulo": "Besta Berri – Corpus Christi",
+      "dia": "Jueves de Corpus o domingo local",
+      "dia_inicio": null,
+      "dia_fin": null,
+      "meses": [
+        5,
+        6
+      ],
+      "tipo_fecha": "Fecha variable anual",
+      "territorio": "Baja Navarra",
+      "municipio": "Iholdi / Iholdy"
+    },
+    {
+      "titulo": "Solsticio de verano",
+      "dia": "Alrededor del 20–21",
+      "dia_inicio": null,
+      "dia_fin": null,
+      "meses": [
+        6
+      ],
+      "tipo_fecha": "Fecha astronómica variable",
+      "territorio": "Euskal Herria",
+      "municipio": "Ámbito general"
+    },
+    {
+      "titulo": "San Juan – hogueras y ritos",
+      "dia": "23",
+      "dia_inicio": 23,
+      "dia_fin": 23,
+      "meses": [
+        6
+      ],
+      "tipo_fecha": "Fecha fija anual",
+      "territorio": "Euskal Herria",
+      "municipio": "Varias localidades"
+    },
+    {
+      "titulo": "Gizon-dantza – víspera de San Juan",
+      "dia": "23",
+      "dia_inicio": 23,
+      "dia_fin": 23,
+      "meses": [
+        6
+      ],
+      "tipo_fecha": "Fecha fija anual",
+      "territorio": "Gipuzkoa",
+      "municipio": "Donostia / San Sebastián"
+    },
+    {
+      "titulo": "Gizon-dantza – víspera de San Juan",
+      "dia": "23",
+      "dia_inicio": 23,
+      "dia_fin": 23,
+      "meses": [
+        6
+      ],
+      "tipo_fecha": "Fecha fija anual",
+      "territorio": "Gipuzkoa",
+      "municipio": "Zarautz"
+    },
+    {
+      "titulo": "Gizon-dantza – víspera de San Juan",
+      "dia": "23",
+      "dia_inicio": 23,
+      "dia_fin": 23,
+      "meses": [
+        6
+      ],
+      "tipo_fecha": "Fecha fija anual",
+      "territorio": "Gipuzkoa",
+      "municipio": "Irun"
+    },
+    {
+      "titulo": "San Juanen kantaita",
+      "dia": "23",
+      "dia_inicio": 23,
+      "dia_fin": 23,
+      "meses": [
+        6
+      ],
+      "tipo_fecha": "Fecha fija anual",
+      "territorio": "Navarra",
+      "municipio": "Urdiain"
+    },
+    {
+      "titulo": "San Juan – Bordon-dantza",
+      "dia": "24",
+      "dia_inicio": 24,
+      "dia_fin": 24,
+      "meses": [
+        6
+      ],
+      "tipo_fecha": "Fecha fija anual",
+      "territorio": "Gipuzkoa",
+      "municipio": "Tolosa"
+    },
+    {
+      "titulo": "San Juan – danzas",
+      "dia": "24",
+      "dia_inicio": 24,
+      "dia_fin": 24,
+      "meses": [
+        6
+      ],
+      "tipo_fecha": "Fecha fija anual",
+      "territorio": "Álava",
+      "municipio": "Laguardia"
+    },
+    {
+      "titulo": "San Juan – Mutil-dantzak",
+      "dia": "24",
+      "dia_inicio": 24,
+      "dia_fin": 24,
+      "meses": [
+        6
+      ],
+      "tipo_fecha": "Fecha fija anual",
+      "territorio": "Navarra",
+      "municipio": "Arizkun (Baztan)"
+    },
+    {
+      "titulo": "San Juan – Axeri-dantza",
+      "dia": "24",
+      "dia_inicio": 24,
+      "dia_fin": 24,
+      "meses": [
+        6
+      ],
+      "tipo_fecha": "Fecha fija anual",
+      "territorio": "Gipuzkoa",
+      "municipio": "Andoain"
+    },
+    {
+      "titulo": "Paloteado de San Juan",
+      "dia": "Viernes y sábado más próximos al   24",
+      "dia_inicio": null,
+      "dia_fin": null,
+      "meses": [
+        6
+      ],
+      "tipo_fecha": "Fecha variable anual",
+      "territorio": "Navarra",
+      "municipio": "Tudela"
+    },
+    {
+      "titulo": "Ingurutxo – víspera de San Juan",
+      "dia": "23",
+      "dia_inicio": 23,
+      "dia_fin": 23,
+      "meses": [
+        6
+      ],
+      "tipo_fecha": "Fecha fija anual",
+      "territorio": "Navarra",
+      "municipio": "Leitza"
+    },
+    {
+      "titulo": "San Juan – Zortziko",
+      "dia": "24",
+      "dia_inicio": 24,
+      "dia_fin": 24,
+      "meses": [
+        6
+      ],
+      "tipo_fecha": "Fecha fija anual",
+      "territorio": "Navarra",
+      "municipio": "Altsasu / Alsasua"
+    },
+    {
+      "titulo": "San Pedro – Dantzari-dantza y erregelak",
+      "dia": "29",
+      "dia_inicio": 29,
+      "dia_fin": 29,
+      "meses": [
+        6
+      ],
+      "tipo_fecha": "Fecha fija anual",
+      "territorio": "Bizkaia",
+      "municipio": "Berriz"
+    },
+    {
+      "titulo": "San Pedro – Kaxarranka y aurresku",
+      "dia": "29",
+      "dia_inicio": 29,
+      "dia_fin": 29,
+      "meses": [
+        6
+      ],
+      "tipo_fecha": "Fecha fija anual",
+      "territorio": "Bizkaia",
+      "municipio": "Lekeitio"
+    },
+    {
+      "titulo": "San Pedro – Trapatán",
+      "dia": "29",
+      "dia_inicio": 29,
+      "dia_fin": 29,
+      "meses": [
+        6
+      ],
+      "tipo_fecha": "Fecha fija anual",
+      "territorio": "Navarra",
+      "municipio": "Doneztebe / Santesteban"
+    },
+    {
+      "titulo": "Kabalkadak",
+      "dia": "Fecha local variable",
+      "dia_inicio": null,
+      "dia_fin": null,
+      "meses": [
+        7
+      ],
+      "tipo_fecha": "Fecha variable anual",
+      "territorio": "Baja Navarra",
+      "municipio": "Localidades de Baja Navarra"
+    },
+    {
+      "titulo": "Ezpata-dantza – Santa Isabel",
+      "dia": "2",
+      "dia_inicio": 2,
+      "dia_fin": 2,
+      "meses": [
+        7
+      ],
+      "tipo_fecha": "Fecha fija anual",
+      "territorio": "Gipuzkoa",
+      "municipio": "Zumarraga (La Antigua)"
+    },
+    {
+      "titulo": "Aurresku",
+      "dia": "4",
+      "dia_inicio": 4,
+      "dia_fin": 4,
+      "meses": [
+        7
+      ],
+      "tipo_fecha": "Fecha fija anual",
+      "territorio": "Álava",
+      "municipio": "Hermua-Larrea"
+    },
+    {
+      "titulo": "Ezpata-dantza – San Fermín",
+      "dia": "7",
+      "dia_inicio": 7,
+      "dia_fin": 7,
+      "meses": [
+        7
+      ],
+      "tipo_fecha": "Fecha fija anual",
+      "territorio": "Navarra",
+      "municipio": "Lesaka"
+    },
+    {
+      "titulo": "Danzas de El Carmen",
+      "dia": "16",
+      "dia_inicio": 16,
+      "dia_fin": 16,
+      "meses": [
+        7
+      ],
+      "tipo_fecha": "Fecha fija anual",
+      "territorio": "Gipuzkoa",
+      "municipio": "Añorga (Donostia)"
+    },
+    {
+      "titulo": "Alarde del Moro y danzas de troqueo",
+      "dia": "Tercer sábado",
+      "dia_inicio": null,
+      "dia_fin": null,
+      "meses": [
+        7
+      ],
+      "tipo_fecha": "Fecha variable anual",
+      "territorio": "Gipuzkoa",
+      "municipio": "Antzuola"
+    },
+    {
+      "titulo": "Esku-dantza de santaneros",
+      "dia": "26",
+      "dia_inicio": 26,
+      "dia_fin": 26,
+      "meses": [
+        7
+      ],
+      "tipo_fecha": "Fecha fija anual",
+      "territorio": "Gipuzkoa",
+      "municipio": "Ordizia"
+    },
+    {
+      "titulo": "Bordon-dantza y makil-dantzak – San Esteban",
+      "dia": "3",
+      "dia_inicio": 3,
+      "dia_fin": 3,
+      "meses": [
+        8
+      ],
+      "tipo_fecha": "Fecha fija anual",
+      "territorio": "Navarra",
+      "municipio": "Bera / Vera de Bidasoa"
+    },
+    {
+      "titulo": "Danza de arcos – Virgen Blanca",
+      "dia": "5",
+      "dia_inicio": 5,
+      "dia_fin": 5,
+      "meses": [
+        8
+      ],
+      "tipo_fecha": "Fecha fija anual",
+      "territorio": "Bizkaia",
+      "municipio": "Lanestosa"
+    },
+    {
+      "titulo": "Zortziko – Virgen Blanca",
+      "dia": "5",
+      "dia_inicio": 5,
+      "dia_fin": 5,
+      "meses": [
+        8
+      ],
+      "tipo_fecha": "Fecha fija anual",
+      "territorio": "Álava",
+      "municipio": "Vitoria-Gasteiz"
+    },
+    {
+      "titulo": "Danzas de San Lorenzo",
+      "dia": "10",
+      "dia_inicio": 10,
+      "dia_fin": 10,
+      "meses": [
+        8
+      ],
+      "tipo_fecha": "Fecha fija anual",
+      "territorio": "Navarra",
+      "municipio": "Pamplona / Iruñea"
+    },
+    {
+      "titulo": "Danzas de San Juan",
+      "dia": "10",
+      "dia_inicio": 10,
+      "dia_fin": 10,
+      "meses": [
+        8
+      ],
+      "tipo_fecha": "Fecha fija anual",
+      "territorio": "Gipuzkoa",
+      "municipio": "Berastegi"
+    },
+    {
+      "titulo": "Ezpata-dantza e ingurutxo – San Tiburcio",
+      "dia": "11",
+      "dia_inicio": 11,
+      "dia_fin": 11,
+      "meses": [
+        8
+      ],
+      "tipo_fecha": "Fecha fija anual",
+      "territorio": "Navarra",
+      "municipio": "Leitza"
+    },
+    {
+      "titulo": "Ingurutxo de Leitza – fiestas",
+      "dia": "11–15",
+      "dia_inicio": 11,
+      "dia_fin": 15,
+      "meses": [
+        8
+      ],
+      "tipo_fecha": "Periodo anual",
+      "territorio": "Navarra",
+      "municipio": "Leitza"
+    },
+    {
+      "titulo": "Ezpata-dantza y aurresku – Andra Mari",
+      "dia": "15",
+      "dia_inicio": 15,
+      "dia_fin": 15,
+      "meses": [
+        8
+      ],
+      "tipo_fecha": "Fecha fija anual",
+      "territorio": "Bizkaia",
+      "municipio": "Begoña (Bilbao)"
+    },
+    {
+      "titulo": "Danza de San Roque",
+      "dia": "16",
+      "dia_inicio": 16,
+      "dia_fin": 16,
+      "meses": [
+        8
+      ],
+      "tipo_fecha": "Fecha fija anual",
+      "territorio": "Gipuzkoa",
+      "municipio": "Deba"
+    },
+    {
+      "titulo": "Soka-dantza – San Bartolomé",
+      "dia": "24",
+      "dia_inicio": 24,
+      "dia_fin": 24,
+      "meses": [
+        8
+      ],
+      "tipo_fecha": "Fecha fija anual",
+      "territorio": "Gipuzkoa",
+      "municipio": "Elgoibar"
+    },
+    {
+      "titulo": "Ingurutxo de Leitza – fin de semana previo a fiestas",
+      "dia": "Primer fin de semana",
+      "dia_inicio": null,
+      "dia_fin": null,
+      "meses": [
+        8
+      ],
+      "tipo_fecha": "Fecha variable anual",
+      "territorio": "Navarra",
+      "municipio": "Leitza"
+    },
+    {
+      "titulo": "Danzas de Agramonteses y Beaumonteses",
+      "dia": "29",
+      "dia_inicio": 29,
+      "dia_fin": 29,
+      "meses": [
+        9
+      ],
+      "tipo_fecha": "Fecha fija anual",
+      "territorio": "Navarra",
+      "municipio": "Aoiz / Agoitz"
+    },
+    {
+      "titulo": "Dantzari-dantza – Andra Mari",
+      "dia": "8",
+      "dia_inicio": 8,
+      "dia_fin": 8,
+      "meses": [
+        9
+      ],
+      "tipo_fecha": "Fecha fija anual",
+      "territorio": "Bizkaia",
+      "municipio": "Izurtza"
+    },
+    {
+      "titulo": "Danzas de Nuestra Señora de Muskilda",
+      "dia": "8",
+      "dia_inicio": 8,
+      "dia_fin": 8,
+      "meses": [
+        9
+      ],
+      "tipo_fecha": "Fecha fija anual",
+      "territorio": "Navarra",
+      "municipio": "Otsagabia / Ochagavía"
+    },
+    {
+      "titulo": "Danzas de Nuestra Señora de Arrate",
+      "dia": "8",
+      "dia_inicio": 8,
+      "dia_fin": 8,
+      "meses": [
+        9
+      ],
+      "tipo_fecha": "Fecha fija anual",
+      "territorio": "Gipuzkoa",
+      "municipio": "Eibar"
+    },
+    {
+      "titulo": "Dantzari-dantza – San Miguel",
+      "dia": "29",
+      "dia_inicio": 29,
+      "dia_fin": 29,
+      "meses": [
+        9
+      ],
+      "tipo_fecha": "Fecha fija anual",
+      "territorio": "Bizkaia",
+      "municipio": "Iurreta"
+    },
+    {
+      "titulo": "Ezpata-dantza – San Miguel",
+      "dia": "29",
+      "dia_inicio": 29,
+      "dia_fin": 29,
+      "meses": [
+        9
+      ],
+      "tipo_fecha": "Fecha fija anual",
+      "territorio": "Bizkaia",
+      "municipio": "Markina-Xemein"
+    },
+    {
+      "titulo": "Paloteado – San Miguel",
+      "dia": "29",
+      "dia_inicio": 29,
+      "dia_fin": 29,
+      "meses": [
+        9
+      ],
+      "tipo_fecha": "Fecha fija anual",
+      "territorio": "Navarra",
+      "municipio": "Cortes"
+    },
+    {
+      "titulo": "Ezpata-dantza de Aldapako San Fermín",
+      "dia": "Último fin de semana",
+      "dia_inicio": null,
+      "dia_fin": null,
+      "meses": [
+        9
+      ],
+      "tipo_fecha": "Fecha variable anual",
+      "territorio": "Navarra",
+      "municipio": "Pamplona / Iruñea"
+    },
+    {
+      "titulo": "Bandera-dantza – San Miguel",
+      "dia": "29",
+      "dia_inicio": 29,
+      "dia_fin": 29,
+      "meses": [
+        9
+      ],
+      "tipo_fecha": "Fecha fija anual",
+      "territorio": "Navarra",
+      "municipio": "Igantzi"
+    },
+    {
+      "titulo": "Aurresku de los Errebonbilloak",
+      "dia": "Primer domingo",
+      "dia_inicio": null,
+      "dia_fin": null,
+      "meses": [
+        10
+      ],
+      "tipo_fecha": "Fecha variable anual",
+      "territorio": "Bizkaia",
+      "municipio": "Elorrio"
+    },
+    {
+      "titulo": "Ingurutxo",
+      "dia": "Primer domingo",
+      "dia_inicio": null,
+      "dia_fin": null,
+      "meses": [
+        10
+      ],
+      "tipo_fecha": "Fecha variable anual",
+      "territorio": "Gipuzkoa",
+      "municipio": "Amezketa"
+    },
+    {
+      "titulo": "Gorulariak",
+      "dia": "Primer domingo",
+      "dia_inicio": null,
+      "dia_fin": null,
+      "meses": [
+        10
+      ],
+      "tipo_fecha": "Fecha variable anual",
+      "territorio": "Bizkaia",
+      "municipio": "Iurreta"
+    },
+    {
+      "titulo": "Ingurutxo – Aurrera Elkartea",
+      "dia": "Primer sábado",
+      "dia_inicio": null,
+      "dia_fin": null,
+      "meses": [
+        10
+      ],
+      "tipo_fecha": "Fecha variable anual",
+      "territorio": "Navarra",
+      "municipio": "Leitza"
+    },
+    {
+      "titulo": "Gau Beltza / Arimen Gaua",
+      "dia": "31",
+      "dia_inicio": 31,
+      "dia_fin": 31,
+      "meses": [
+        10
+      ],
+      "tipo_fecha": "Fecha fija anual",
+      "territorio": "Euskal Herria",
+      "municipio": "Varias localidades"
+    },
+    {
+      "titulo": "Todos los Santos",
+      "dia": "1",
+      "dia_inicio": 1,
+      "dia_fin": 1,
+      "meses": [
+        11
+      ],
+      "tipo_fecha": "Fecha fija anual",
+      "territorio": "Euskal Herria",
+      "municipio": "Varias localidades"
+    },
+    {
+      "titulo": "Día de las Ánimas / Arimen Eguna",
+      "dia": "2",
+      "dia_inicio": 2,
+      "dia_fin": 2,
+      "meses": [
+        11
+      ],
+      "tipo_fecha": "Fecha fija anual",
+      "territorio": "Euskal Herria",
+      "municipio": "Varias localidades"
+    },
+    {
+      "titulo": "Solsticio de invierno",
+      "dia": "Alrededor del 21–22",
+      "dia_inicio": null,
+      "dia_fin": null,
+      "meses": [
+        12
+      ],
+      "tipo_fecha": "Fecha astronómica variable",
+      "territorio": "Euskal Herria",
+      "municipio": "Ámbito general"
+    },
+    {
+      "titulo": "Santo Tomás",
+      "dia": "21",
+      "dia_inicio": 21,
+      "dia_fin": 21,
+      "meses": [
+        12
+      ],
+      "tipo_fecha": "Fecha fija anual",
+      "territorio": "Euskal Herria",
+      "municipio": "Bilbao, Donostia y otras localidades"
+    },
+    {
+      "titulo": "Olentzero y Mari Domingi",
+      "dia": "24",
+      "dia_inicio": 24,
+      "dia_fin": 24,
+      "meses": [
+        12
+      ],
+      "tipo_fecha": "Fecha fija anual",
+      "territorio": "Euskal Herria",
+      "municipio": "Varias localidades"
+    },
+    {
+      "titulo": "Urteberri – cuestación de Año Nuevo",
+      "dia": "1",
+      "dia_inicio": 1,
+      "dia_fin": 1,
+      "meses": [
+        1
+      ],
+      "tipo_fecha": "Fecha fija anual",
+      "territorio": "Euskal Herria",
+      "municipio": "Varias localidades"
+    },
+    {
+      "titulo": "Tamborrada de San Sebastián",
+      "dia": "20",
+      "dia_inicio": 20,
+      "dia_fin": 20,
+      "meses": [
+        1
+      ],
+      "tipo_fecha": "Fecha fija anual",
+      "territorio": "Gipuzkoa",
+      "municipio": "Donostia / San Sebastián"
+    },
+    {
+      "titulo": "Joaldunak / zanpantzarrak",
+      "dia": "Lunes y martes tras el último   domingo",
+      "dia_inicio": null,
+      "dia_fin": null,
+      "meses": [
+        1
+      ],
+      "tipo_fecha": "Fecha variable anual",
+      "territorio": "Navarra",
+      "municipio": "Ituren y Zubieta"
+    },
+    {
+      "titulo": "Ihauteriak de Lantz",
+      "dia": "Carnaval",
+      "dia_inicio": null,
+      "dia_fin": null,
+      "meses": [
+        2,
+        3
+      ],
+      "tipo_fecha": "Fecha variable anual",
+      "territorio": "Navarra",
+      "municipio": "Lantz"
+    },
+    {
+      "titulo": "Carnaval de Mundaka",
+      "dia": "Carnaval",
+      "dia_inicio": null,
+      "dia_fin": null,
+      "meses": [
+        2,
+        3
+      ],
+      "tipo_fecha": "Fecha variable anual",
+      "territorio": "Bizkaia",
+      "municipio": "Mundaka"
+    },
+    {
+      "titulo": "Markitos – Carnaval",
+      "dia": "Domingo de Carnaval",
+      "dia_inicio": null,
+      "dia_fin": null,
+      "meses": [
+        2,
+        3
+      ],
+      "tipo_fecha": "Fecha variable anual",
+      "territorio": "Araba",
+      "municipio": "Zalduondo"
+    },
+    {
+      "titulo": "Salida del Ángel de Aralar",
+      "dia": "Primavera",
+      "dia_inicio": null,
+      "dia_fin": null,
+      "meses": [
+        3,
+        4,
+        5
+      ],
+      "tipo_fecha": "Periodo anual",
+      "territorio": "Navarra / Gipuzkoa",
+      "municipio": "Pueblos visitados por el Ángel de Aralar"
+    },
+    {
+      "titulo": "Maiatzeko zuhaitza – árbol de mayo",
+      "dia": "1",
+      "dia_inicio": 1,
+      "dia_fin": 1,
+      "meses": [
+        5
+      ],
+      "tipo_fecha": "Fecha fija anual (según   borrador)",
+      "territorio": "Navarra / Gipuzkoa",
+      "municipio": "Varios pueblos"
+    },
+    {
+      "titulo": "Pastorala de Zuberoa",
+      "dia": "Domingos de verano",
+      "dia_inicio": null,
+      "dia_fin": null,
+      "meses": [
+        7,
+        8
+      ],
+      "tipo_fecha": "Periodo anual",
+      "territorio": "Zuberoa",
+      "municipio": "Un pueblo de Zuberoa cada año"
+    },
+    {
+      "titulo": "Zikiro jatea",
+      "dia": "Hacia el 18",
+      "dia_inicio": null,
+      "dia_fin": null,
+      "meses": [
+        8
+      ],
+      "tipo_fecha": "Fecha aproximada anual",
+      "territorio": "Navarra",
+      "municipio": "Zugarramurdi"
+    },
+    {
+      "titulo": "Aste Nagusia – Bilbo",
+      "dia": "Agosto",
+      "dia_inicio": null,
+      "dia_fin": null,
+      "meses": [
+        8
+      ],
+      "tipo_fecha": "Periodo anual",
+      "territorio": "Bizkaia",
+      "municipio": "Bilbo / Bilbao"
+    },
+    {
+      "titulo": "Antzar Eguna – San Antolin",
+      "dia": "5",
+      "dia_inicio": 5,
+      "dia_fin": 5,
+      "meses": [
+        9
+      ],
+      "tipo_fecha": "Fecha fija anual",
+      "territorio": "Bizkaia",
+      "municipio": "Lekeitio"
+    },
+    {
+      "titulo": "Danzantes de Elciego",
+      "dia": "8",
+      "dia_inicio": 8,
+      "dia_fin": 8,
+      "meses": [
+        9
+      ],
+      "tipo_fecha": "Fecha fija anual",
+      "territorio": "Araba",
+      "municipio": "Elciego"
+    },
+    {
+      "titulo": "Alarde de Hondarribia",
+      "dia": "8",
+      "dia_inicio": 8,
+      "dia_fin": 8,
+      "meses": [
+        9
+      ],
+      "tipo_fecha": "Fecha fija anual",
+      "territorio": "Gipuzkoa",
+      "municipio": "Hondarribia"
+    },
+    {
+      "titulo": "San Miguel de Aralar",
+      "dia": "29",
+      "dia_inicio": 29,
+      "dia_fin": 29,
+      "meses": [
+        9
+      ],
+      "tipo_fecha": "Fecha fija anual",
+      "territorio": "Navarra",
+      "municipio": "Aralar"
+    },
+    {
+      "titulo": "San Martín – matanza",
+      "dia": "11",
+      "dia_inicio": 11,
+      "dia_fin": 11,
+      "meses": [
+        11
+      ],
+      "tipo_fecha": "Fecha fija anual (según   borrador)",
+      "territorio": "Euskal Herria",
+      "municipio": "Ámbito general"
+    },
+    {
+      "titulo": "Urtezahar – cuestación de fin de año",
+      "dia": "31",
+      "dia_inicio": 31,
+      "dia_fin": 31,
+      "meses": [
+        12
+      ],
+      "tipo_fecha": "Fecha fija anual",
+      "territorio": "Euskal Herria",
+      "municipio": "Varias localidades"
+    },
+    {
+      "titulo": "San Fermín – Iruñea",
+      "dia": "6–14",
+      "dia_inicio": 6,
+      "dia_fin": 14,
+      "meses": [
+        7
+      ],
+      "tipo_fecha": "Periodo anual",
+      "territorio": "Navarra",
+      "municipio": "Iruñea / Pamplona"
+    }
+  ]
+}

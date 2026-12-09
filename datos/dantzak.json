@@ -1,0 +1,282 @@
+[
+    {
+        "provincia": "Bizkaia",
+        "municipio": "Abadiño",
+        "dantza": "Dantzari dantza",
+        "Categoria": "Danzas tradicionales",
+        "autor": null,
+        "fuente": "I. Irigoyen, Danzas de Vizcaya.; I. Irigoyen; Bizkaiko dantzak.; Tiliño; Dantzari dantza de la Merindad de Durango"
+    },
+    {
+        "provincia": "Bizkaia",
+        "municipio": "Amorebieta-Etxano",
+        "dantza": "Txankorrika dantza",
+        "Categoria": "Danzas tradicionales",
+        "autor": null,
+        "fuente": "I.Irigoyen; Danzas de Vizcaya"
+    },
+    {
+        "provincia": "Bizkaia",
+        "municipio": "Berriz",
+        "dantza": "Dantzari dantza",
+        "Categoria": "Danzas tradicionales",
+        "autor": null,
+        "fuente": "Tiliño; Dantzari dantza de la Merindad de Durango"
+    },
+    {
+        "provincia": "Bizkaia",
+        "municipio": "Garai",
+        "dantza": "Dantzari dantza",
+        "Categoria": "Danzas tradicionales",
+        "autor": null,
+        "fuente": "Tiliño; Dantzari dantza de la Merindad de Durango"
+    },
+    {
+        "provincia": "Bizkaia",
+        "municipio": "Iurreta",
+        "dantza": "Dantzari dantza",
+        "Categoria": "Danzas tradicionales",
+        "autor": null,
+        "fuente": "Tiliño; Dantzari dantza de la Merindad de Durango"
+    },
+    {
+        "provincia": "Gipuzkoa",
+        "municipio": "Abaltzisketa",
+        "dantza": "Gizon dantza",
+        "Categoria": "Danzas tradicionales",
+        "autor": null,
+        "fuente": "J. Caro Baroja; Baile, familia, trabajo. P.20"
+    },
+    {
+        "provincia": "Gipuzkoa",
+        "municipio": "Alegia",
+        "dantza": "Bordon dantza",
+        "Categoria": "Danzas tradicionales",
+        "autor": null,
+        "fuente": "Gpo. Udaberri; rev.Dantzariak nº 12"
+    },
+    {
+        "provincia": "Gipuzkoa",
+        "municipio": "Altzaga",
+        "dantza": "Gizon dantza",
+        "Categoria": "Danzas tradicionales",
+        "autor": null,
+        "fuente": "J.Caro; Baile,familia,trabajo. P.20"
+    },
+    {
+        "provincia": "Gipuzkoa",
+        "municipio": "Amezketa",
+        "dantza": "Gizon danta",
+        "Categoria": "Danzas tradicionales",
+        "autor": null,
+        "fuente": "J.I.Iztueta; Gipuzkoako dantzak. P.184-187."
+    },
+    {
+        "provincia": "Gipuzkoa",
+        "municipio": "Andoain",
+        "dantza": "Alagai dantza",
+        "Categoria": "Danzas tradicionales",
+        "autor": null,
+        "fuente": "Larramendi; Corografía de Guipuzcoa. P.237"
+    },
+    {
+        "provincia": "Gipuzkoa",
+        "municipio": "Arama",
+        "dantza": "Gizon dantza",
+        "Categoria": "Danzas tradicionales",
+        "autor": null,
+        "fuente": "J.Caro; Baile,familia,trabajo. P.20"
+    },
+    {
+        "provincia": "Gipuzkoa",
+        "municipio": "Ataun",
+        "dantza": "Gizon dantza",
+        "Categoria": "Danzas tradicionales",
+        "autor": null,
+        "fuente": "J.Caro Baroja; Baile,familia,trabajo. P.20"
+    },
+    {
+        "provincia": "Navarra",
+        "municipio": "Ablitas",
+        "dantza": "Dance",
+        "Categoria": "Danzas tradicionales",
+        "autor": null,
+        "fuente": "J.Mª Jimeno; Paloteados de la Ribera Tudelana, pág.135; E. Jorda; Notas sobre la danza vasca.; M.Aramburu; El dance o paloteado en la Ribera Meridional de Navarra."
+    },
+    {
+        "provincia": "Navarra",
+        "municipio": "Aoiz/Agoitz",
+        "dantza": "Paloteados",
+        "Categoria": "Danzas tradicionales",
+        "autor": null,
+        "fuente": "J.Ramos; Acercamiento al análisis histórico de las danzas de paloteado en Navarra"
+    },
+    {
+        "provincia": "Navarra",
+        "municipio": "Araitz",
+        "dantza": "Ingurutxo",
+        "Categoria": "Danzas tradicionales",
+        "autor": null,
+        "fuente": "J.A.Urbeltz; Dantzak.; J.A.Urbeltz; Ingurutxoak, rev.Dantzariak nº 26"
+    },
+    {
+        "provincia": "Navarra",
+        "municipio": "Arakil",
+        "dantza": "Ingurutxo",
+        "Categoria": "Danzas tradicionales",
+        "autor": null,
+        "fuente": "J.A.Urbeltz; Dantzak; J.A.Urbeltz; Ingurutxoak, rev.Dantzariak nº 26"
+    },
+    {
+        "provincia": "Navarra",
+        "municipio": "Arbizu",
+        "dantza": "Larrain dantza o Zortziko dantza",
+        "Categoria": "Danzas tradicionales",
+        "autor": null,
+        "fuente": "M.Izeta; Nafarroako dantzak, rev. Dantzariak nº esp 1"
+    },
+    {
+        "provincia": "Navarra",
+        "municipio": "Areso",
+        "dantza": "Ingurutxo",
+        "Categoria": "Danzas tradicionales",
+        "autor": null,
+        "fuente": "J.A.Urbeltz; Dantzak"
+    },
+    {
+        "provincia": "Navarra",
+        "municipio": "Aribe",
+        "dantza": "Karrika dantza",
+        "Categoria": "Danzas tradicionales",
+        "autor": null,
+        "fuente": "F.Arrarás Soto; Danzas e indumentaria de Navarra"
+    },
+    {
+        "provincia": "Navarra",
+        "municipio": "Arruazu",
+        "dantza": "Alkate dantza",
+        "Categoria": "Danzas tradicionales",
+        "autor": null,
+        "fuente": "Rev, Dantzariak nº11"
+    },
+    {
+        "provincia": "Navarra",
+        "municipio": "Artajona",
+        "dantza": "Baile de la bolera",
+        "Categoria": "Danzas tradicionales",
+        "autor": null,
+        "fuente": "M.Izeta; Nafarroako dantzak, rev. Dantzariak nº esp 1"
+    },
+    {
+        "provincia": "Navarra",
+        "municipio": "Corella",
+        "dantza": "Dance",
+        "Categoria": "Danzas tradicionales",
+        "autor": null,
+        "fuente": "M.Aramburu; Recuperación de algunas danzas"
+    },
+    {
+        "provincia": "Bizkaia",
+        "municipio": "Mañaria",
+        "dantza": "Dantzari dantza",
+        "Categoria": "Danzas tradicionales",
+        "autor": null,
+        "fuente": "Tiliño; Dantzari dantza de la Merindad de Durango"
+    },
+    {
+        "provincia": "Gipuzkoa",
+        "municipio": "Alegia",
+        "dantza": "Gizon dantza",
+        "Categoria": "Danzas tradicionales",
+        "autor": null,
+        "fuente": "J.I.Iztueta; Gipuzkoako dantzak. P.184-187."
+    },
+    {
+        "provincia": "Gipuzkoa",
+        "municipio": "Andoain",
+        "dantza": "Azeri dantza",
+        "Categoria": "Danzas tradicionales",
+        "autor": null,
+        "fuente": "Larramendi; Corografía de Guipuzcoa. P.237"
+    },
+    {
+        "provincia": "Gipuzkoa",
+        "municipio": "Andoain",
+        "dantza": "Galayen dantza",
+        "Categoria": "Danzas tradicionales",
+        "autor": null,
+        "fuente": "Larramendi; Corografía de Guipuzcoa. P.237"
+    },
+    {
+        "provincia": "Gipuzkoa",
+        "municipio": "Añorga",
+        "dantza": "Danza de arcos",
+        "Categoria": "Danzas tradicionales",
+        "autor": null,
+        "fuente": "G.De Barandiaran; Danzas de Euskalerri (III), p.16"
+    },
+    {
+        "provincia": "Navarra",
+        "municipio": "Altsasu",
+        "dantza": "Zortziko",
+        "Categoria": "Danzas tradicionales",
+        "autor": null,
+        "fuente": "Rev Dantzariak nº 24; Lakuntzako Alkate dantza"
+    },
+    {
+        "provincia": "Navarra",
+        "municipio": "Anue/Etxaide",
+        "dantza": "Ingurutxo",
+        "Categoria": "Danzas tradicionales",
+        "autor": null,
+        "fuente": "J.A.Urbeltz; Dantzak, p.84"
+    },
+    {
+        "provincia": "Navarra",
+        "municipio": "Aribe",
+        "dantza": "Thun thun",
+        "Categoria": "Danzas tradicionales",
+        "autor": null,
+        "fuente": "F.Arrarás Soto; Danzas e indumentaria de Navarra"
+    },
+    {
+        "provincia": "Navarra",
+        "municipio": "Arrainza",
+        "dantza": "Paloteados",
+        "Categoria": "Danzas tradicionales",
+        "autor": null,
+        "fuente": "J.Ramos; Acercamiento al análisis histórico de las danzas de paloteado en Navarra"
+    },
+    {
+        "provincia": "Navarra",
+        "municipio": "Arruazu",
+        "dantza": "Baile de la Era Larrain dantza",
+        "Categoria": "Danzas tradicionales",
+        "autor": null,
+        "fuente": "Rev, Dantzariak nº11"
+    },
+    {
+        "provincia": "Navarra",
+        "municipio": "Arruazu",
+        "dantza": "Jota",
+        "Categoria": "Danzas tradicionales",
+        "autor": null,
+        "fuente": "Rev, Dantzariak nº11"
+    },
+    {
+        "provincia": "Navarra",
+        "municipio": "Arruazu",
+        "dantza": "Karrika dantza",
+        "Categoria": "Danzas tradicionales",
+        "autor": null,
+        "fuente": "Rev. Dantzariak nº 11"
+    },
+    {
+        "provincia": "Navarra",
+        "municipio": "Arruazu",
+        "dantza": "Zortziko",
+        "Categoria": "Danzas tradicionales",
+        "autor": null,
+        "fuente": "Rev, Dantzariak nº11"
+    }
+]
