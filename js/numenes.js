@@ -365,15 +365,7 @@ document
 .getElementById("abrirNumenes")
 .addEventListener("click", function(){
 
-    if(!numenesAbiertoAntes){
-
-        numenesSeleccionados = [];
-
-        numenesAbiertoAntes = true;
-
-    }
-
-    if(categoriasSeleccionadas.length === 1){
+if(categoriasSeleccionadas.length === 1){
 
         actualizarListaNumenes(categoriasSeleccionadas[0]);
 
@@ -383,6 +375,7 @@ document
 
     }
 
+    window.EA_modalFiltros?.preparar("numen", "#listaNumenes", numenesSeleccionados);
     modalNumenes.classList.remove("oculto");
 
 });
@@ -426,7 +419,9 @@ document
     // en los demás filtros
     actualizarListasDependientes("numen");;
 
-    actualizarResumenNumenes();
+    window.EA_modalFiltros?.confirmar("numen");
+
+actualizarResumenNumenes();
 
     actualizarMapa();
 

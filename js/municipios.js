@@ -6,21 +6,29 @@ const cerrarMunicipios = document.getElementById("cerrarMunicipios");
 
 let municipios = [];
 
-// Esperar a que carguen los datos
-const esperaMunicipios = setInterval(() => {
-
+// Esperar a que carguen los datos de mitología y danzas.
+const esperaMunicipios = setInterval(async () => {
     if (!mitologia.length) return;
-
     clearInterval(esperaMunicipios);
 
-    municipios = [...new Set(
-        mitologia
-            .filter(r => r.municipio && r.municipio.trim() !== "")
-            .map(r => r.municipio.trim())
-    )].sort((a, b) => a.localeCompare(b, "es"));
+    let municipiosDanzas = [];
+    try {
+        const response = await fetch("datos/dantzak.json");
+        if (response.ok) {
+            const rows = await response.json();
+            municipiosDanzas = rows.map(r => r.municipio).filter(Boolean);
+        }
+    } catch (error) {
+        console.warn("No se pudieron cargar los municipios de danzas", error);
+    }
+
+    municipios = [...new Set([
+        ...mitologia.map(r => r.municipio).filter(Boolean),
+        ...municipiosDanzas
+    ].map(m => m.trim()).filter(Boolean))]
+        .sort((a, b) => a.localeCompare(b, "es", {sensitivity:"base"}));
 
     pintarMunicipios();
-
 }, 100);
 
 function pintarMunicipios(filtro = "") {

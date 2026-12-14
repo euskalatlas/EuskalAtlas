@@ -1,0 +1,79 @@
+/* Calendario EuskalAtlas: días oficiales en rojo y celebraciones culturales en dorado */
+.calendarioNavegacion{display:flex;align-items:center;gap:5px;flex-wrap:nowrap;}
+.calendarioNavegacion .calendarioHoy{width:auto!important;min-width:48px!important;height:36px!important;padding:0 10px!important;border:1px solid #d8cdbb!important;border-radius:20px!important;background:#f8f5ee!important;color:#1b4332!important;font:700 12px Montserrat,Arial,sans-serif!important;line-height:1!important;white-space:nowrap!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;}
+.calendarioNavegacion .calendarioHoy:hover{background:#1b4332!important;color:#fff!important;border-color:#1b4332!important;}
+/* Los días señalados comparten una marca circular pequeña y discreta. */
+#calendarioDias .calendarioDia.diaConEvento,
+#calendarioDias .calendarioDia.festivo,
+#calendarioDias .calendarioDia.hoy{
+    width:30px!important;
+    height:30px!important;
+    min-width:30px!important;
+    min-height:30px!important;
+    padding:0!important;
+    margin:auto!important;
+    border-radius:50%!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    box-sizing:border-box!important;
+    font-weight:600!important;
+    box-shadow:none!important;
+    transform:none!important;
+}
+#calendarioDias .calendarioDia.diaConEvento{
+    background:rgba(181,141,55,.10)!important;
+    color:#806b3c!important;
+    border:1px solid rgba(181,141,55,.28)!important;
+}
+#calendarioDias .calendarioDia.festivo{
+    background:rgba(164,55,55,.09)!important;
+    color:#945b5b!important;
+    border:1px solid rgba(164,55,55,.25)!important;
+}
+#calendarioDias .calendarioDia.hoy:not(.festivo){
+    background:#e6eee8!important;
+    color:#315b45!important;
+    border:1px solid #9aafa0!important;
+}
+#calendarioDias .calendarioDia.festivo.hoy{
+    background:#f1e4e2!important;
+    color:#945b5b!important;
+    border:1px solid rgba(164,55,55,.32)!important;
+}
+#calendarioDias .calendarioDia.diaConEvento:hover,
+#calendarioDias .calendarioDia.festivo:hover,
+#calendarioDias .calendarioDia.hoy:hover{
+    filter:brightness(.97);
+}
+/* El panel de fechas iguala en escritorio la altura del calendario y desplaza su contenido internamente. */
+@media(min-width:1051px){
+ .zonaInferior{align-items:stretch!important;}
+ .columnaCalendario,.columnaFechas{align-self:stretch!important;min-height:0!important;}
+ .columnaFechas .fechasSenaladas{margin:0!important;min-height:0!important;max-height:100%;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#b8ad99 #f5f2ec;}
+ .columnaFechas .fechasSenaladas::-webkit-scrollbar{width:7px;}
+ .columnaFechas .fechasSenaladas::-webkit-scrollbar-thumb{background:#b8ad99;border-radius:8px;}
+}
+#listaFechasSenaladas li.fechaFestivo{border-bottom:1px solid rgba(164,55,55,.16);}
+#listaFechasSenaladas li.fechaFestivo time{color:#963d3d;font-weight:700;}
+#listaFechasSenaladas li.fechaCultural time{color:#9a7837;font-weight:700;}
+@media(max-width:1050px){.columnaFechas .fechasSenaladas{height:auto!important;max-height:none!important;overflow:visible!important;}}
+
+#listaFechasSenaladas li small{display:block;margin:2px 0 0 0;color:#7a817b;font-size:10px;line-height:1.35;}
+#volverMesActual {
+    min-width: 42px !important;
+    height: 32px !important;
+    padding: 0 7px !important;
+    border-radius: 16px !important;
+    box-shadow: none !important;
+}
+
+#volverMesActual:focus {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+#volverMesActual:focus-visible {
+    outline: 2px solid rgba(181, 141, 55, .55) !important;
+    outline-offset: 2px !important;
+}

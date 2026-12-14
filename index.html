@@ -30,6 +30,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/estilos.css">
+<link rel="stylesheet" href="css/calendario-ajustes.css">
     <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -56,6 +57,7 @@
     }
     }
     </script>
+    <link rel="stylesheet" href="css/footer.css">
 </head>
 <body>
 
@@ -136,121 +138,72 @@
 </header>
 
 <main id="contenido-principal"> 
+<div class="layoutPrincipal">
+
+    <aside id="barraFiltros" aria-label="Filtros de búsqueda">
+<p id="avisoDanzasDesactivadas" class="sr-only" hidden>Función en desarrollo. Estará disponible próximamente. Por el momento no funciona.</p>
+
+<div class="selectorModosMapa" role="group" aria-label="Seleccionar mapa" hidden>
+    <button type="button" id="btnFiltroAmbos" class="modoMapa activo" aria-pressed="true">
+        <span lang="eu">Izaki mitologikoak + dantzak</span><span lang="es">Seres mitológicos + danzas</span><span lang="en">Mythological beings + dances</span><span lang="fr">Êtres mythologiques + danses</span>
+    </button>
+    <button type="button" id="btnFiltroMitologia" class="modoMapa" aria-pressed="false">
+        <span lang="eu">Izaki mitologikoak</span><span lang="es">Seres mitológicos</span><span lang="en">Mythological beings</span><span lang="fr">Êtres mythologiques</span>
+    </button>
+    <button type="button" id="btnFiltroDantzak" class="modoMapa" aria-pressed="false">
+        <span lang="eu">Dantzak</span><span lang="es">Danzas</span><span lang="en">Dances</span><span lang="fr">Danses</span>
+    </button>
+</div>
+
 <div class="panel">
 
     <div class="selectorCard" id="abrirProvincias">
-
-        <div class="selectorIcono">
-            <img src="imagenes/iconos/provincias.webp" alt="">
-        </div>
-
+        <div class="selectorIcono"><img src="imagenes/iconos/provincias.webp" alt=""></div>
         <div class="selectorTexto">
-
-            <div class="selectorTitulo"
-                data-i18n="provincias">
-                Provincias
-            </div>
-
-            <div class="selectorResumen"
-                id="textoProvincias"
-                data-i18n="btnProvincias">
-                Seleccionar provincias
-            </div>
-
+            <div class="selectorResumen" id="textoProvincias" data-i18n="provincias">Probintziak</div>
         </div>
-
-        <div class="selectorFlecha">
-            ›
-        </div>
-
+        <div class="selectorFlecha" aria-hidden="true">›</div>
     </div>
-
 
     <div class="selectorCard" id="abrirCategorias">
-
-        <div class="selectorIcono">
-            <img src="imagenes/iconos/categorias.webp" alt="">
-        </div>
-
+        <div class="selectorIcono"><img src="imagenes/iconos/categorias.webp" alt=""></div>
         <div class="selectorTexto">
-
-            <div class="selectorTitulo"
-                data-i18n="categorias">
-                Categorías
-            </div>
-
-            <div class="selectorResumen"
-                id="textoCategorias"
-                data-i18n="btnCategorias">
-                Seleccionar categorías
-            </div>
-
+            <div class="selectorResumen" id="textoCategorias" data-i18n="categorias">Kategoriak</div>
         </div>
-
-        <div class="selectorFlecha">
-            ›
-        </div>
-
+        <div class="selectorFlecha" aria-hidden="true">›</div>
     </div>
-
-
 
     <div class="selectorCard" id="abrirNumenes">
-
-        <div class="selectorIcono">
-            <img src="imagenes/iconos/ser-mitologico.webp" alt="">
-        </div>
-
+        <div class="selectorIcono"><img src="imagenes/iconos/ser-mitologico.webp" alt=""></div>
         <div class="selectorTexto">
-
-            <div class="selectorTitulo"
-                data-i18n="seres">
-                Seres mitológicos
-            </div>
-
-            <div class="selectorResumen"
-                id="textoNumenes"
-                data-i18n="btnSeres">
-                Seleccionar seres mitológicos
-            </div>
-
+            <div class="selectorResumen" id="textoNumenes" data-i18n="seres">Izaki mitologikoak</div>
         </div>
-
-        <div class="selectorFlecha">
-            ›
-        </div>
-
+        <div class="selectorFlecha" aria-hidden="true">›</div>
     </div>
+
+    <button id="abrirDanzas" type="button" class="tarjetaAccion" hidden aria-hidden="true" tabindex="-1">
+        <div class="accionIcono"><img src="imagenes/iconos/danzas.webp" alt=""></div>
+        <div class="accionTexto">
+            <span class="etiquetaIdioma etiquetaDanzas">
+                <span lang="eu">Dantzak</span><span lang="es">Danzas</span><span lang="en">Dances</span><span lang="fr">Danses</span>
+            </span>
+        </div>
+        <span class="accionFlecha" aria-hidden="true">›</span>
+    </button>
 
 
 
    <div class="selectorCard" id="abrirBibliografia">
-
-        <div class="selectorIcono">
-            <img src="imagenes/iconos/bibliografia.webp" alt="">
-        </div>
-
+        <div class="selectorIcono"><img src="imagenes/iconos/bibliografia.webp" alt=""></div>
         <div class="selectorTexto">
-
-            <div class="selectorTitulo"
-                data-i18n="bibliografia">
-                Bibliografía
+            <div class="selectorResumen etiquetaIdioma" id="textoBibliografia">
+                <span lang="eu">Bibliografia / autoreak</span><span lang="es">Bibliografía / autores</span><span lang="en">Bibliography / authors</span><span lang="fr">Bibliographie / auteurs</span>
             </div>
-
-            <div class="selectorResumen"
-                id="textoBibliografia"
-                data-i18n="btnBibliografia">
-                Seleccionar bibliografía
-            </div>
-
         </div>
-
-        <div class="selectorFlecha">
-            ›
-        </div>
-
+        <div class="selectorFlecha" aria-hidden="true">›</div>
     </div>
-</div>
+</div><!-- cierre de .panel -->
+
 
 
 <div class="panelExplorar">
@@ -268,13 +221,9 @@
 
         <div class="accionTexto">
 
-            <span class="accionTitulo" data-i18n="fichaMunicipio">
-                Ficha de municipio
-            </span>
+            <span class="accionTitulo sr-only" data-i18n="fichaMunicipio">Udalerriaren fitxa ireki</span>
 
-            <span class="accionSubtitulo" data-i18n="abrirMunicipio">
-                Abrir ficha
-            </span>
+            <span class="accionSubtitulo" data-i18n="abrirMunicipio">Udalerriaren fitxa ireki</span>
 
         </div>
 
@@ -293,18 +242,23 @@
 
         <div class="accionTexto">
 
-            <span class="accionTitulo" data-i18n="fichaSer">
-                Ficha de ser mitológico
-            </span>
+            <span class="accionTitulo sr-only" data-i18n="fichaSer">Izaki mitologikoaren fitxa ireki</span>
 
-            <span class="accionSubtitulo" data-i18n="abrirSer">
-                Abrir ficha
-            </span>
+            <span class="accionSubtitulo" data-i18n="abrirSer">Izaki mitologikoaren fitxa ireki</span>
 
         </div>
 
         <span class="accionFlecha">›</span>
 
+    </button>
+
+<button id="abrirFichaDanzas" type="button" class="tarjetaAccion" hidden aria-hidden="true" tabindex="-1">
+        <div class="accionIcono"><img src="imagenes/iconos/ficha-tecnica-ser-mitologico.webp" alt=""></div>
+        <div class="accionTexto">
+            <span class="accionTitulo" data-i18n="fichaDanzas">Dantzen fitxa ireki</span>
+            <span class="accionSubtitulo" data-i18n="fichaDanzas">Dantzen fitxa ireki</span>
+        </div>
+        <span class="accionFlecha" aria-hidden="true">›</span>
     </button>
 
 </div>
@@ -314,12 +268,31 @@
     El mapa y el panel de resultados se actualizan automáticamente según los filtros seleccionados.
 </p>
 
+<div class="accionesFiltros">
+    <button id="restablecerFiltros" data-i18n="restablecer">
+            Restablecer filtros
+        </button>
+    
+    
+</div>
+
+
+
+
+
+
+    </aside>
+
+    
+
+    <div class="zonaMapa">
+
 <a href="#resumen" class="skip-link">
     <span data-i18n="saltarListadoMunicipios">
         Saltar al resumen de resultados
     </span>
     <span class="sr-only" data-i18n="avisoSaltoMapa">
-        Si no pulsas Enter, continuas hacia el mapa interactivo.
+        Si no pulsa Enter, continuará hacia el mapa interactivo.
     </span>
 </a>
 
@@ -330,11 +303,27 @@
     class="sr-only"
     tabindex="-1"
     data-i18n="avisoMapaAccesible">
-    Aquí hay un mapa interactivo. Si no deseas navegar por el mapa, puedes pasar directamente al resumen de resultados.
+    Aquí hay un mapa interactivo. Si no desea navegar por el mapa, puede pasar directamente al resumen de resultados.
 </div>
     <div id="mapa"></div>
+    <div id="mensajeProximamente" class="mensajeProximamente" role="status" aria-live="polite" aria-atomic="true" hidden>
+        <span id="textoProximamente"></span>
+        <button type="button" id="cerrarAvisoProximamente" aria-label="Cerrar aviso">×</button>
+    </div>
 
-    <aside id="panelResultados">
+
+
+</div>
+
+
+
+    </div>
+
+</div>
+
+<section class="zonaInferior" aria-label="Erregistroak, egutegia eta data bereziak">
+    <div class="columnaResultados">
+        <aside id="panelResultados">
 
         <h2 id="tituloResumen" class="sr-only" data-i18n="resumenResultados">
             Resumen de resultados
@@ -393,12 +382,14 @@
                 </div>
             </div>
 
+            
+
         </div>
         
         <h3>
 
-            <span data-i18n="municipios">
-                Municipios
+            <span data-i18n="tituloMunicipiosConRegistros">
+                Erregistroak dituzten udalerriak
             </span>
 
             <br>
@@ -409,7 +400,16 @@
 
         </h3>
 
-        <div id="listaMunicipios"></div>
+        <div id="listadosMunicipios" class="listadosMunicipios">
+            <section id="columnaSeres" class="columnaListado">
+                <h4 id="tituloListaSeres" data-i18n="seresDocumentados">Dokumentatutako izaki mitologikoak</h4>
+                <div id="listaMunicipios"></div>
+            </section>
+            <section id="columnaDanzas" class="columnaListado" hidden aria-hidden="true">
+                <h4 id="tituloListaDanzas">Danzas documentadas</h4>
+                <div id="listaMunicipiosDanzas"></div>
+            </section>
+        </div>
         <div id="sinResultados" class="oculto">
 
             <h2 data-i18n="sinResultados">
@@ -427,13 +427,33 @@
 
         </div>
 
-        <button id="restablecerFiltros" data-i18n="restablecer">
-            Restablecer filtros
-        </button>
-
     </aside>
+    </div>
+    <div class="columnaCalendario">
+        <section id="calendarioLateral" class="calendarioLateral" aria-label="Egutegia">
+            <div class="calendarioCabecera">
+                <h2 id="calendarioMes" aria-live="polite">Hilabetea</h2>
+                <div class="calendarioNavegacion">
+                    <button type="button" id="mesAnterior" aria-label="Aur précédenta">‹</button>
+                    <button type="button" id="mesSiguiente" aria-label="Hurrengo hilabetea">›</button>
+                </div>
+            </div>
 
-</div>
+            <div class="calendarioDiasSemana" id="calendarioDiasSemana"></div>
+            <div class="calendarioDias" id="calendarioDias" role="grid" aria-label="Egunak"></div>
+        </section>
+    </div>
+    <div class="columnaFechas">
+        <section id="fechasSenaladas" class="fechasSenaladas" aria-labelledby="fechasSenaladasTitulo">
+            <h2 id="fechasSenaladasTitulo">Data bereziak</h2>
+            <ul id="listaFechasSenaladas" aria-live="polite" aria-relevant="additions text">
+                <li>Abenduak 6 — San Nikolas</li>
+                <li>Abenduak 21 — San Tomas</li>
+                <li>Abenduak 24 — Olentzero</li>
+            </ul>
+        </section>
+    </div>
+</section>
 
 <div id="modalNumenes" class="modal oculto">
 
@@ -779,6 +799,29 @@
 
 </div>
 
+<div id="modalDanzasFiltro" class="modal oculto" role="dialog" aria-modal="true" aria-labelledby="tituloModalDanzasFiltro" hidden aria-hidden="true">
+    <div class="modalContenido">
+        <div class="modalCabecera">
+            <div class="modalTitulo">
+                <img src="imagenes/iconos/danzas.webp" class="modalIcono" alt="">
+                <div>
+                    <h2 id="tituloModalDanzasFiltro">Dantzak hautatu</h2>
+                    <p class="modalDescripcion">Selecciona una o varias danzas para filtrar el mapa.</p>
+                </div>
+            </div>
+            <button id="cerrarDanzasFiltroX" class="cerrarModal" type="button" aria-label="Cerrar">✕</button>
+        </div>
+        <label for="buscarDanzaFiltro" class="sr-only">Buscar danzas...</label>
+        <input type="text" id="buscarDanzaFiltro" placeholder="Buscar danzas...">
+        <div id="listaDanzasFiltro"></div>
+        <div class="modalBotones">
+            <button type="button" id="seleccionarTodasDanzasFiltro">Seleccionar todas</button>
+            <button type="button" id="limpiarDanzasFiltro">Deseleccionar todas</button>
+            <button type="button" id="cerrarDanzasFiltro">Aceptar</button>
+        </div>
+    </div>
+</div>
+
 <div id="modalMunicipios" class="modal oculto">
 
     <div class="modalContenido">
@@ -904,6 +947,8 @@
 <script src="js/municipios.js"></script>
 <script src="js/ficha-numenes.js"></script>
 <script src="js/accesibilidad.js"></script>
+<script src="js/calendario.js"></script>
+
 
 <section class="avisoActualizacion">
 
@@ -918,49 +963,24 @@
 </section>
 
 <footer>
-
     <div class="footerContenido">
-        <img src="imagenes/logo.webp"
-            class="footerLogo"
-            alt="Euskal Atlas">                                        
-        <h3>EUSKAL ATLAS</h3>
+        <div class="footerMarca">
+            <img src="imagenes/logo.webp" class="footerLogo" alt="Euskal Atlas">
+            <div>
+                <h3>EUSKAL ATLAS</h3>
+                <p data-i18n="footerDescripcion">Euskal ondare mitologikoaren atlas interaktiboa.</p>
+            </div>
+        </div>
 
-        <p data-i18n="footerDescripcion">
-            Atlas interactivo del patrimonio mitológico vasco.
-        </p>
-
-        <p>
-            ✉
-            <a href="mailto:euskalatlas@gmail.com">
-                euskalatlas@gmail.com
-            </a>
-        </p>
-        
-        <p class="footerInstagram">
-            <a href="https://www.instagram.com/euskalatlas/"
-               target="_blank"
-               rel="noopener noreferrer"
-               aria-label="Instagram de EuskalAtlas">
-                Instagram · @euskalatlas
-            </a>
-        </p>
-        <nav class="footerLinks">
-
-        
-            <a href="avisolegal.html" data-i18n="avisoLegal">
-                Aviso legal
-            </a>
-
-
-
+        <nav class="footerContacto" aria-label="Enlaces e información">
+            <a href="guri-buruz.html" data-i18n="guriBuruz">Guri buruz</a>
+            <a href="mailto:euskalatlas@gmail.com">✉ euskalatlas@gmail.com</a>
+            <a href="https://www.instagram.com/euskalatlas/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de EuskalAtlas">Instagram · @euskalatlas</a>
+            <a href="avisolegal.html" data-i18n="avisoLegal">Aviso legal</a>
         </nav>
 
-        <p class="copyright">
-            © 2026 Euskal Atlas
-        </p>
-
+        <p class="copyright">© 2026 Euskal Atlas</p>
     </div>
-
 </footer>
 
 </body>

@@ -20,6 +20,7 @@
 
     <script id="schema-jsonld" type="application/ld+json"></script>
 
+    <link rel="stylesheet" href="css/footer.css">
 </head>
 
 <body>
@@ -78,49 +79,25 @@
         <script src="js/accesibilidad.js"></script>
         
     <footer>
-
-        <div class="footerContenido">
-            <img src="imagenes/logo.webp"
-            class="footerLogo"
-            alt="Euskal Atlas"> 
-            <h3>EUSKAL ATLAS</h3>
-
-            <p data-i18n="footerDescripcion">
-                Atlas interactivo del patrimonio mitológico vasco.
-            </p>
-
-            <p>
-                ✉
-                <a href="mailto:euskalatlas@gmail.com">
-                    euskalatlas@gmail.com
-                </a>
-            </p>
-            <p class="footerInstagram">
-            <a href="https://www.instagram.com/euskalatlas/"
-               target="_blank"
-               rel="noopener noreferrer"
-               aria-label="Instagram de EuskalAtlas">
-                Instagram · @euskalatlas
-            </a>
-        </p>
-
-            <nav class="footerLinks">
-
-                <a href="avisolegal.html" data-i18n="avisoLegal">
-                    Aviso legal
-                </a>
-
-            
-
-            </nav>
-
-            <p class="copyright">
-                © 2026 Euskal Atlas
-            </p>
-
+    <div class="footerContenido">
+        <div class="footerMarca">
+            <img src="imagenes/logo.webp" class="footerLogo" alt="Euskal Atlas">
+            <div>
+                <h3>EUSKAL ATLAS</h3>
+                <p data-i18n="footerDescripcion">Euskal ondare mitologikoaren atlas interaktiboa.</p>
+            </div>
         </div>
 
-    </footer>
+        <nav class="footerContacto" aria-label="Enlaces e información">
+            <a href="guri-buruz.html" data-i18n="guriBuruz">Guri buruz</a>
+            <a href="mailto:euskalatlas@gmail.com">✉ euskalatlas@gmail.com</a>
+            <a href="https://www.instagram.com/euskalatlas/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de EuskalAtlas">Instagram · @euskalatlas</a>
+            <a href="avisolegal.html" data-i18n="avisoLegal">Aviso legal</a>
+        </nav>
+
+        <p class="copyright">© 2026 Euskal Atlas</p>
+    </div>
+</footer>
 </body>
 
 </html>

@@ -1,0 +1,91 @@
+
+/* Footer compartido: reproduce exactamente la distribución de index.html */
+footer {
+    margin-top: 32px !important;
+    padding: 20px 24px 12px !important;
+    background: #1f4d37 !important;
+    color: #fff !important;
+    box-sizing: border-box;
+}
+footer .footerContenido {
+    width: 100%;
+    max-width: 900px !important;
+    margin: 0 auto;
+    display: grid !important;
+    grid-template-columns: minmax(230px, auto) minmax(210px, auto) !important;
+    justify-content: center !important;
+    gap: 20px 60px !important;
+    align-items: center !important;
+    text-align: left !important;
+}
+footer .footerMarca {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 12px !important;
+    min-width: 0;
+}
+footer .footerLogo {
+    display: block;
+    width: 46px !important;
+    max-width: 46px !important;
+    max-height: 58px !important;
+    height: auto;
+    object-fit: contain;
+    margin: 0 !important;
+    flex: 0 0 auto;
+}
+footer .footerMarca h3 {
+    color: #fff !important;
+    font-size: 1.35rem !important;
+    line-height: 1.15;
+    margin: 0 0 4px !important;
+    text-align: left !important;
+}
+footer .footerMarca p {
+    color: #fff !important;
+    font-size: .84rem !important;
+    line-height: 1.45;
+    margin: 4px 0 !important;
+    text-align: left !important;
+}
+footer .footerContacto {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: center;
+    gap: 7px !important;
+    margin: 0 !important;
+    font-size: .84rem !important;
+    text-align: left !important;
+}
+footer .footerContacto a {
+    color: #fff !important;
+    text-decoration: none !important;
+    text-align: left !important;
+}
+footer .footerContacto a:hover { color: #d8c17a !important; }
+footer .copyright {
+    grid-column: 1 / -1 !important;
+    width: 100%;
+    border-top: 1px solid rgba(255,255,255,.2);
+    padding-top: 9px;
+    margin: 0 !important;
+    color: rgba(255,255,255,.65) !important;
+    text-align: center !important;
+    font-size: .75rem !important;
+}
+@media (max-width: 760px) {
+    footer { padding: 18px 16px 10px !important; }
+    footer .footerContenido {
+        grid-template-columns: 1fr !important;
+        gap: 14px !important;
+        text-align: center !important;
+    }
+    footer .footerMarca { justify-content: center !important; }
+    footer .footerContacto { align-items: center !important; }
+    footer .footerContacto a { text-align: center !important; }
+}
+body.texto-grande footer .footerMarca p,
+body.texto-grande footer .footerContacto { font-size: 1rem !important; }

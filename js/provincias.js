@@ -264,15 +264,9 @@ document
 .getElementById("abrirProvincias")
 .addEventListener("click", function(){
 
-    if(!provinciasAbiertoAntes){
+actualizarListaProvincias();
 
-        provinciasSeleccionadas = [];
-
-        provinciasAbiertoAntes = true;
-
-    }
-
-    actualizarListaProvincias();
+    window.EA_modalFiltros?.preparar("provincia", "#listaProvincias", provinciasSeleccionadas);
 
     modalProvincias.classList.remove("oculto");
 
@@ -312,7 +306,13 @@ document
 
     });
 
+window.EA_modalFiltros?.confirmar("provincia");
+
 actualizarResumenProvincias();
+
+// Al cambiar de provincia, recalcular también las opciones
+// disponibles en categorías, bibliografía y númenes.
+actualizarListasDependientes("provincia");
 
 actualizarMapa();
 

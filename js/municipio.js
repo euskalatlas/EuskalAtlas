@@ -1,329 +1,133 @@
 const parametros = new URLSearchParams(window.location.search);
 const municipio = parametros.get("municipio");
 
-function cargarMunicipio() {
-
-    // Esperar a que termine de cargar el JSON
-    if (!mitologia.length) {
-        setTimeout(cargarMunicipio, 100);
-        return;
-    }
-
-    const resultados = buscarMunicipio(municipio);
-
-    const contenido = document.getElementById("contenido");
-
-    if (resultados.length === 0) {
-
-        document.getElementById("tituloCabecera").textContent = municipio;
-        document.getElementById("subtituloCabecera").textContent = "";
-        
-        document.querySelector(".volver").href = "index.html";
-        document.querySelector(".volver").textContent = "← Volver";
-
-        contenido.innerHTML = "<div class='contenido'></div>";
-
-
-        return;
-    }
-
-
-
-    const provincia = resultados[0].provincia;
-
-    // ==========================
-    // NÚMENES
-    // ==========================
-
-    const numenes = [...new Set(
-
-        resultados
-            .filter(r => r.numen && r.numen.trim() !== "")
-            .map(r => r.numen.trim())
-
-    )].sort((a, b) => a.localeCompare(b, "es"));
-
-    // ==========================
-    // CATEGORÍAS
-    // ==========================
-
-    const categorias = [...new Set(
-
-        resultados
-            .filter(r => r.Categoria && r.Categoria.trim() !== "")
-            .map(r => r.Categoria.trim())
-
-    )].sort((a, b) => a.localeCompare(b, "es"));
-
-    // ==========================
-    // BIBLIOGRAFÍA
-    // ==========================
-
-    const fuentes = [...new Set(
-
-        resultados
-            .filter(r => r.fuente && r.fuente.trim() !== "")
-            .map(r => r.fuente.trim())
-
-    )].sort((a, b) => a.localeCompare(b, "es"));
-    document.getElementById("tituloCabecera").textContent = municipio;
-    document.getElementById("subtituloCabecera").textContent = provincia;
-    const tituloCabecera = document.getElementById("tituloCabecera");
-    tituloCabecera.setAttribute("tabindex", "-1");
-    
-    // SEO dinámico
-    document.title = `${municipio} | EuskalAtlas`;
-
-    const descripcion =
-        `${municipio} es un municipio con referencias a la mitología vasca. Consulta los seres mitológicos documentados y la bibliografía disponible en EuskalAtlas.`;
-
-    let metaDescripcion = document.querySelector('meta[name="description"]');
-
-    if (!metaDescripcion) {
-        metaDescripcion = document.createElement("meta");
-        metaDescripcion.name = "description";
-        document.head.appendChild(metaDescripcion);
-    }
-
-    metaDescripcion.content = descripcion;
-    
-    // ==========================
-        // SCHEMA.ORG
-        // ==========================
-
-        const schema = {
-            "@context": "https://schema.org",
-            "@type": "Article",
-            "headline": municipio,
-            "description": descripcion,
-            "url": window.location.href,
-            "mainEntityOfPage": window.location.href,
-            "inLanguage": idioma,
-            "author": {
-                "@type": "Organization",
-                "name": "EuskalAtlas"
-            },
-            "publisher": {
-                "@type": "Organization",
-                "name": "EuskalAtlas",
-                "url": "https://euskalatlas.com"
-            }
-        };
-     document.getElementById("schema-jsonld").textContent =
-    JSON.stringify(schema);   
-    
-    const volver = document.querySelector(".volver-atras");
-
-    volver.textContent = interfaz[idioma].volver;
-
-    volver.onclick = function (e) {
-
-        e.preventDefault();
-
-        if (history.length > 1) {
-            history.back();
-        } else {
-            window.location.href = "index.html";
-        }
-
-    };
-    contenido.innerHTML = "<div class='contenido'></div>";
-        
-        const categoriasOrden = [
-        "Figuras mitológicas femeninas",
-        "Figuras mitológicas masculinas",
-        "Seres zoomorfos",
-        "Fenómenos y manifestaciones naturales",
-        "Otras entidades y motivos mitológicos"
-    ];
-
-    const numenesPorCategoria = {};
-
-    resultados.forEach(r => {
-
-        if(!r.Categoria || !r.numen) return;
-
-        const categoria = r.Categoria.trim();
-        const numen = r.numen.trim();
-
-        if(!numenesPorCategoria[categoria]){
-            numenesPorCategoria[categoria] = new Set();
-        }
-
-        numenesPorCategoria[categoria].add(numen);
-
-    });
-
-    let listaNumenes = "";
-
-    categoriasOrden.forEach(categoria => {
-
-        if(!numenesPorCategoria[categoria]) return;
-
-        const lista = [...numenesPorCategoria[categoria]]
-            .sort((a,b)=>a.localeCompare(b,"es"));
-        const ficha = fichasNumenes.find(n =>
-        n.nombre.es === lista[0]
-    );
-
-        const nombreCategoria = ficha
-            ? ficha.categoria[idioma]
-            : categoria;
-        listaNumenes += `
-
-    <div class="categoria-numenes">
-
-    <h3>${nombreCategoria}</h3>
-
-
-        <div class="lista-numenes">
-
-            ${lista.map(numen=>`
-
-                <a class="numen"
-                href="numen.html?numen=${encodeURIComponent(numen)}">
-
-                    ${numen}
-
-                </a>
-
-            `).join("")}
-
-        </div>
-
-    </div>
-
-    `;
-
-    });
-        const listaFuentes = fuentes.map(fuente => `
-            <li>${fuente}</li>
-        `).join("");
-        let mensajeSinDatos = "";
-
-        if (numenes.length === 0) {
-
-            contenido.innerHTML = `
-                <div class="contenido">
-
-            <div class="sin-datos">
-
-                <h3>ℹ️ ${interfaz[idioma].sinReferencias}</h3>
-
-                <p>
-                    ${interfaz[idioma].sinReferenciasTexto1}
-                </p>
-
-                <p>
-                    ${interfaz[idioma].sinReferenciasTexto2}
-                </p>
-
-            </div>
-
-        </div>
-            `;
-
-        return;
-
-    }
-    // ==========================
-    // HTML
-    // ==========================
-
-    contenido.innerHTML = `
-
-
-        <div class="contenido">
-
-            <div class="resumen">
-
-                <div class="tarjeta">
-
-                    <img
-                        src="imagenes/iconos/ser-mitologico.webp"
-                        class="icono-tarjeta"
-                        alt="">
-
-                    <div>
-
-                        <div class="numero">${numenes.length}</div>
-
-                        <div class="texto">
-                            ${numenes.length === 1
-                                ? interfaz[idioma].serMitologico
-                                : interfaz[idioma].seresMitologicos}
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <div class="tarjeta">
-
-                    <img
-                        src="imagenes/iconos/bibliografia.webp"
-                        class="icono-tarjeta"
-                        alt="">
-
-                    <div>
-
-                        <div class="numero">${fuentes.length}</div>
-
-                        <div class="texto">
-                            ${fuentes.length === 1
-                                ? interfaz[idioma].fuente
-                                : interfaz[idioma].fuentes}
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-            <div class="informacion">
-            ${mensajeSinDatos}
-
-            <section class="bloque">
-
-            <h3>${interfaz[idioma].seresDocumentados}</h3>
-                <p>
-                    ${interfaz[idioma].seleccionarSer}
-                </p>
-
-                ${listaNumenes}
-
-            </section>
-
-            <section class="bloque">
-
-                <h3>${interfaz[idioma].bibliografia}</h3>
-
-                <ul class="bibliografia">
-
-                    ${listaFuentes}
-
-                </ul>
-
-            </section>
-
-        </div>
-
-        </div>
-
-    `;
-    if (typeof gtag === "function") {
-        gtag("event", "abrir_municipio", {
-            municipio_nombre: municipio,
-            municipio_provincia: provincia,
-            idioma: idioma
-        });
-    }
-
-    return;
-
-
+function escaparMunicipio(texto) {
+    return String(texto ?? "").replace(/[&<>"']/g, caracter => ({
+        "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+    })[caracter]);
 }
 
+// Dantzak desaktibatuta aldi baterako udalerrien fitxetan.
+ // Datuak eta bistaratze-kodea gordetzen dira, gero berriz aktibatzeko.
+const DANZAS_VISIBLES_EN_FICHA_MUNICIPIO = false;
 
-cargarMunicipio();
+function cargarMunicipioCompleto() {
+    if (!mitologia.length) {
+        setTimeout(cargarMunicipioCompleto, 100);
+        return;
+    }
+
+    const contenido = document.getElementById("contenido");
+    const mitologiaMunicipio = mitologia.filter(r =>
+        (r.municipio || "").trim().toLocaleLowerCase() === (municipio || "").trim().toLocaleLowerCase()
+    );
+
+    if (!DANZAS_VISIBLES_EN_FICHA_MUNICIPIO) {
+        pintarFichaMunicipio(contenido, mitologiaMunicipio, []);
+        return;
+    }
+
+    fetch("datos/dantzak.json")
+        .then(response => response.ok ? response.json() : [])
+        .catch(() => [])
+        .then(dantzak => pintarFichaMunicipio(contenido, mitologiaMunicipio, Array.isArray(dantzak) ? dantzak.filter(r =>
+            (r.municipio || "").trim().toLocaleLowerCase() === (municipio || "").trim().toLocaleLowerCase()
+        ) : []));
+}
+
+function pintarFichaMunicipio(contenido, registrosMitologia, registrosDantzak) {
+    const provincia = registrosMitologia[0]?.provincia || registrosDantzak[0]?.provincia || "";
+    const numenes = [...new Set(registrosMitologia.map(r => (r.numen || "").trim()).filter(Boolean))]
+        .sort((a,b) => a.localeCompare(b, idioma || "es", {sensitivity:"base"}));
+    const danzas = [...new Set(registrosDantzak.map(r => (r.dantza || "").trim()).filter(Boolean))]
+        .sort((a,b) => a.localeCompare(b, idioma || "es", {sensitivity:"base"}));
+    const bibliografia = [...new Set([
+        ...registrosMitologia.map(r => (r.fuente || "").trim()),
+        ...registrosDantzak.map(r => (r.fuente || "").trim())
+    ].filter(Boolean))].sort((a,b) => a.localeCompare(b, idioma || "es", {sensitivity:"base"}));
+
+    document.getElementById("tituloCabecera").textContent = municipio || "";
+    document.getElementById("subtituloCabecera").textContent = provincia;
+    document.title = `${municipio || "Municipio"} | EuskalAtlas`;
+    const descripcion = `${municipio || "Este municipio"} reúne referencias documentadas de mitología y danzas vascas en EuskalAtlas.`;
+    let meta = document.querySelector('meta[name="description"]');
+    if (!meta) { meta=document.createElement("meta"); meta.name="description"; document.head.appendChild(meta); }
+    meta.content = descripcion;
+    const schema = {
+        "@context":"https://schema.org", "@type":"Article",
+        "headline":municipio || "Municipio", "description":descripcion,
+        "url":window.location.href, "mainEntityOfPage":window.location.href,
+        "inLanguage":idioma, "author":{"@type":"Organization","name":"EuskalAtlas"},
+        "publisher":{"@type":"Organization","name":"EuskalAtlas","url":"https://euskalatlas.com"}
+    };
+    const schemaNode=document.getElementById("schema-jsonld");
+    if(schemaNode) schemaNode.textContent=JSON.stringify(schema);
+
+    const volver=document.querySelector(".volver-atras");
+    if(volver){
+        volver.textContent=interfaz[idioma].volver;
+        volver.onclick=function(e){e.preventDefault();if(history.length>1)history.back();else location.href="index.html";};
+    }
+
+    if (!registrosMitologia.length && !registrosDantzak.length) {
+        contenido.innerHTML = `<div class="contenido"><div class="sin-datos"><h3>${escaparMunicipio(interfaz[idioma].sinReferencias || "Sin referencias")}</h3></div></div>`;
+        return;
+    }
+
+    const tituloMitologia = ({eu:"Izaki mitologikoak dokumentatuta",es:"Seres mitológicos documentados",en:"Documented mythological beings",fr:"Êtres mythologiques documentés"})[idioma] || "Seres mitológicos documentados";
+    const tituloDanzas = ({eu:"Dantzak dokumentatuta",es:"Danzas documentadas",en:"Documented dances",fr:"Danses documentées"})[idioma] || "Danzas documentadas";
+    const tituloBibliografia = interfaz[idioma].bibliografia || "Bibliografía";
+    const sinDatos = ({eu:"Ez dago erregistrorik.",es:"No hay registros.",en:"No records.",fr:"Aucun enregistrement."})[idioma] || "No hay registros.";
+
+    const listaSeres = numenes.length
+        ? numenes.map(n => `<a class="numen" href="numen.html?numen=${encodeURIComponent(n)}">${escaparMunicipio(n)}</a>`).join("")
+        : `<p>${sinDatos}</p>`;
+    const listaDanzas = danzas.length
+        ? danzas.map(d => `<a class="numen" href="dantza.html?dantza=${encodeURIComponent(d)}&municipio=${encodeURIComponent(municipio)}">${escaparMunicipio(d)}</a>`).join("")
+        : `<p>${sinDatos}</p>`;
+    const listaBibliografia = bibliografia.map(f => `<li>${escaparMunicipio(f)}</li>`).join("");
+
+    contenido.innerHTML = `
+      <div class="contenido">
+        <div class="resumen">
+          <div class="tarjeta">
+            <img src="imagenes/iconos/ser-mitologico.webp" class="icono-tarjeta" alt="">
+            <div><div class="numero">${numenes.length}</div><div class="texto">${tituloMitologia}</div></div>
+          </div>
+          ${DANZAS_VISIBLES_EN_FICHA_MUNICIPIO ? `
+          <div class="tarjeta">
+            <img src="imagenes/iconos/danzas.webp" class="icono-tarjeta" alt="">
+            <div><div class="numero">${danzas.length}</div><div class="texto">${tituloDanzas}</div></div>
+          </div>` : ""}
+          <div class="tarjeta">
+            <img src="imagenes/iconos/bibliografia.webp" class="icono-tarjeta" alt="">
+            <div><div class="numero">${bibliografia.length}</div><div class="texto">${tituloBibliografia}</div></div>
+          </div>
+        </div>
+        <div class="informacion">
+          <div class="municipioDosColumnas">
+            <section class="bloque">
+              <h3>${tituloMitologia}</h3>
+              <div class="lista-numenes">${listaSeres}</div>
+            </section>
+            ${DANZAS_VISIBLES_EN_FICHA_MUNICIPIO ? `
+            <section class="bloque">
+              <h3>${tituloDanzas}</h3>
+              <div class="lista-numenes">${listaDanzas}</div>
+            </section>` : ""}
+          </div>
+          <section class="bloque bloqueBibliografia">
+            <h3>${tituloBibliografia}</h3>
+            <ul class="bibliografia">${listaBibliografia}</ul>
+          </section>
+        </div>
+      </div>
+    `;
+
+    if (typeof gtag === "function") {
+        gtag("event", "abrir_municipio", {municipio_nombre:municipio, municipio_provincia:provincia, idioma:idioma});
+    }
+}
+
+window.cargarMunicipio = cargarMunicipioCompleto;
+cargarMunicipioCompleto();

@@ -1211,3 +1211,92 @@ body.texto-grande .bibliografia li{
         margin:13px 0 10px;
     }
 }
+
+/* Ficha municipal: mitología y danzas en columnas, bibliografía completa al final */
+.municipioDosColumnas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
+.municipioDosColumnas>.bloque{min-width:0}
+.municipioDosColumnas .lista-numenes{display:flex;flex-direction:column;gap:7px}
+@media(max-width:700px){.municipioDosColumnas{grid-template-columns:minmax(0,1fr)}}
+
+
+
+/* FOOTER GLOBAL UNIFICADO — mismo contenido y alineación en todas las páginas */
+footer {
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 40px;
+    padding: 30px 20px;
+    background: #1f4d37;
+    color: #fff;
+    text-align: center;
+}
+footer .footerContenido {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    text-align: center;
+}
+footer .footerMarca {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    text-align: center;
+}
+footer .footerLogo {
+    display: block;
+    width: 65px;
+    max-width: 65px;
+    height: auto;
+    max-height: 80px;
+    object-fit: contain;
+    margin: 0 auto 8px;
+}
+footer .footerMarca h3 {
+    margin: 0 0 8px;
+    color: #fff;
+    text-align: center;
+    font-family: 'Cinzel', serif;
+    font-size: 1.9rem;
+}
+footer .footerMarca p {
+    margin: 6px 0;
+    color: #fff;
+    text-align: center;
+    line-height: 1.5;
+}
+footer .footerContacto {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px 24px;
+    margin: 18px 0 14px;
+    text-align: center;
+}
+footer .footerContacto a {
+    color: #fff;
+    text-decoration: none;
+    text-align: center;
+    transition: color .2s ease;
+}
+footer .footerContacto a:hover {
+    color: #d8c17a;
+}
+footer .copyright {
+    margin: 14px 0 0;
+    color: rgba(255,255,255,.65);
+    font-size: .85rem;
+    text-align: center;
+}
+@media (max-width: 700px) {
+    footer { padding: 26px 16px; }
+    footer .footerContacto { flex-direction: column; gap: 10px; }
+}

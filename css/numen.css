@@ -17,7 +17,7 @@ body{
 
     flex:1;
 
-    max-width:1280px;
+    max-width:1100px;
     width:100%;
 
     margin:20px auto 50px auto;
@@ -313,41 +313,25 @@ body{
 
 }
 
+
 .contenidoPrincipal{
 
     display:grid;
-    grid-template-columns:1fr 1fr;
-
+    grid-template-columns:1.6fr 1.4fr;
     column-gap:40px;
-    row-gap:25px;
-
+    row-gap:18px;
     align-items:start;
 
     grid-template-areas:
-        "descripcion descripcion"
-        "presencia mapa"
-        "bibliografia bibliografia";
+        "descripcion mapa"
+        "presencia bibliografia";
 
 }
 
-.bloqueDescripcion{
-    grid-area:descripcion;
-}
-
-.bloqueMapa{
-    grid-area:mapa;
-    align-self:start;
-    margin-top: 0;
-}
-
-.bloquePresencia{
-    grid-area:presencia;
-    margin-top:0;
-}
-
-.bloqueBibliografia{
-    grid-area:bibliografia;
-}
+.bloqueDescripcion{grid-area:descripcion;}
+.bloqueMapa{grid-area:mapa;}
+.bloquePresencia{grid-area:presencia;margin-top: -300px;} /*subir el bloque en el escritorio de los municpios*/
+.bloqueBibliografia{grid-area:bibliografia;}
 
 .bloqueDescripcion p{
 
@@ -374,7 +358,7 @@ header{
 
     position:relative;
 
-    max-width:1280px;
+    max-width:1200px;
 
     margin:0 auto;
 
@@ -432,7 +416,7 @@ header{
 
     position:absolute;
 
-    right:0px;
+    right:-50px;
 
     top:50%;
 
@@ -483,7 +467,7 @@ footer{
 
 .footerContenido{
 
-    max-width:1280px;
+    max-width:1100px;
 
     margin:auto;
 
@@ -587,135 +571,6 @@ footer{
 }
 
 
-#accionesCabecera{
-
-    position:absolute;
-
-    top:18px;
-
-    right:25px;
-
-    display:flex;
-
-    flex-direction:column;
-
-    align-items:flex-end;
-
-    gap:8px;
-
-}
-
-#botonesAccesibilidad{
-    display:flex;
-    gap:10px;
-    justify-content: center;
-}
-
-.accesibilidad{
-
-    width:30px;
-    height:24px;
-
-    border:1px solid transparent;
-
-    background:transparent;
-
-    color:#d4af37;
-
-    cursor:pointer;
-
-    font-size:14px;
-
-    border-radius:4px;
-
-    transition:.2s;
-
-}
-
-.accesibilidad.activo{
-
-    border:1px solid #d4af37;
-
-    background:#d4af37;
-
-    color:#1b4332;
-
-}
-
-.accesibilidad:hover{
-
-    border:1px solid #d4af37;
-
-    background:rgba(212,175,55,.15);
-
-}
-/* ===========================
-   MODO ALTO CONTRASTE
-=========================== */
-
-body.alto-contraste{
-
-    background:#ffffff;
-    color:#000;
-
-}
-
-body.alto-contraste header{
-
-    background:#102b20;
-
-}
-
-body.alto-contraste header h1,
-body.alto-contraste header p,
-body.alto-contraste .volver a{
-
-    color:#fff;
-
-}
-
-body.alto-contraste h3,
-body.alto-contraste h4,
-body.alto-contraste .provincia{
-
-    color:#000;
-
-}
-
-body.alto-contraste .tarjeta{
-
-    border:2px solid #000;
-    box-shadow:0 4px 12px rgba(0,0,0,.25);
-
-}
-
-body.alto-contraste #mapaNumen{
-
-    border:2px solid #000;
-
-}
-
-body.alto-contraste .subtituloMapa{
-
-    color:#333;
-
-}
-
-body.alto-contraste .municipio-link{
-
-    color:#000;
-    font-weight:600;
-
-}
-
-body.alto-contraste button:focus,
-body.alto-contraste a:focus{
-
-    outline:4px solid #ffbf47;
-    outline-offset:4px;
-
-}
-
 @media (max-width:900px){
 
     .contenido{
@@ -748,14 +603,9 @@ body.alto-contraste a:focus{
 
     .resumen{
 
-    display:grid;
-    grid-template-columns:repeat(2, minmax(0, 1fr));
-    gap:12px;
-
-    width:100%;
-    max-width:400px;
-
-    margin:0 auto;
+        display:grid;
+        grid-template-columns:repeat(2, minmax(0,1fr));
+        gap:14px;
 
     }
 
@@ -763,9 +613,6 @@ body.alto-contraste a:focus{
 
         width:100%;
         max-width:none;
-        /*min-height: 110px;*/
-
-        padding:16px;
 
     }
 
@@ -914,8 +761,7 @@ body.alto-contraste a:focus{
     .tarjeta{
 
         width:100%;
-        max-width:150px;
-        /*min-height: 110px;*/
+        max-width:320px;
 
         padding:16px;
 
@@ -1023,646 +869,195 @@ body.alto-contraste a:focus{
         margin:10px auto 0;
 
     }
-        /* ORDEN DE LA FICHA EN MÓVIL */
-
-    .bloqueDescripcion{
-        order:1;
-    }
-
-    .bloqueMapa{
-        order:2;
-    }
-
-    .bloquePresencia{
-        order:3;
-    }
-
-    .bloqueBibliografia{
-        order:4;
-    }
-
-    /* FOTO ENCIMA DE LA DESCRIPCIÓN */
-
-    .descripcionSuperior{
-
-        grid-template-columns:1fr;
-
-        gap:20px;
-
-    }
-
-    .imagenDescripcion{
-
-        order:-1;
-
-        justify-content:center;
-
-    }
-
-    .textoDescripcion{
-
-        order:2;
-
-    }
-
-    .imagenNumen{
-        width:220px;
-        height:220px;
-        min-width:220px;
-        min-height:220px;
-        max-width:220px;
-        max-height:220px;
-
-        object-fit:contain;
-
-        background:#E9DED2;
-        border-radius:50%;
-
-        padding:20px;
-        box-sizing:border-box;
-
-        margin:0 auto;
-
-        visibility:hidden;
-    }
 }
 
-/* ===========================
-   TEXTO GRANDE
-=========================== */
-
-body.texto-grande .bloqueDescripcion p{
-
-    font-size:1.18rem;
-
-    line-height:1.9;
-
+/* =========================================================
+   FICHA DE NÚMEN: TRES COLUMNAS
+   Izquierda: presencia geográfica
+   Centro: mapa
+   Derecha: ilustración
+========================================================= */
+.contenidoPrincipal {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(240px, .85fr);
+    grid-template-areas:
+        "presencia mapa imagen"
+        "bibliografia bibliografia bibliografia";
+    column-gap: 28px;
+    row-gap: 30px;
+    align-items: start;
 }
 
-body.texto-grande .provincia{
-
-    font-size:24px;
-
+.bloquePresencia {
+    grid-area: presencia;
+    margin-top: 0 !important;
+    min-width: 0;
 }
 
-body.texto-grande .lista-municipios li{
-
-    font-size:18px;
-
+.bloqueMapa {
+    grid-area: mapa;
+    min-width: 0;
+    margin-top: 0;
 }
 
-body.texto-grande .municipio-link{
-
-    font-size:18px;
-
-}
-
-body.texto-grande .bibliografia li{
-
-    font-size:19px;
-
-}
-
-body.texto-grande h3{
-
-    font-size:30px;
-
-}
-
-body.texto-grande h4{
-
-    font-size:24px;
-
-}
-body.texto-grande .tarjeta{
-
-    padding:24px;
-
-}
-
-body.texto-grande .icono-tarjeta{
-
-    width:56px;
-    height:56px;
-
-}
-
-body.texto-grande .numero{
-
-    font-size:2.3rem;
-
-}
-
-body.texto-grande .texto{
-
-    font-size:1.25rem;
-
-    line-height:1.3;
-
-}
-body.texto-grande .tarjeta{
-
-    width:260px;
-
-}
-
-.descripcionSuperior{
-
-    display:grid;
-
-    grid-template-columns:2fr 280px;
-
-    gap:35px;
-
-    align-items:start;
-
-}
-
-.textoDescripcion p{
-
-    margin:0;
-
-    text-align:justify;
-
-    line-height:1.8;
-
-}
-
-.imagenDescripcion{
-
-    display:flex;
-
-    justify-content:center;
-
+.imagen-numen {
+    grid-area: imagen;
+    min-width: 0;
+    display: flex;
     align-items: flex-start;
-
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    text-align: center;
 }
 
-.imagenNumen{
-
-    width:260px;
-    height:260px;
-
-    object-fit:contain;
-
-    background:#E9DED2;
-
-    border-radius:50%;
-
-    padding:20px;
-
-    box-sizing:border-box;
-
-    visibility:hidden;
-
+.imagen-numen img {
+    display: block;
+    width: 100%;
+    max-width: 340px;
+    max-height: 390px;
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto;
+    padding: 0;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    mix-blend-mode: multiply;
 }
 
-.imagenNumen.cargada{
-
-    visibility:visible;
-
+.bloqueBibliografia {
+    grid-area: bibliografia;
+    min-width: 0;
 }
 
-@media (max-width:768px){
-
-    .descripcionSuperior{
-
-        grid-template-columns:1fr;
-
-        gap:20px;
-
+/* En pantallas medianas, priorizar el mapa y equilibrar las columnas. */
+@media (max-width: 1100px) and (min-width: 901px) {
+    .contenidoPrincipal {
+        grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+        grid-template-areas:
+            "presencia mapa"
+            "imagen mapa"
+            "bibliografia bibliografia";
+        column-gap: 24px;
     }
 
-    .imagenDescripcion{
-
-        order:-1;
-
-        justify-content:center;
-
+    .imagen-numen img {
+        max-width: 300px;
+        max-height: 300px;
     }
-
-    .textoDescripcion{
-
-        order:2;
-
-    }
-
 }
 
-.contadorMunicipios{
-    font-size:0.8em;
-    font-weight:500;
-}
-
-/* ===========================
-   AJUSTES A+ — TEXTOS ADICIONALES
-=========================== */
-
-body.texto-grande .bloqueDescripcion p{
-    font-size:1.5rem;
-    line-height:1.9;
-}
-
-body.texto-grande .volver a{
-    font-size:25px;
-}
-
-body.texto-grande .bibliografia li{
-    font-size:25px;
-    line-height:1.6;
-}
-
-body.texto-grande .subtituloMapa{
-    font-size:1.5rem;
-    font-size:25px;
-}
-
-body.texto-grande .bloquePresencia p{
-    font-size:1.25rem;
-    line-height:1.6;
-}
-
-body.texto-grande .bloquePresencia > p{
-    font-size:1.5rem;
-    line-height:1.6;
-}
-
-
-/* =========================================================
-   AJUSTES MÓVIL — FICHA DE SER MITOLÓGICO
-   Mantiene el criterio visual de la ficha de municipio.
-   No modifica escritorio ni el modo A+.
-========================================================= */
-
-@media (max-width:768px) {
-
-    /* CABECERA */
-    body:not(.texto-grande) header {
-        padding:12px 12px 14px;
+/* En móvil, apilar sin perder el orden lógico. */
+@media (max-width: 900px) {
+    .contenidoPrincipal {
+        display: flex;
+        flex-direction: column;
+        gap: 26px;
     }
 
-    body:not(.texto-grande) .cabecera {
-        gap:8px;
+    .bloquePresencia,
+    .bloqueMapa,
+    .imagen-numen,
+    .bloqueBibliografia {
+        width: 100%;
     }
 
-    body:not(.texto-grande) .izquierda {
-        gap:7px;
+    .imagen-numen {
+        order: 3;
     }
 
-    body:not(.texto-grande) .logo {
-        width:50px;
-        height:50px;
-    }
-
-    body:not(.texto-grande) .titulo h1 {
-        font-size:1.65rem;
-        line-height:1.12;
-        overflow-wrap:anywhere;
-    }
-
-    body:not(.texto-grande) .titulo p {
-        font-size:.9rem;
-        margin-top:3px;
-    }
-
-    body:not(.texto-grande) .volver {
-        gap:7px;
-        margin-top:7px;
-    }
-
-    body:not(.texto-grande) .volver a {
-        font-size:14px;
-        line-height:1.25;
-    }
-
-    /* CONTENIDO */
-    body:not(.texto-grande) .contenido {
-        padding-left:14px;
-        padding-right:14px;
-        margin:8px auto 24px;
-    }
-
-    body:not(.texto-grande) .contenidoPrincipal {
-        display:flex;
-        flex-direction:column;
-        gap:18px;
-    }
-
-    body:not(.texto-grande) .bloque {
-        width:100%;
-        margin-top:8px;
-        margin-bottom:0;
-    }
-
-    /* TARJETAS DE RESUMEN */
-    body:not(.texto-grande) .resumen {
-        display:grid;
-        grid-template-columns:repeat(2,minmax(0,1fr));
-        gap:9px;
-        width:100%;
-        max-width:100%;
-        margin:0 auto;
-    }
-
-    body:not(.texto-grande) .tarjeta {
-        width:100%;
-        max-width:none;
-        min-width:0;
-        box-sizing:border-box;
-        gap:7px;
-        padding:9px 7px;
-        border-radius:12px;
-    }
-
-    body:not(.texto-grande) .icono-tarjeta {
-        width:32px;
-        height:32px;
-    }
-
-    body:not(.texto-grande) .tarjeta img {
-        width:36px;
-        height:36px;
-    }
-
-    body:not(.texto-grande) .numero {
-        font-size:1.5rem;
-        line-height:1;
-    }
-
-    body:not(.texto-grande) .texto {
-        margin-top:3px;
-        font-size:12px;
-        line-height:1.2;
-    }
-
-    /* TÍTULOS PRINCIPALES: mismo tamaño que la ficha de municipio */
-    body:not(.texto-grande) .bloque h3 {
-        display:block;
-        font-size:18px;
-        font-weight:600;
-        line-height:1.2;
-        margin-top:17px;
-        margin-bottom:9px;
-        padding-bottom:6px;
-        border-bottom:2px solid #1b4332;
-    }
-
-    body:not(.texto-grande) .bloque h3::after {
-        content:none;
-    }
-
-    /* SUBTÍTULOS */
-    body:not(.texto-grande) .bloque h4 {
-        font-size:14px;
-        font-weight:600;
-        line-height:1.3;
-        margin-top:14px;
-        margin-bottom:7px;
-    }
-
-    /* DESCRIPCIÓN */
-    body:not(.texto-grande) .bloqueDescripcion p,
-    body:not(.texto-grande) .textoDescripcion p,
-    body:not(.texto-grande) .columnaIzquierda .bloque:first-child p {
-        font-size:14px;
-        line-height:1.5;
-        text-align:left;
-        text-justify:auto;
-        margin-top:0;
-        margin-bottom:10px;
-    }
-
-    /* IMAGEN DEL SER */
-    body:not(.texto-grande) .descripcionSuperior {
-        grid-template-columns:1fr;
-        gap:12px;
-    }
-
-    body:not(.texto-grande) .imagenDescripcion {
-        order:-1;
-        justify-content:center;
-    }
-
-    body:not(.texto-grande) .textoDescripcion {
-        order:2;
-    }
-
-    body:not(.texto-grande) .imagenNumen {
-        width:180px;
-        height:180px;
-        min-width:180px;
-        min-height:180px;
-        max-width:180px;
-        max-height:180px;
-        padding:14px;
-        margin:0 auto;
-    }
-
-    /* PRESENCIA GEOGRÁFICA */
-    body:not(.texto-grande) .provincia {
-        font-size:16px;
-        line-height:1.25;
-        margin-top:13px;
-        margin-bottom:5px;
-    }
-
-    body:not(.texto-grande) .lista-municipios {
-        margin:6px 0 10px 12px;
-    }
-
-    body:not(.texto-grande) .lista-municipios li {
-        font-size:13px;
-        line-height:1.4;
-        margin:5px 0;
-    }
-
-    body:not(.texto-grande) .municipio-link {
-        font-size:13px;
-        line-height:1.4;
-    }
-
-    body:not(.texto-grande) .sin-municipios {
-        margin:6px 0 10px 12px;
-        font-size:13px;
-    }
-
-    /* MAPA */
-    body:not(.texto-grande) #mapaNumen {
-        width:100%;
-        max-width:100%;
-        height:280px;
-        margin:8px auto 0;
-        border-radius:14px;
-    }
-
-    body:not(.texto-grande) .subtituloMapa {
-        font-size:12px;
-        line-height:1.4;
-        margin-top:0;
-        margin-bottom:8px;
-    }
-
-    /* BIBLIOGRAFÍA */
-    body:not(.texto-grande) .bibliografia {
-        padding-left:18px;
-    }
-
-    body:not(.texto-grande) .bibliografia li {
-        font-size:13px;
-        line-height:1.45;
-        margin-bottom:7px;
-    }
-
-    /* PIE DE PÁGINA */
-    body:not(.texto-grande) footer {
-        margin-top:28px;
-        padding:22px 14px;
-    }
-
-    body:not(.texto-grande) .footerContenido h3 {
-        font-size:1.45rem;
-    }
-
-    body:not(.texto-grande) .footerContenido p,
-    body:not(.texto-grande) .footerContenido a {
-        font-size:13px;
-        line-height:1.45;
-    }
-
-    body:not(.texto-grande) .footerLinks {
-        gap:12px;
-        margin:13px 0 10px;
+    .imagen-numen img {
+        width: auto;
+        max-width: min(100%, 340px);
+        max-height: 300px;
     }
 }
 
 
-/* =========================================================
-   AJUSTE FINAL MÓVIL — TIPOGRAFÍA Y FOTO DE LA FICHA
-   Igualar jerarquía visual a la ficha de municipio.
-========================================================= */
 
-@media (max-width:768px) {
-
-    /* Títulos de los bloques */
-    body:not(.texto-grande) .contenidoPrincipal h3,
-    body:not(.texto-grande) .bloque h3 {
-        display:block;
-        font-size:18px !important;
-        font-weight:600;
-        line-height:1.2;
-        margin-top:17px;
-        margin-bottom:9px;
-        padding-bottom:6px;
-        border-bottom:2px solid #1b4332;
-    }
-
-    body:not(.texto-grande) .contenidoPrincipal h3::after,
-    body:not(.texto-grande) .bloque h3::after {
-        content:none !important;
-        display:none !important;
-    }
-
-    /* Subtítulos y nombres de provincia */
-    body:not(.texto-grande) .contenidoPrincipal h4,
-    body:not(.texto-grande) .bloque h4 {
-        font-size:14px;
-        font-weight:600;
-        line-height:1.3;
-        margin-top:14px;
-        margin-bottom:7px;
-    }
-
-    body:not(.texto-grande) .provincia {
-        font-size:16px;
-        line-height:1.25;
-    }
-
-    /* Texto: evitar los grandes huecos de la justificación */
-    body:not(.texto-grande) .bloqueDescripcion p,
-    body:not(.texto-grande) .bloqueDescripcion .textoDescripcion p,
-    body:not(.texto-grande) .textoDescripcion p,
-    body:not(.texto-grande) .contenidoPrincipal p {
-        font-size:14px;
-        line-height:1.5;
-        text-align:left !important;
-        text-justify:auto !important;
-        word-spacing:normal;
-        letter-spacing:normal;
-        hyphens:auto;
-    }
-
-    /* Foto del ser: más contenida, centrada y sin deformar */
-    body:not(.texto-grande) .imagenDescripcion {
-        width:100%;
-        justify-content:center;
-        align-items:center;
-        margin:0 auto 8px;
-    }
-
-    body:not(.texto-grande) .imagenNumen,
-    body:not(.texto-grande) .imagenDescripcion img {
-        width:160px;
-        height:160px;
-        min-width:160px;
-        min-height:160px;
-        max-width:160px;
-        max-height:160px;
-        object-fit:contain;
-        padding:12px;
-        box-sizing:border-box;
-        margin:0 auto;
-    }
-
-    /* Estadísticas: misma escala que la ficha de municipio */
-    body:not(.texto-grande) .resumen {
-        gap:9px;
-    }
-
-    body:not(.texto-grande) .tarjeta {
-        padding:9px 7px;
-        gap:7px;
-    }
-
-    body:not(.texto-grande) .numero {
-        font-size:1.5rem;
-    }
-
-    body:not(.texto-grande) .texto {
-        font-size:12px;
-        line-height:1.2;
-    }
-
-    /* Texto auxiliar y bibliografía */
-    body:not(.texto-grande) .subtituloMapa {
-        font-size:12px;
-        line-height:1.4;
-    }
-
-    body:not(.texto-grande) .bibliografia li {
-        font-size:13px;
-        line-height:1.45;
-    }
-
-    body:not(.texto-grande) .lista-municipios li,
-    body:not(.texto-grande) .municipio-link {
-        font-size:13px;
-        line-height:1.4;
-    }
+/* FOOTER GLOBAL UNIFICADO — mismo contenido y alineación en todas las páginas */
+footer {
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 40px;
+    padding: 30px 20px;
+    background: #1f4d37;
+    color: #fff;
+    text-align: center;
 }
-
-
-/* DESCRIPCIÓN DEL SER — TEXTO JUSTIFICADO EN MÓVIL */
-@media (max-width:768px) {
-    body:not(.texto-grande) .bloqueDescripcion p,
-    body:not(.texto-grande) .bloqueDescripcion .textoDescripcion p,
-    body:not(.texto-grande) .textoDescripcion p,
-    body:not(.texto-grande) .contenidoPrincipal p {
-        text-align:justify !important;
-        text-justify:inter-word !important;
-        text-align-last:auto;
-        word-spacing:normal;
-        letter-spacing:normal;
-        hyphens:auto;
-        -webkit-hyphens:auto;
-    }
+footer .footerContenido {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    text-align: center;
+}
+footer .footerMarca {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    text-align: center;
+}
+footer .footerLogo {
+    display: block;
+    width: 65px;
+    max-width: 65px;
+    height: auto;
+    max-height: 80px;
+    object-fit: contain;
+    margin: 0 auto 8px;
+}
+footer .footerMarca h3 {
+    margin: 0 0 8px;
+    color: #fff;
+    text-align: center;
+    font-family: 'Cinzel', serif;
+    font-size: 1.9rem;
+}
+footer .footerMarca p {
+    margin: 6px 0;
+    color: #fff;
+    text-align: center;
+    line-height: 1.5;
+}
+footer .footerContacto {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px 24px;
+    margin: 18px 0 14px;
+    text-align: center;
+}
+footer .footerContacto a {
+    color: #fff;
+    text-decoration: none;
+    text-align: center;
+    transition: color .2s ease;
+}
+footer .footerContacto a:hover {
+    color: #d8c17a;
+}
+footer .copyright {
+    margin: 14px 0 0;
+    color: rgba(255,255,255,.65);
+    font-size: .85rem;
+    text-align: center;
+}
+@media (max-width: 700px) {
+    footer { padding: 26px 16px; }
+    footer .footerContacto { flex-direction: column; gap: 10px; }
 }

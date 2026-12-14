@@ -8,6 +8,25 @@ let categoriasSeleccionadas = [];
 // APLICAR TODOS LOS FILTROS
 // ===============================
 const TODAS = "__TODAS__";
+
+// Comportamiento unificado de los cuatro selectores:
+// primera apertura: casillas vacías para elegir directamente;
+// después de confirmar: se conserva la selección aplicada.
+window.EA_modalFiltros = window.EA_modalFiltros || (() => {
+    const primeraApertura = { provincia: true, categoria: true, numen: true, bibliografia: true };
+    return {
+        preparar(tipo, selector, seleccionActual) {
+            const casillas = [...document.querySelectorAll(`${selector} input[type="checkbox"]`)];
+            if (primeraApertura[tipo]) {
+                casillas.forEach(c => { if (!c.disabled) c.checked = false; });
+            } else if (!seleccionActual.length) {
+                // Una selección vacía representa "todas"; al reabrir, se muestran marcadas.
+                casillas.forEach(c => { if (!c.disabled) c.checked = true; });
+            }
+        },
+        confirmar(tipo) { primeraApertura[tipo] = false; }
+    };
+})();
 // ======================================
 // REGISTROS COMPATIBLES PARA CADA FILTRO
 // ======================================
@@ -225,9 +244,10 @@ function filtroEstaRestringido(seleccionados, campo){
 
     });
 
-    // Ninguna selección = no hay resultados
+    // Sin selección, el filtro no debe restringir resultados.
+    // Todas las opciones deben permanecer disponibles.
     if(seleccionados.length === 0){
-        return true;
+        return false;
     }
 
     // Si están seleccionadas todas las opciones,
@@ -265,6 +285,7 @@ function aplicarFiltros(registros){
 // ==========================
 
 if(
+    autoresSeleccionados.length &&
     r.autor &&
     !autoresSeleccionados.includes(r.autor)
 ){
@@ -275,6 +296,7 @@ if(
             // ==========================
 
             if(
+                provinciasSeleccionadas.length &&
                 !provinciasSeleccionadas.includes(r.provincia)
             ){
                 return false;
@@ -285,8 +307,9 @@ if(
             // ==========================
 
             if(
+                categoriasSeleccionadas.length &&
                 r.Categoria &&
-        !categoriasSeleccionadas.includes(r.Categoria)
+                !categoriasSeleccionadas.includes(r.Categoria)
             ){
                 return false;
             }
@@ -296,6 +319,7 @@ if(
             // ==========================
 
             if(
+                numenesSeleccionados.length &&
                 !numenesSeleccionados.includes(r.numen)
             ){
                 return false;
@@ -316,6 +340,7 @@ function aplicarFiltrosSinNumenes(registros){
     // ==========================
 
     if(
+        autoresSeleccionados.length &&
         r.autor &&
         !autoresSeleccionados.includes(r.autor)
     ){
@@ -324,6 +349,7 @@ function aplicarFiltrosSinNumenes(registros){
 
         // Provincia
         if(
+            provinciasSeleccionadas.length &&
             !provinciasSeleccionadas.includes(r.provincia)
         ){
             return false;
@@ -331,8 +357,9 @@ function aplicarFiltrosSinNumenes(registros){
 
         // Categoría
         if(
-             r.Categoria &&
-    !categoriasSeleccionadas.includes(r.Categoria)
+            categoriasSeleccionadas.length &&
+            r.Categoria &&
+            !categoriasSeleccionadas.includes(r.Categoria)
         ){
             return false;
         }
@@ -752,6 +779,11 @@ function restablecerFiltros(){
         )
     ].sort();
 
+    // Restablecer también los filtros añadidos para el modo de danzas,
+    // sin alterar el comportamiento original de los filtros de mitología.
+    if (typeof window.EA_resetSharedFilters === "function") {
+        window.EA_resetSharedFilters();
+    }
 
     // ======================================
     // RECONSTRUIR LAS LISTAS
@@ -822,7 +854,13 @@ function prepararBuscador(inputId, listaId, botonAceptarId){
 
             visibles.forEach(fila=>{
 
-                fila.querySelector("input").checked = true;
+                // Algunas listas (especialmente seres mitológicos)
+                // incluyen encabezados de categoría sin checkbox.
+                // Solo marcamos filas que realmente contienen una casilla.
+                const checkbox = fila.querySelector('input[type="checkbox"]');
+                if(checkbox){
+                    checkbox.checked = true;
+                }
 
             });
 
@@ -830,18 +868,22 @@ function prepararBuscador(inputId, listaId, botonAceptarId){
 
     });
 
-    input.addEventListener("keydown", function(e){
+    const lista = document.getElementById(listaId);
 
-        if(e.key==="Enter"){
+if (lista) {
+    lista.addEventListener("keydown", function(e) {
 
+        if (e.key === "Enter") {
             e.preventDefault();
 
-            document
-                .getElementById(botonAceptarId)
-                .click();
+            const botonAceptar = document.getElementById(botonAceptarId);
 
+            if (botonAceptar) {
+                botonAceptar.click();
+            }
         }
 
     });
+}
 
 }

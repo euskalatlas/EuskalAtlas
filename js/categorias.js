@@ -273,15 +273,9 @@ document
 .getElementById("abrirCategorias")
 .addEventListener("click", function(){
 
-    if(!categoriasAbiertoAntes){
+actualizarListaCategorias();
 
-        categoriasSeleccionadas = [];
-
-        categoriasAbiertoAntes = true;
-
-    }
-
-    actualizarListaCategorias();
+    window.EA_modalFiltros?.preparar("categoria", "#listaCategorias", categoriasSeleccionadas);
 
     modalCategorias.classList.remove("oculto");
 
@@ -327,7 +321,9 @@ document
     // en los demás filtros
     actualizarListasDependientes();
 
-    actualizarResumenCategorias();
+    window.EA_modalFiltros?.confirmar("categoria");
+
+actualizarResumenCategorias();
 
     actualizarMapa();
 

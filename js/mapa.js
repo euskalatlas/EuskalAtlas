@@ -2,22 +2,54 @@
 // CREAR MAPA
 // ======================================
 
-const limites = L.latLngBounds(
+// ======================================
+// CREAR MAPA
+// ======================================
 
-    [41.9, -2.75],   // esquina suroeste
+// AJUSTES MANUALES DEL MAPA:
+// - CENTRO_INICIAL: mueve el centro del mapa [latitud, longitud].
+// - ZOOM_INICIAL: aumenta este valor para acercar el mapa.
+//   Ejemplo: 8 = vista amplia; 9 = más cerca; 10 = mucho más cerca.
+// - maxZoom: máximo zoom permitido al usar los controles.
 
-    [43.85, -0.70]    // esquina noreste
+const CENTRO_INICIAL = [42.8, -1.7];
 
-);
+// Zoom inicial adaptado al espacio real disponible.
+// Escritorio: conserva el encuadre actual.
+// Tablet: abre un poco más para mostrar mejor Euskal Herria.
+// Móvil: abre todavía más para evitar que el territorio quede recortado.
+function obtenerZoomInicial() {
+    const ancho = window.innerWidth;
+
+    if (ancho <= 700) return 7.0;
+    if (ancho <= 1050) return 7.5;
+    return 8.45;
+}
+
+let ZOOM_INICIAL = obtenerZoomInicial();
 
 var mapa = L.map("mapa",{
     minZoom:7,
-    maxZoom:12,
-    // maxBounds:limites,
-    // maxBoundsViscosity:1.0,
+    maxZoom:14,
+    zoomSnap:0.15,
+    zoomDelta:0.15,
     zoomAnimation:false,
     fadeAnimation:false,
     markerZoomAnimation:false
+});
+
+mapa.setView(CENTRO_INICIAL, ZOOM_INICIAL);
+
+// Guardamos la vista inicial según el dispositivo y distinguimos
+// los cambios automáticos de los movimientos manuales del usuario.
+let vistaInicial = {
+    center: mapa.getCenter(),
+    zoom: mapa.getZoom()
+};
+let vistaManualUsuario = false;
+
+mapa.on("zoomstart dragstart", function () {
+    vistaManualUsuario = true;
 });
 
 // Traducir botones de zoom
@@ -27,16 +59,13 @@ const botonZoomMas = mapa.zoomControl.getContainer().querySelector(".leaflet-con
 const botonZoomMenos = mapa.zoomControl.getContainer().querySelector(".leaflet-control-zoom-out");
 
 
-mapa.fitBounds(limites, {
-    padding:[15,15]
-});
+mapa.setView(CENTRO_INICIAL, ZOOM_INICIAL);
 
 window.addEventListener("load", () => {
     setTimeout(() => {
         mapa.invalidateSize();
-        mapa.fitBounds(limites, {
-            padding:[15,15]
-        });
+        actualizarVistaInicial();
+        mapa.setView(vistaInicial.center, vistaInicial.zoom);
     },400);
 });
 
@@ -55,19 +84,19 @@ leyenda.onAdd = function () {
 leyenda.addTo(mapa);
 
 
-const vistaInicial = {
-    center: mapa.getCenter(),
-    zoom: mapa.getZoom()
-};
+function actualizarVistaInicial() {
+    ZOOM_INICIAL = obtenerZoomInicial();
+    vistaInicial = {
+        center: L.latLng(CENTRO_INICIAL[0], CENTRO_INICIAL[1]),
+        zoom: ZOOM_INICIAL
+    };
+}
 
 function centrarMapa() {
-
     mapa.closePopup();
-
-    mapa.fitBounds(limites,{
-        padding:[15,15]
-    });
-
+    actualizarVistaInicial();
+    vistaManualUsuario = false;
+    mapa.setView(vistaInicial.center, vistaInicial.zoom);
 }
 
 const botonCentrar = L.control({ position: "topleft" });
@@ -167,12 +196,11 @@ Promise.all([
 
                 mouseover: function (e) {
 
+                    // El hover solo resalta el contorno: no modifica el relleno
+                    // temático, que depende del modo y de los filtros activos.
                     e.target.setStyle({
-
-                        weight:3,
-                        color:"#1b4332",
-                        fillOpacity:0.9
-
+                        weight: 3,
+                        color: "#1b4332"
                     });
 
                     layer.bindTooltip(
@@ -416,7 +444,15 @@ window.addEventListener("resize", function () {
 
     setTimeout(function () {
         mapa.invalidateSize();
-    }, 100);
+
+        // Si la persona no ha movido ni ampliado el mapa,
+        // adaptamos el encuadre al nuevo tamaño de pantalla.
+        // Si ya lo ha manipulado, respetamos su vista.
+        if (!vistaManualUsuario) {
+            actualizarVistaInicial();
+            mapa.setView(vistaInicial.center, vistaInicial.zoom);
+        }
+    }, 150);
 
 });
 

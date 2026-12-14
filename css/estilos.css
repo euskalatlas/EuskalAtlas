@@ -3902,3 +3902,6311 @@ body.texto-grande .accesibilidad{
     }
 
 }
+
+/* NUEVA DISTRIBUCIÓN: FILTROS A LA IZQUIERDA, MAPA GRANDE Y RESULTADOS DEBAJO */
+.layoutPrincipal{
+    width:min(1900px,calc(100% - 48px));
+    margin:22px auto 40px;
+    display:grid;
+    grid-template-columns:285px minmax(0,1fr);
+    gap:24px;
+    align-items:start;
+}
+#barraFiltros{
+    min-width:0;background:#fbfaf7;border:1px solid #e8e3d9;border-radius:16px;
+    padding:16px;box-sizing:border-box;box-shadow:0 5px 18px rgba(0,0,0,.045);
+}
+#barraFiltros .panel{
+    display:flex;flex-direction:column;width:100%;max-width:none;padding:0;margin:0;
+    gap:10px;box-sizing:border-box;
+}
+#barraFiltros .selectorCard{width:100%;min-width:0;box-sizing:border-box;}
+#barraFiltros .panelExplorar{width:100%;padding:14px 0 0;justify-content:stretch;box-sizing:border-box;}
+#barraFiltros .explorarBotones{display:flex;flex-direction:column;width:100%;max-width:none;gap:10px;}
+#barraFiltros .tarjetaAccion{width:100%;min-width:0;box-sizing:border-box;padding:12px;}
+#barraFiltros .infoFiltros{margin:14px 0 0;width:100%;box-sizing:border-box;}
+.zonaMapa{min-width:0;display:flex;flex-direction:column;gap:18px;}
+#contenedorMapa{width:100%;max-width:none;display:block;margin:0;}
+#mapa{width:100%;height:min(78vh,900px);min-height:620px;border-radius:16px;}
+#panelResultados{width:100%;max-width:none;box-sizing:border-box;margin:0;}
+#listaMunicipios{height:220px;}
+@media(max-width:1050px){
+ .layoutPrincipal{width:calc(100% - 28px);grid-template-columns:1fr;gap:16px;}
+ #barraFiltros .panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));}
+ #barraFiltros .explorarBotones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));}
+ #mapa{height:65vh;min-height:430px;}
+}
+@media(max-width:600px){
+ .layoutPrincipal{width:calc(100% - 20px);margin-top:12px;}
+ #barraFiltros{padding:12px;}
+ #barraFiltros .panel{grid-template-columns:1fr;}
+ #barraFiltros .explorarBotones{grid-template-columns:1fr;}
+ #mapa{height:58vh;min-height:360px;}
+ #panelResultados{padding:14px;}
+}
+
+
+/* CALENDARIO LATERAL */
+#calendarioLateral{
+    margin-top:20px;
+    padding:17px 15px 16px;
+    background:#fbfaf7;
+    border:1px solid #e8e3d9;
+    border-radius:16px;
+    box-shadow:0 5px 18px rgba(0,0,0,.045);
+    color:#263b30;
+    box-sizing:border-box;
+}
+.calendarioCabecera{
+    display:flex; align-items:center; justify-content:space-between; gap:8px;
+    margin-bottom:15px;
+}
+.calendarioCabecera h2{
+    margin:0; font-family:inherit; font-size:17px; font-weight:700;
+    text-transform:capitalize; color:#214d37;
+}
+.calendarioNavegacion{display:flex; gap:5px;}
+.calendarioNavegacion button{
+    width:29px; height:29px; padding:0; border:1px solid #e1e4dc;
+    border-radius:50%; background:#fff; color:#214d37; font-size:21px;
+    line-height:1; cursor:pointer; transition:background .2s,color .2s;
+}
+.calendarioNavegacion button:hover{background:#214d37;color:#fff;}
+.calendarioDiasSemana,.calendarioDias{
+    display:grid; grid-template-columns:repeat(7,minmax(0,1fr));
+    text-align:center; gap:4px;
+}
+.calendarioDiasSemana{margin-bottom:7px;}
+.calendarioDiasSemana span{
+    font-size:10px; font-weight:700; color:#8a9189; text-transform:uppercase;
+}
+.calendarioDia{
+    aspect-ratio:1/1; display:flex; align-items:center; justify-content:center;
+    border-radius:50%; font-size:12px; color:#39463d;
+}
+.calendarioDia.vacio{visibility:hidden;}
+.calendarioDia.hoy{background:#214d37;color:#fff;font-weight:700;
+    box-shadow:0 2px 7px rgba(33,77,55,.24);}
+@media(max-width:1050px){
+    #calendarioLateral{margin-top:14px;}
+}
+
+
+/* Calendario: semántica visual, contraste y ampliación de texto */
+.calendarioSemana{
+    display:grid;
+    grid-template-columns:repeat(7,minmax(0,1fr));
+    gap:4px;
+}
+.calendarioDiasSemana [role="columnheader"]{
+    font-weight:700;
+}
+#calendarioLateral button:focus-visible{
+    outline:3px solid #a66b00;
+    outline-offset:3px;
+}
+body.alto-contraste #calendarioLateral{
+    background:#fff;
+    color:#000;
+    border:2px solid #000;
+}
+body.alto-contraste #calendarioLateral h2{
+    color:#000;
+}
+body.alto-contraste #calendarioLateral .calendarioDia{
+    color:#000;
+    border:1px solid #000;
+}
+body.alto-contraste #calendarioLateral .calendarioDia.hoy{
+    background:#000;
+    color:#fff;
+    outline:2px solid #000;
+    outline-offset:2px;
+}
+body.alto-contraste #calendarioLateral button{
+    color:#000;
+    background:#fff;
+    border:2px solid #000;
+}
+body.texto-grande #calendarioLateral{
+    font-size:1.2em;
+}
+body.texto-grande #calendarioLateral .calendarioDia,
+body.texto-grande #calendarioLateral .calendarioDiasSemana span{
+    font-size:1.1em;
+    min-height:2em;
+}
+
+
+/* CALENDARIO LATERAL - cuadrícula corregida y mayor legibilidad */
+#calendarioLateral{margin-top:18px;padding:20px 18px 18px;width:100%;box-sizing:border-box;}
+.calendarioCabecera{gap:12px;margin-bottom:18px;}
+.calendarioCabecera h2{font-size:20px;line-height:1.25;}
+.calendarioNavegacion button{width:36px;height:36px;font-size:23px;}
+.calendarioDiasSemana{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:8px;text-align:center;}
+.calendarioDiasSemana span{font-size:12px;line-height:1.5;}
+#calendarioDias{display:flex!important;flex-direction:column;gap:5px;width:100%;}
+#calendarioDias .calendarioSemana{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;width:100%;}
+#calendarioDias .calendarioDia{display:flex;align-items:center;justify-content:center;width:100%;min-width:0;min-height:34px;aspect-ratio:1/1;box-sizing:border-box;font-size:15px;line-height:1;border-radius:50%;}
+#calendarioDias .calendarioDia.hoy{background:#214d37;color:#fff;font-weight:800;outline:2px solid #214d37;outline-offset:2px;}
+.fechasSenaladas{margin-top:14px;padding:18px;background:#fff;border:1px solid #e8e3d9;border-radius:16px;box-shadow:0 5px 18px rgba(0,0,0,.045);color:#263b30;}
+.fechasSenaladas h2{margin:0 0 12px;color:#214d37;font-size:17px;}
+#listaFechasSenaladas{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;}
+#listaFechasSenaladas li{display:flex;align-items:baseline;gap:9px;padding-bottom:9px;border-bottom:1px solid #eeeae2;font-size:14px;line-height:1.4;}
+#listaFechasSenaladas li:last-child{border-bottom:0;padding-bottom:0;}
+#listaFechasSenaladas time{min-width:92px;color:#214d37;font-weight:700;}
+#listaFechasSenaladas .sinFechas{display:block;color:#656b65;}
+body.alto-contraste #calendarioLateral,body.alto-contraste .fechasSenaladas{background:#fff!important;color:#000!important;border:2px solid #000!important;}
+body.alto-contraste .fechasSenaladas h2,body.alto-contraste #listaFechasSenaladas time{color:#000!important;}
+body.alto-contraste #listaFechasSenaladas li{border-color:#000;}
+body.alto-contraste #calendarioDias .calendarioDia.hoy{background:#000!important;color:#fff!important;outline-color:#000;}
+body.texto-grande #calendarioLateral,body.texto-grande .fechasSenaladas{font-size:1.2em;}
+body.texto-grande #calendarioDias .calendarioDia{font-size:1.15em;min-height:40px;}
+@media(max-width:1050px){#calendarioLateral,.fechasSenaladas{margin-top:14px;}}
+
+
+body{
+
+    margin:0;
+    font-family:"Montserrat",Arial, sans-serif;
+    background:white;
+
+}
+
+
+header{
+
+    background:#1b4332;
+    color:white;
+    padding:10px 0;
+    text-align:center;
+
+
+}
+
+footer{
+    margin-top:0;
+}
+
+header h1{
+
+    margin:0;
+
+    font-family:"Cinzel", serif;
+
+    font-size:2.7rem;
+
+    letter-spacing:0.3px;
+
+    line-height:1.1;
+
+}
+
+header p{
+
+    margin-top:5px;
+
+    font-size:1rem;
+
+    color:#f2f2f2;
+
+}
+
+.panel{
+    display:grid;
+    grid-template-columns:repeat(4,260px);
+    justify-content:center;
+    gap:15px;
+
+    padding:10px 10px 4px;
+    background:white;
+}
+
+.panelExplorar{
+
+    width:100%;
+
+    display:flex;
+
+    justify-content:center;
+
+    background:white;
+
+    padding:10px 10px 4px;
+
+    box-sizing:border-box;
+
+}
+
+.filtro{
+
+    display:flex;
+    flex-direction:column;
+
+    gap:8px;
+
+}
+
+
+.filtro label{
+
+    font-size:15px;
+
+}
+
+
+.filtro select,
+.filtro input{
+
+    width:250px;
+
+    padding:8px;
+
+    border:1px solid #ece6dc;
+
+    border-radius:12px;
+
+    font-size:14px;
+
+    box-sizing:border-box;
+
+}
+
+#listaNumenes input{
+
+    width:auto;
+
+}
+
+#mapa{
+
+    flex:1;
+
+    height:82vh;
+
+    border-radius:14px;
+
+}
+/* ===========================
+   VENTANA DE NÚMENES
+=========================== */
+
+/*#abrirNumenes{
+
+    width:250px;
+    padding:8px;
+
+    border:1px solid #ece6dc;
+    border-radius:12px;
+
+    background:white;
+
+    cursor:pointer;
+
+}*/
+
+#numenesSeleccionados{
+
+    margin-top:8px;
+
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+
+}
+
+#numenesSeleccionados span{
+
+    background:#1b4332;
+    color:white;
+
+    padding:4px 8px;
+
+    border-radius:20px;
+
+    font-size:12px;
+
+}
+
+.modal{
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    background:rgba(0,0,0,.45);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    z-index:9999;
+
+}
+
+.oculto{
+
+    display:none;
+
+}
+
+.modalContenido{
+
+    width:min(88vw,500px);
+
+    background:#fff;
+
+    border-radius:22px;
+
+    padding:16px; /* Ajusta el padding según tus necesidades */
+
+    box-shadow:0 30px 80px rgba(0,0,0,.18);
+
+    display:flex;
+
+    flex-direction:column;
+
+    max-height:88vh;
+
+}
+
+/* .modalDescripcion{
+
+    margin-top:14px;
+
+    margin-bottom:28px;
+
+    font-size:18px;
+
+    color:#666;
+
+    line-height:1.6; */
+
+/* } */
+
+/* ==========================
+   CABECERA MODALES
+========================== */
+
+/* .modalCabecera{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+
+    margin-bottom:8px; /* Ajusta el margen inferior según tus necesidades */
+
+/* } */
+
+/*.modalDescripcion{
+
+    margin-top:4px;
+    margin-bottom:0px;
+
+    font-size:16px;
+
+    color:#666;
+
+    line-height:1.5;*/
+
+/*}*/
+
+.modalCabecera h3{
+
+    margin:0;
+
+}
+
+/* ==========================
+   CABECERA MODALES
+========================== */
+
+.modalCabecera{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+
+    margin-bottom:8px;
+
+
+}
+
+.modalTitulo{
+
+    display:flex;
+    align-items:center;
+
+    gap:22px;
+
+}
+
+.modalIcono{
+
+    width:64px;
+    height:64px;
+
+    object-fit:contain;
+
+    flex-shrink:0;
+    
+
+}
+
+.modalTitulo h3{
+    /* Titulo desplegables */
+
+    margin:0;
+
+    font-size:30px;
+
+    color:#173c2c;
+
+    font-weight:600;
+
+}
+
+.modalDescripcion{
+
+    margin-top:4px;
+
+    font-size:16px;
+
+    color:#666;
+
+    line-height:1.5;
+
+}
+
+.cerrarModal{
+
+    background:none;
+
+    border:none;
+
+    font-size:28px;
+
+    color:#777;
+
+    cursor:pointer;
+
+    line-height:1;
+
+    padding:0;
+
+}
+
+.cerrarModal:hover{
+
+    color:#1b4332;
+
+}
+
+.modalContenido input{
+    /* buscador */ 
+    width:100%;
+
+    padding:14px 18px;
+    font-size:16px;
+
+    border:1px solid #ece6dc;
+
+    border-radius:18px;
+
+    margin-bottom:14px;
+
+    transition:.2s;
+    
+    box-sizing:border-box;
+
+}
+.modalContenido input:focus{
+
+    border-color:#1b4332;
+
+    box-shadow:0 0 0 4px rgba(27,67,50,.12);
+
+    outline:none;
+
+}
+
+#listaNumenes{
+
+    height:300px;
+
+    overflow-y:auto;
+
+    border:1px solid #ece6dc;
+
+    border-radius:12px;
+
+    padding:10px;
+
+}
+
+.modalBotones{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:10px;
+
+    margin-top:8px;
+
+    padding-top:8px;
+
+    border-top:1px solid #ece6dc;
+
+    flex-wrap:wrap;
+
+    flex-shrink:0;
+
+}
+
+.modalBotones button{
+
+    border-radius:16px;
+
+    height:35px;
+    min-width:145px;
+
+    font-size:14px;
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+.modalBotones button:last-child{
+
+    background:#1b4332;
+
+    color:white;
+
+    border:none;
+
+}
+
+.modalBotones button:hover{
+
+    transform:translateY(-2px);
+
+}
+
+.modalBotones button:last-child:hover{
+
+    background:#24553f;
+
+}
+.modalBotones button:not(:last-child){
+
+    background:white;
+
+    border:1px solid #ece6dc;
+
+    color:#1b4332;
+
+}
+
+.modalBotones button:not(:last-child):hover{
+
+    background:#f6faf8;
+
+}
+
+
+/* ===========================
+   CONTENEDOR MAPA
+=========================== */
+
+#contenedorMapa{
+
+    width:calc(100% - 30px);
+    max-width:1400px;
+
+    display:flex;
+
+    gap:30px;
+
+    align-items:flex-start;
+
+    margin:20px auto;
+
+}
+#listaMunicipios{
+
+    margin-top:10px;
+
+    height:250px;
+
+    overflow-y:auto;
+
+    overflow-x:hidden;
+
+    min-height:0;
+
+    contain: layout;
+
+}
+
+/* ===========================
+   PANEL LATERAL
+=========================== */
+
+#panelResultados{
+    /*panel de laderecha */
+    width:400px;
+
+    flex-shrink:0;
+
+    background:white;
+
+    border-radius:12px;
+
+    padding:18px;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.10);
+
+    align-self:flex-start;
+    
+
+}
+
+/* ===========================
+   TARJETAS
+=========================== */
+
+.resumen{
+
+    display:flex;
+
+   /* grid-template-columns:repeat(3,1fr); */
+
+
+    gap:12px;
+
+    margin-bottom:20px;
+    
+
+}
+
+.tarjeta{
+
+    display:grid;
+    flex-direction:column;
+
+    justify-content:center;
+    align-items:center;
+
+    gap:8px;
+
+    background:white;
+    border:1px solid #ece6dc;
+    border-radius:10px;
+
+    padding:14px 10px;
+
+    flex:1;
+    min-width:0;
+    min-height:105px;
+
+    text-align:center;
+    box-sizing:border-box;
+}
+
+.tarjetaIcono{
+
+    display:block;
+    margin:0 auto;
+
+    width:40px;
+    height:40px;
+}
+
+.tarjeta div{
+
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content: center;
+
+    min-width:0;
+}
+
+.tarjeta span{
+
+    font-size:19px;
+    font-weight:700;
+    line-height:1;
+}
+
+.tarjeta small{
+/* descripcion de tarjeta */
+    margin-top:4px;
+
+    font-size:11px;
+
+    line-height:1.2;
+
+    white-space:normal;
+
+    word-break:normal;
+
+    overflow-wrap:anywhere;
+}
+
+/* ===========================
+   ACCESIBILIDAD
+=========================== */
+
+button:focus,
+select:focus,
+input:focus,
+a:focus{
+
+    outline:3px solid #ffbf47;
+    outline-offset:3px;
+
+}
+.selectorCard:focus{
+
+    outline:3px solid #ffbf47;
+    outline-offset:3px;
+
+}
+#listaMunicipios button{
+
+    width:100%;
+
+    text-align:left;
+
+    background:white;
+
+    border:none;
+
+    border-radius:6px;
+
+    padding:10px;
+
+    margin-bottom:5px;
+
+    cursor:pointer;
+
+    transition:.2s;
+
+    font:inherit;
+
+}
+
+#listaMunicipios button:hover{
+
+    background:#eef7f2;
+
+    color:#1b4332;
+
+    font-weight:bold;
+
+}
+
+#listaMunicipios button:focus{
+
+    background:#eef7f2;
+
+}
+.explorarBotones{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,minmax(260px,1fr));
+
+    gap:15px;
+
+    width:100%;
+
+    max-width:535px;
+
+}
+/* ===========================
+   CABECERA
+=========================== */
+
+.cabecera{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    max-width:1400px;
+
+    margin:0 auto;
+
+    padding:0 20px;
+
+}
+
+.cabeceraIzquierda{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+
+}
+
+
+
+.logo{
+
+    width:85px;
+
+    height:85px;
+
+    object-fit:contain;
+
+    display:block;
+
+}
+
+.titulo h1{
+
+    margin:0;
+
+}
+
+.titulo p{
+
+    margin-top:4px;
+
+}
+.titulo{
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+}
+
+/*#abrirProvincias{
+
+    width:250px;
+    border:1px solid #e6e2da;
+    border-radius:14px;
+    padding:10px 14px;
+    font-weight:500;
+    transition:.25s;
+
+    background:white;
+
+    cursor:pointer;
+
+}*/
+
+#provinciasSeleccionados{
+
+    margin-top:8px;
+
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+
+}
+
+#provinciasSeleccionados span{
+
+    background:#1b4332;
+    color:white;
+
+    padding:4px 8px;
+
+    border-radius:20px;
+
+    font-size:12px;
+
+}
+
+
+
+#listaProvincias input{
+
+    width:auto;
+
+}
+
+/*#abrirCategorias{
+
+    width:250px;
+    border:1px solid #e6e2da;
+    border-radius:14px;
+    padding:10px 14px;
+    font-weight:500;
+    transition:.25s;
+
+    background:white;
+
+    cursor:pointer;
+
+}*/
+
+#categoriasSeleccionados{
+
+    margin-top:8px;
+
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+
+}
+
+#categoriasSeleccionados span{
+
+    background:#1b4332;
+    color:white;
+
+    padding:4px 8px;
+
+    border-radius:20px;
+
+    font-size:12px;
+
+}
+
+#listaCategorias input{
+
+    width:auto;
+
+}
+
+/*#abrirBibliografia{
+
+    width:250px;
+    border:1px solid #e6e2da;
+    border-radius:14px;
+    padding:10px 14px;
+    font-weight:500;
+    transition:.25s;
+
+    background:white;
+
+    cursor:pointer;
+
+}*/
+
+
+#listaBibliografias input{
+
+    width:auto;
+
+}
+
+/*#abrirMunicipios{
+
+    width:250px;
+    border:1px solid #e6e2da;
+    border-radius:14px;
+    padding:10px 14px;
+    font-weight:500;
+    transition:.25s;
+
+    background:white;
+
+    cursor:pointer;
+
+}
+
+#abrirFichaNumenes{
+
+    width:250px;
+    border:1px solid #e6e2da;
+border-radius:14px;
+padding:10px 14px;
+font-weight:500;
+transition:.25s;
+    background:white;
+
+    cursor:pointer;
+
+}*/
+
+/* ===========================
+   SIN RESULTADOS
+=========================== */
+
+#sinResultados{
+
+    margin-top:15px;
+
+    padding:15px;
+
+    background:#fff8f0;
+
+    border:1px solid #efd8a8;
+
+    border-radius:14px;
+
+    color:#6a4b14;
+
+}
+
+#sinResultados h3{
+
+    margin-top:0;
+
+    color:#8c5d00;
+
+}
+
+
+/* ===========================
+   RESTABLECER FILTROS
+=========================== */
+
+#restablecerFiltros{
+
+    width:100%;
+
+    margin-top:15px;
+
+    padding:10px;
+
+    border:none;
+
+    border-radius:6px;
+
+    background:#1b4332;
+
+    color:white;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+}
+
+#restablecerFiltros:hover{
+
+    background:#24553f;
+
+}
+/* ===========================
+   SELECTOR DE IDIOMA
+=========================== */
+
+#selectorIdioma{
+
+    position:static;
+
+    display:flex;
+
+    justify-content:flex-end;
+
+    align-items:center;
+
+    gap:10px;
+
+}
+
+.idioma{
+
+    background:none;
+
+    color:white;
+
+    border:none;
+
+    cursor:pointer;
+
+    transition:.2s;
+
+}
+
+.idioma:hover{
+
+    color:white;
+
+}
+
+.idioma.activo{
+
+    color:white;
+
+    border:2px solid #d4af37;
+
+    background:rgba(212,175,55,.15);
+
+}
+
+
+#selectorIdioma span{
+
+    color:#bfc8c4;
+
+}
+
+footer{
+
+    margin-top:60px;
+
+    background:#1f4d37;
+
+    color:white;
+
+    padding:30px 20px;
+
+}
+
+.footerContenido{
+
+    max-width:1100px;
+
+    margin:auto;
+
+    text-align:center;
+
+}
+
+.footerContenido h3{
+
+    font-size:1.9rem;
+
+    margin:0 0 8px;
+
+    font-family:'Cinzel',serif;
+
+}
+
+.footerContenido p{
+
+    margin:6px 0;
+
+    line-height:1.5;
+
+}
+
+.footerContenido a{
+
+    color:white;
+
+    text-decoration:none;
+
+    transition:.25s;
+
+}
+
+.footerContenido a:hover{
+
+    color:#d8c17a;
+
+}
+
+.footerLinks{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:22px;
+
+    flex-wrap:wrap;
+
+    margin:18px 0 14px;
+
+}
+
+.copyright{
+
+    opacity:.6;
+
+    font-size:.85rem;
+
+    margin-top:14px;
+
+}
+
+.footerLogo{
+
+    width:65px;
+
+    margin-bottom:6px;
+
+}
+
+
+
+.leyendaMapa h4{
+
+    margin:0 0 8px 0;
+    font-size:15px;
+
+}
+
+.leyendaItem{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    margin:5px 0;
+
+}
+
+.colorLeyenda{
+
+    width:18px;
+
+    height:18px;
+
+    border:1px solid #666;
+
+}
+
+.info.legend{
+
+    background:white;
+    padding:8px 10px;
+    border-radius:14px;
+    box-shadow:0 0 12px rgba(0,0,0,.25);
+
+    line-height:20px;
+    font-size:10px;
+    margin-bottom:150px !important;
+    margin-right:-5px;
+
+}
+
+.leaflet-bottom{
+    margin-bottom:10px !important;
+}
+
+.info.legend span{
+
+    display:inline-block;
+
+    width:18px;
+    height:18px;
+
+    margin-right:8px;
+
+    border:1px solid #666;
+
+    vertical-align:middle;
+
+}
+
+h3 small{
+    display:block;
+    margin-top:6px;
+    font-size:14px;
+    font-weight:500;
+    color:#666;
+}
+
+.sr-only{
+    position:absolute;
+    width:1px;
+    height:1px;
+    padding:0;
+    margin:-1px;
+    overflow:hidden;
+    clip:rect(0,0,0,0);
+    white-space:nowrap;
+    border:0;
+}
+.municipio-item{
+
+    padding:10px 14px;
+
+    cursor:pointer;
+
+    border-bottom:1px solid #ececec;
+
+    transition:.2s;
+
+}
+
+.municipio-item:hover{
+
+    background:#edf7f1;
+
+    color:#1b4332;
+
+    font-weight:600;
+
+}
+#listaMunicipiosModal,
+#listaFichaNumenes{
+
+    max-height:400px;
+
+    overflow-y:auto;
+
+}
+
+.municipio-item{
+
+    display:block;
+
+    padding:10px 14px;
+
+    color:#1b4332;
+
+    text-decoration:none;
+
+    border-bottom:1px solid #ececec;
+
+    transition:.2s;
+
+}
+
+.municipio-item:hover{
+
+    background:#edf7f1;
+
+    font-weight:600;
+
+}
+
+.infoFiltros{
+
+    text-align:center;
+
+    color:#666;
+
+    font-size:14px;
+
+    margin:8px 0 12px;
+
+}
+
+/* ===============================
+   TARJETAS DE FILTROS
+================================ */
+.selectorCard,.tarjetaAccion{
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    background:#ffffff;
+
+    border:1px solid #e6e6e6;
+    border-radius:22px;
+
+    padding:8px 18px;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+    box-shadow:0 4px 12px rgba(0,0,0,.05);
+
+    /*min-height:72px;*/
+
+    width:260px;
+
+    height:75px;
+
+    box-sizing:border-box;
+
+
+}
+
+.selectorCard:hover,.tarjetaAccion:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:0 10px 24px rgba(0,0,0,.10);
+
+}
+
+.selectorTexto,.accionTexto{
+
+    flex:1;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+
+
+}
+/*Boton de filtro*/
+
+.selectorTitulo,.accionTitulo{
+
+    font-size:11px;
+
+    letter-spacing:0.3px;
+
+    color:#7b736b;
+
+}
+.selectorResumen,.accionSubtitulo{
+
+    font-size:16px;
+
+    font-weight:500;
+
+    color:#173c2c;
+
+    display:block;
+    width:100%;
+
+    margin-top:2px;
+
+    text-align:center;
+
+}
+.selectorIcono,.accionIcono{
+
+    width:58px;
+    height:58px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    flex-shrink:0;
+
+}
+
+.selectorIcono img,.accionIcono img{
+
+    width:54px;
+    height:54px;
+    object-fit:contain;
+    display:block;
+
+}
+.selectorFlecha,.accionFlecha{
+
+    font-size:28px;
+
+    color:#7a7a7a;
+
+    font-weight:300;
+
+}
+/* Las opciones dentro del desplegable */
+
+#listaProvincias,
+#listaCategorias,
+#listaBibliografias,
+#listaNumenes{
+
+    width:95%;
+    
+    overflow-y:auto;
+
+    border:1px solid #ece6dc;
+    border-radius:18px;
+
+    padding:9px 6px;
+    font-size:15px;
+
+    background:#fafaf8;
+
+    flex:1;
+
+    height:200px;
+
+}
+
+#listaProvincias label,
+#listaCategorias label,
+#listaBibliografias label,
+#listaNumenes label{
+
+    display:flex;
+
+    align-items:flex-start;
+
+    gap:5px;
+
+    padding:9px 16px;
+    
+    margin:2px 8px;
+
+    font-size:15px;
+
+    border-radius:14px;
+
+    border:1px solid transparent;
+
+    background:white;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+    color:#173c2c;
+
+    font-weight:500;
+
+    height:auto;
+    min-height:20px;
+    line-height:1.3;
+    box-sizing:border-box;
+
+
+}
+
+#listaProvincias label:hover,
+#listaCategorias label:hover,
+#listaBibliografias label:hover,
+#listaNumenes label:hover{
+    background:#f7fbf8;
+
+    border-color:#dfe8e2;
+
+    transform:translateX(3px);
+
+}
+/* ======================================
+   OPCIONES DE FILTRO DESACTIVADAS
+====================================== */
+
+#listaProvincias label:has(input[type="checkbox"]:disabled),
+#listaCategorias label:has(input[type="checkbox"]:disabled),
+#listaBibliografias label:has(input[type="checkbox"]:disabled),
+#listaNumenes label:has(input[type="checkbox"]:disabled){
+
+    color:#b8b8b8;
+
+    background:#f8f8f8;
+
+    cursor:not-allowed;
+
+    opacity:.65;
+
+    transform:none;
+
+}
+
+
+/* Evitar el efecto hover en opciones desactivadas */
+
+#listaProvincias label:has(input[type="checkbox"]:disabled):hover,
+#listaCategorias label:has(input[type="checkbox"]:disabled):hover,
+#listaBibliografias label:has(input[type="checkbox"]:disabled):hover,
+#listaNumenes label:has(input[type="checkbox"]:disabled):hover{
+
+    background:#f8f8f8;
+
+    border-color:transparent;
+
+    transform:none;
+
+}
+
+
+/* Checkbox desactivado */
+
+#listaProvincias input[type="checkbox"]:disabled,
+#listaCategorias input[type="checkbox"]:disabled,
+#listaBibliografias input[type="checkbox"]:disabled,
+#listaNumenes input[type="checkbox"]:disabled{
+
+    opacity:.4;
+
+    cursor:not-allowed;
+
+}
+
+#listaProvincias label:last-child,
+#listaCategorias label:last-child,
+#listaBibliografias label:last-child,
+#listaNumenes label:last-child{
+
+    border-bottom:none;
+
+}
+
+#listaProvincias input,
+#listaCategorias input,
+#listaBibliografias input,
+#listaNumenes input{
+
+    width:22px;
+    height:22px;
+
+    margin-top:2px;
+
+    flex-shrink:0;
+
+    accent-color:#1b4332;
+
+}
+
+.infoFiltros{
+
+    max-width:900px;
+
+    margin:12px auto 10px;
+
+    padding:10px 16px;
+
+    background:white;
+
+    border:1px solid #e6e2da;
+
+    border-radius:14px;
+
+    color:#1b4332;
+
+    font-size:14px;
+
+    text-align:center;
+
+    line-height:1.5;
+
+}
+/* ======================================
+   POPUP MUNICIPIOS
+====================================== */
+
+.popup-municipio{
+
+    width:240px;
+
+    color:#173c2c;
+
+    min-width:260px;
+    max-width:350px;
+    
+
+    font-family:"Montserrat", Arial, sans-serif;
+
+}
+
+/* ---------- Cabecera ---------- */
+
+.popup-header{
+
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    margin-bottom:8px;
+
+}
+
+.popup-icono{
+
+    width:46px;
+    height:46px;
+
+    flex-shrink:0;
+
+}
+
+.popup-info{
+
+    flex:1;
+
+}
+
+.popup-titulo{
+
+    font-size:18px;
+
+    font-weight:600;
+
+    color:#173c2c;
+
+    line-height:1;
+
+}
+
+.popup-provincia{
+
+    margin-top:4px;
+
+    color:#6f6f6f;
+
+    font-size:13px;
+
+}
+
+/* ---------- Separador ---------- */
+
+.popup-separador{
+
+    height:1px;
+
+    background:#ece6dc;
+
+    margin:16px 0;
+
+}
+
+/* ---------- Tarjetas ---------- */
+
+.popup-estadisticas{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:6px;
+
+    margin-bottom:8px;
+
+}
+
+.popup-card{
+
+    background:#fafaf8;
+
+    border:1px solid #ece6dc;
+
+    border-radius:14px;
+
+    padding:8px;
+
+    text-align:center;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+
+}
+.popup-card-icono{
+
+    width:36px;
+    height:36px;
+
+    object-fit:contain;
+
+    flex-shrink:0;
+
+}
+
+.popup-card div{
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    flex:1;
+
+    text-align:center;
+
+}
+
+.popup-numero{
+
+
+    font-size:22px;
+
+    font-weight:600;
+
+    color:#173c2c;
+
+    line-height:1;
+
+}
+
+.popup-card small{
+
+    display:block;
+
+    margin-top:3px;
+
+    color:#7d746d;
+
+    font-size:10px;
+    line-height:1.2;
+
+}
+
+/* ---------- Botón ---------- */
+
+.popup-ficha{
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+    width:90%;
+
+    margin:10px auto;
+
+    padding:10px;
+
+    text-decoration:none;
+
+    background:#1b4332;
+
+    color:white !important;
+
+    border-radius:12px;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    transition:.25s;
+
+}
+
+.popup-ficha:hover{
+
+    background:#285943;
+
+}
+
+/* ---------- Subtítulo ---------- */
+
+.popup-subtitulo{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:10px;
+
+    margin:8px 0 8px;
+
+    font-size:10px;
+
+    text-align:center;
+    letter-spacing:0.3px;
+
+    font-weight:600;
+
+    color:#7d6d56;
+
+    letter-spacing:0.3px;
+
+    text-transform:none;
+
+    width:100%;
+    margin-top:16px;
+    margin-bottom:10px;
+
+}
+
+/* ---------- Lista ---------- */
+
+.popup-lista{
+
+    max-height:95px;
+
+    overflow-y:auto;
+
+    border:1px solid #ece6dc;
+
+    border-radius:14px;
+
+    background:#fafaf8;
+
+    width:100%;
+
+    box-sizing:border-box;
+
+}
+
+.popup-numen{
+
+    display:block;
+
+    padding:10px 14px;
+
+    text-decoration:none;
+
+    color:#173c2c;
+
+    border-bottom:1px solid #ece6dc;
+
+    transition:.2s;
+
+}
+
+.popup-numen:last-child{
+
+    border-bottom:none;
+
+}
+
+.popup-numen:hover{
+
+    background:#eef5f0;
+
+    padding-left:18px;
+
+}
+.leaflet-popup-content-wrapper{
+
+    border-radius:22px;
+
+    box-shadow:0 16px 40px rgba(0,0,0,.18);
+
+    padding:6px;
+
+}
+
+.leaflet-popup-content{
+
+    margin:10px;
+
+}
+
+.leaflet-popup-tip{
+
+    box-shadow:none;
+
+}
+
+.tooltipMunicipio{
+
+    background:#1b4332 !important;
+
+    color:white !important;
+
+    border:none !important;
+
+    border-radius:10px;
+
+    padding:6px 12px;
+
+    font-size:13px;
+
+    font-weight:600;
+
+    box-shadow:0 6px 16px rgba(0,0,0,.18);
+
+}
+
+.tooltipMunicipio::before{
+
+    display:none;
+
+}
+#botonCentrarMapa{
+
+    width:40px;
+    height:40px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    text-decoration:none;
+
+}
+
+#botonCentrarMapa img{
+
+    width:60px;
+    height:45px;
+
+    display:block;
+
+}
+/* LEYENDA MÓVIL */
+.info.legend{
+
+    display:flex;
+    align-items:center;
+
+    gap:8px;
+
+    top:2px !important;
+    right:10px !important;
+
+    padding:8px 10px;
+
+}
+
+.info.legend h4{
+
+    margin:0;
+    font-size:12px;
+
+}
+
+.info.legend div{
+
+    display:flex;
+    align-items:center;
+
+    gap:6px;
+
+    margin:0;
+
+}
+
+.info.legend span{
+
+    display:inline-block;
+
+    width:14px;
+    height:14px;
+
+    margin-right:5px;
+
+    border:1px solid #666;
+
+    vertical-align:middle;
+
+}
+
+#accionesCabecera{
+
+    position:absolute;
+
+    top:18px;
+
+    right:25px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:flex-end;
+
+    gap:8px;
+
+}
+
+#botonesAccesibilidad{
+    display:flex;
+    gap:10px;
+    justify-content: center;
+}
+
+.accesibilidad{
+
+    width:30px;
+    height:24px;
+
+    border:1px solid transparent;
+
+    background:transparent;
+
+    color:#d4af37;
+
+    cursor:pointer;
+
+    font-size:14px;
+
+    border-radius:4px;
+
+    transition:.2s;
+
+}
+
+.accesibilidad.activo{
+
+    border:1px solid #d4af37;
+
+    background:#d4af37;
+
+    color:#1b4332;
+
+}
+
+.accesibilidad:hover{
+
+    border:1px solid #d4af37;
+
+    background:rgba(212,175,55,.15);
+
+}
+body.alto-contraste{
+
+    background:#ffffff;
+
+    color:#000000;
+
+}
+
+body.alto-contraste .cabecera{
+
+    background:#102b20;
+
+}
+body.alto-contraste header h1,
+body.alto-contraste header p{
+
+    color:white;
+
+}
+body.alto-contraste h2,
+body.alto-contraste h3{
+
+    color:#000;
+
+}
+body.alto-contraste footer h3{
+
+    color:white;
+
+}
+
+body.alto-contraste .selectorCard,
+body.alto-contraste .tarjeta,
+body.alto-contraste .tarjetaAccion{
+
+    border:2px solid #000;
+    box-shadow:0 3px 8px rgba(0,0,0,.25);
+
+}
+body.alto-contraste #panelResultados{
+
+    border:2px solid #000;
+
+}
+body.alto-contraste .infoFiltros{
+
+    border:2px solid #000;
+
+}
+body.alto-contraste button:focus,
+body.alto-contraste a:focus,
+body.alto-contraste input:focus,
+body.alto-contraste select:focus{
+
+    outline:4px solid #ffbf47;
+    outline-offset:4px;
+
+}
+
+body.alto-contraste .info.legend{
+
+    border:2px solid #000;
+    box-shadow:0 4px 12px rgba(0,0,0,.35);
+
+}
+
+body.alto-contraste .info.legend span{
+
+    border:2px solid #000;
+
+}
+/* ===========================
+   MEDIA TABLET*/ 
+
+@media (max-width:1100px){
+
+    #contenedorMapa{
+
+        flex-direction:column;
+        gap:24px;
+        padding:0 20px;
+
+    }
+
+    #mapa{
+
+        width:100%;
+        height:65vh;
+
+    }
+
+    #panelResultados{
+
+        width:100%;
+        box-sizing:border-box;
+
+    }
+
+    .resumen{
+
+        display:grid;
+        grid-template-columns:repeat(3,1fr);
+        gap:16px;
+
+    }
+
+    .tarjeta{
+
+        min-height:100px;
+        padding:16px 12px;
+        
+        
+
+    }
+
+    .tarjetaIcono{
+
+        width:34px;
+        height:34px;
+
+    }
+
+    .tarjeta span{
+
+        font-size:18px;
+
+    }
+
+    .tarjeta small{
+
+        font-size:11px;
+        line-height:1.2;
+
+    }
+
+    .panel{
+
+        display:grid;
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:14px;
+
+        width:100%;
+        max-width:700px;
+
+        margin:0 auto;
+
+    }
+    .selectorCard{
+
+        width:100%;
+        min-width:0;
+        max-width:none;
+
+    }
+    #abrirProvincias,
+    #abrirCategorias,
+    #abrirBibliografia,
+    #abrirNumenes,
+    #abrirMunicipios,
+    #abrirFichaNumenes{
+
+        width:100%;
+    }
+    .tarjetaAccion{
+
+    width:100%;
+    min-width:0;
+    max-width:none;
+
+    }
+
+    .explorarBotones{
+
+        max-width:100%;
+
+        grid-template-columns:repeat(2,minmax(0,1fr));
+
+    }
+
+}
+
+
+/* ===========================
+   TEXTO GRANDE — A+
+=========================== */
+
+body.texto-grande .selectorResumen,
+body.texto-grande .accionSubtitulo{
+    font-size:28px;
+    line-height:1.2;
+}
+
+body.texto-grande .selectorResumen,
+body.texto-grande .accionSubtitulo{
+    font-size:28px;
+    line-height:1.2;
+}
+
+body.texto-grande .infoFiltros{
+    font-size:17px;
+}
+
+body.texto-grande .tarjeta{
+    min-height:120px;
+}
+
+body.texto-grande .tarjeta span{
+    font-size:24px;
+}
+
+body.texto-grande .tarjeta small{
+    font-size:14px;
+}
+
+body.texto-grande #listaMunicipios button{
+    font-size:20px;
+}
+
+body.texto-grande .municipio-item{
+    font-size:18px;
+}
+
+body.texto-grande #listaMunicipios div{
+    font-size:18px;
+    line-height:1.6;
+    padding:10px 0;
+}
+
+body.texto-grande .popup-card{
+    padding:12px;
+    min-height:80px;
+}
+
+body.texto-grande .popup-titulo{
+    font-size:22px;
+}
+
+body.texto-grande .popup-provincia,
+body.texto-grande .popup-dato,
+body.texto-grande .popup-numen{
+    font-size:20px;
+}
+
+body.texto-grande .popup-numero{
+    font-size:29px;
+}
+
+body.texto-grande .popup-card small{
+    font-size:188px;
+}
+
+body.texto-grande .popup-subtitulo{
+    font-size:18px;
+}
+
+body.texto-grande .popup-ficha{
+    font-size:20px;
+}
+
+body.texto-grande .popup-estadisticas{
+    grid-template-columns:1fr;
+}
+
+/* ======================================
+   A+ — COMPORTAMIENTO RESPONSIVE 200 %
+====================================== */
+
+/* CABECERA */
+
+body.texto-grande .cabecera{
+
+    flex-direction:column;
+    text-align:center;
+
+    padding:15px;
+
+}
+
+body.texto-grande .cabeceraIzquierda{
+
+    flex-direction:column;
+    align-items:center;
+
+    gap:10px;
+
+}
+
+body.texto-grande .logo{
+
+    width:70px;
+    height:70px;
+
+}
+
+body.texto-grande header h1{
+
+    font-size:2rem;
+    line-height:1.05;
+
+}
+
+body.texto-grande header p{
+
+    font-size:.9rem;
+
+}
+
+/* IDIOMAS */
+
+body.texto-grande #accionesCabecera{
+
+    position:absolute;
+
+    top:9px;
+    right:12px;
+
+    display:flex;
+    flex-direction:column;
+    align-items:flex-end;
+
+    gap:5px;
+
+}
+
+body.texto-grande #selectorIdioma{
+
+    display:flex;
+    align-items:center;
+    justify-content:flex-end;
+
+    gap:4px;
+
+    white-space:nowrap;
+
+}
+
+body.texto-grande .idioma{
+
+    min-width:30px;
+    padding:4px 5px;
+
+    font-size:40px;
+
+}
+
+body.texto-grande #selectorIdioma span{
+
+    font-size:13px;
+
+}
+
+/* CAJAS DE FILTROS */
+
+body.texto-grande .panel{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,minmax(0,1fr));
+
+    gap:14px;
+
+    width:100%;
+    max-width:100%;
+
+    margin:0 auto;
+
+}
+
+body.texto-grande .selectorCard,
+body.texto-grande .tarjetaAccion{
+
+    width:100%;
+    min-width:0;
+    max-width:none;
+
+}
+body.texto-grande .selectorCard,
+body.texto-grande .tarjetaAccion{
+
+    min-height:135px;
+    height:auto;
+
+    padding:16px 24px;
+
+}
+
+body.texto-grande .selectorIcono,
+body.texto-grande .accionIcono{
+
+    width:70px;
+    height:70px;
+
+}
+
+body.texto-grande .selectorIcono img,
+body.texto-grande .accionIcono img{
+
+    width:64px;
+    height:64px;
+
+}
+
+body.texto-grande .selectorFlecha,
+body.texto-grande .accionFlecha{
+
+    font-size:36px;
+
+}
+/* FICHA MUNICIPIO / SER MITOLÓGICO */
+
+body.texto-grande .explorarBotones{
+
+    max-width:100%;
+
+    grid-template-columns:repeat(2,minmax(0,1fr));
+
+}
+
+/* MUNICIPIOS */
+
+body.texto-grande #listaMunicipios{
+
+    font-size:20px;
+
+}
+
+body.texto-grande #listaMunicipios button,
+body.texto-grande #listaMunicipios a,
+body.texto-grande #listaMunicipios div,
+body.texto-grande #listaMunicipios .municipio-item{
+
+    font-size:20px !important;
+
+    line-height:1.5;
+
+}
+
+
+
+/* TARJETAS DE RESUMEN */
+
+body.texto-grande .resumen{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:8px;
+
+}
+
+body.texto-grande .tarjeta{
+
+    min-height:170px;
+
+    padding:20px 12px;
+
+}
+
+body.texto-grande .tarjetaIcono{
+
+    width: 48px;
+    height:48px;
+
+}
+body.texto-grande .tarjeta span{
+    font-size:32px;
+}
+
+body.texto-grande .tarjeta small{
+    font-size:18px;
+}
+
+@media (max-width:768px){
+
+    /* ===========================
+    CABECERA
+    =========================== */
+
+    .cabecera{
+
+        flex-direction:column;
+        text-align:center;
+        padding:15px;
+
+    }
+
+    .cabeceraIzquierda{
+
+        flex-direction:column;
+        gap:10px;
+
+    }
+
+    .logo{
+
+        width:70px;
+        height:70px;
+
+    }
+
+    header h1{
+
+        font-size:2rem;
+
+    }
+
+    header p{
+
+        font-size:.9rem;
+
+    }
+
+    #selectorIdioma{
+
+        position:static;
+        justify-content:center;
+        margin-top:10px;
+
+    }
+
+    /* ===========================
+    FILTROS
+    =========================== */
+
+    .panel{
+
+        display:grid;
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:14px;
+
+        width:100%;
+        max-width:700px;
+
+        margin:0 auto;
+
+    }
+
+    .explorarBotones{
+
+        max-width:100%;
+
+        grid-template-columns:repeat(2,minmax(0,1fr));
+
+    }
+    .tarjetaAccion{
+
+        width:100%;
+        min-width:0;
+        max-width:none;
+
+    }
+
+    
+
+    /* ===========================
+    MAPA
+    =========================== */
+
+    #contenedorMapa{
+
+        display:flex;
+        flex-direction:column;
+        gap:16px;
+        padding:0 12px 15px;
+
+    }
+
+    #mapa{
+
+        width:100%;
+        height:55vh;
+        min-height:340px;
+
+    }
+
+    /* ===========================
+    PANEL
+    =========================== */
+
+    #panelResultados{
+
+        width:100%;
+        margin:0;
+        padding:16px;
+        box-sizing:border-box;
+
+    }
+
+    .resumen{
+
+        display:grid;
+        grid-template-columns:repeat(3,1fr);
+        gap:8px;
+
+    }
+
+    .tarjeta{
+
+        min-height:95px;
+        padding:10px 6px;
+        box-sizing:border-box;
+
+
+    }
+
+    .tarjetaIcono{
+
+        width:28px;
+        height:28px;
+
+    }
+
+    .tarjeta span{
+
+        font-size:16px;
+
+    }
+
+    .tarjeta small{
+
+        font-size:10px;
+        line-height:1.15;
+        word-break:normal;
+
+    }
+
+    /* ===========================
+    MODALES
+    =========================== */
+
+    .modalContenido{
+
+        width:92vw;
+        max-height:90vh;
+        padding:16px;
+
+    }
+
+    .modalCabecera{
+
+        gap:12px;
+
+    }
+
+    .modalTitulo{
+
+        gap:14px;
+
+    }
+
+    .modalIcono{
+
+        width:52px;
+        height:52px;
+
+    }
+
+    .modalTitulo h3{
+
+        font-size:2rem;
+
+    }
+
+    .modalDescripcion{
+
+        font-size:15px;
+
+    }
+
+    #listaProvincias,
+    #listaCategorias,
+    #listaBibliografias,
+    #listaNumenes{
+
+        height:210px;
+
+    }
+
+    .modalBotones{
+
+        gap:8px;
+
+    }
+
+    .modalBotones button{
+
+        flex:1;
+        min-width:120px;
+
+    }
+
+    /* ===========================
+    POPUPS
+    =========================== */
+
+    .popup-municipio{
+
+        width:250px;
+
+    }
+
+    .popup-lista{
+
+        max-height:120px;
+
+    }
+
+    /* ===========================
+    LEYENDA
+    =========================== */
+
+    .info.legend{
+
+        padding:8px 10px;
+        font-size:12px;
+
+    }
+
+    .info.legend h4{
+
+        font-size:14px;
+
+    }
+
+    #abrirProvincias,
+    #abrirCategorias,
+    #abrirBibliografia,
+    #abrirNumenes,
+    #abrirMunicipios,
+    #abrirFichaNumenes{
+
+        width:100%;
+    }
+
+    .selectorCard{
+
+    width:100%;
+    min-width:0;
+    max-width:none;
+
+    }
+
+    .selectorTitulo,
+    .accionTitulo{
+
+        font-size:10px;
+
+    }
+
+    .selectorResumen,
+    .accionSubtitulo{
+
+        font-size:12px;
+        line-height:1.2;
+
+    }
+
+    .selectorIcono,
+    .accionIcono{
+
+        width:50px;
+        height:50px;
+
+    }
+
+    .selectorIcono img,
+    .accionIcono img{
+
+        width:46px;
+        height:46px;
+
+    }
+
+}
+
+.avisoActualizacion{
+    max-width:1100px;
+    margin:60px auto 30px;
+    padding:25px 30px;
+    box-sizing:border-box;
+
+    background:#f5f0eb;
+    border:1px solid #ddd2c7;
+    border-radius:12px;
+}
+
+.avisoActualizacion h3{
+    margin:0 0 10px;
+    color:#214D37;
+    font-size:1.1rem;
+}
+
+.avisoActualizacion p{
+    margin:0;
+    line-height:1.6;
+    font-size:0.9rem;
+}
+
+@media (max-width:768px){
+
+    .avisoActualizacion{
+        margin:40px 18px 25px;
+        padding:20px;
+    }
+
+}
+
+/* =========================================================
+   HEADER RESPONSIVE — TABLET Y MÓVIL
+========================================================= */
+
+.cabecera{
+    position:relative;
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (min-width:769px) and (max-width:1100px){
+
+    header{
+        padding:12px 0 16px;
+    }
+
+    .cabecera{
+        min-height:105px;
+        padding:0 20px;
+    }
+
+    .cabeceraIzquierda{
+        justify-content:center;
+    }
+
+    .logo{
+        width:72px;
+        height:72px;
+    }
+
+    header h1{
+        font-size:2.2rem;
+    }
+
+    header p{
+        font-size:.9rem;
+    }
+
+    #accionesCabecera{
+        position:absolute;
+        top:12px;
+        right:16px;
+
+        display:flex;
+        flex-direction:column;
+        align-items:flex-end;
+        gap:7px;
+
+        z-index:10;
+    }
+
+    #selectorIdioma{
+        display:flex;
+        align-items:center;
+        justify-content:flex-end;
+        gap:7px;
+        white-space:nowrap;
+    }
+
+    .idioma{
+        padding:4px 6px;
+        font-size:13px;
+    }
+
+    #botonesAccesibilidad{
+        display:flex;
+        gap:6px;
+    }
+
+}
+
+
+/* =========================================================
+   MÓVIL
+========================================================= */
+
+@media (max-width:768px){
+
+    header{
+        position:relative;
+        padding:10px 0 18px;
+    }
+
+    .cabecera{
+
+        position:relative;
+
+        display:flex;
+        flex-direction:column;
+
+        justify-content:center;
+        align-items:center;
+
+        text-align:center;
+
+        padding:62px 15px 12px;
+
+        min-height:255px;
+        box-sizing:border-box;
+
+    }
+
+    .cabeceraIzquierda{
+
+        display:flex;
+        flex-direction:column;
+
+        align-items:center;
+        justify-content:center;
+
+        gap:7px;
+
+        width:100%;
+    }
+
+
+    /* -------------------------
+       LOGO
+    ------------------------- */
+
+    .logo{
+
+        width:72px;
+        height:72px;
+
+    }
+
+
+    /* -------------------------
+       TÍTULO
+    ------------------------- */
+
+    .titulo{
+
+        align-items:center;
+        justify-content:center;
+
+        width:100%;
+    }
+
+    header h1{
+
+        font-size:2rem;
+        line-height:1.05;
+
+        margin:0;
+
+    }
+
+    header p{
+
+        font-size:.88rem;
+        line-height:1.25;
+
+        margin:5px 0 0;
+
+    }
+
+
+    /* -------------------------
+       CONTROLES SUPERIORES
+    ------------------------- */
+
+    #accionesCabecera{
+
+        position:absolute;
+
+        top:9px;
+        right:12px;
+
+        display:flex;
+
+        flex-direction:column;
+
+        align-items:flex-end;
+
+        gap:5px;
+
+        z-index:20;
+
+    }
+
+
+    /* -------------------------
+       IDIOMAS
+    ------------------------- */
+
+    #selectorIdioma{
+
+        position:static;
+
+        display:flex;
+
+        align-items:center;
+
+        justify-content:flex-end;
+
+        gap:4px;
+
+        margin:0;
+
+        white-space:nowrap;
+
+    }
+
+    .idioma{
+
+        min-width:30px;
+
+        padding:4px 5px;
+
+        font-size:13px;
+
+        line-height:1.2;
+
+    }
+
+    #selectorIdioma span{
+
+        font-size:13px;
+
+    }
+
+
+    /* -------------------------
+       ACCESIBILIDAD
+    ------------------------- */
+
+    #botonesAccesibilidad{
+
+        display:flex;
+
+        align-items:center;
+
+        justify-content:flex-end;
+
+        gap:5px;
+
+    }
+
+    .accesibilidad{
+
+        width:30px;
+        height:24px;
+
+        font-size:14px;
+
+    }
+
+}
+/* ======================================
+   SEPARADOR DE OPCIONES NO DISPONIBLES
+====================================== */
+
+.separador-no-disponibles {
+    margin: 5px 6px 3px;
+    padding: 4px 6px;
+
+    color: #8a8a8a;
+
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.2;
+
+    text-align: center;
+}
+
+.skip-link{
+    position:absolute;
+    left:-9999px;
+    top:auto;
+    width:1px;
+    height:1px;
+    overflow:hidden;
+}
+
+
+/* IDIOMAS — A+ */
+
+body.texto-grande #selectorIdioma .idioma{
+
+    min-width:38px;
+    padding:6px 8px;
+
+    font-size:18px;
+    line-height:1.2;
+
+}
+
+body.texto-grande #selectorIdioma span{
+
+    font-size:18px;
+
+}
+/* MUNICIPIOS — A+ */
+
+body.texto-grande #listaMunicipios .municipio-item,
+body.texto-grande #listaMunicipios a,
+body.texto-grande #listaMunicipios button,
+body.texto-grande #listaMunicipios div{
+
+    font-size:24px !important;
+    line-height:1.5;
+
+}
+
+/* ======================================
+   A+ — AMPLIACIÓN GENERAL
+====================================== */
+
+/* CABECERA */
+
+body.texto-grande header h1{
+    font-size:3.2rem;
+    line-height:1.1;
+}
+
+body.texto-grande header p{
+    font-size:1.25rem;
+}
+
+
+/* IDIOMAS */
+
+body.texto-grande #selectorIdioma .idioma{
+    min-width:42px;
+    padding:7px 9px;
+    font-size:20px;
+}
+
+body.texto-grande #selectorIdioma span{
+    font-size:20px;
+}
+
+
+/* TARJETAS DE FILTROS */
+
+body.texto-grande .selectorTitulo,
+body.texto-grande .accionTitulo{
+    font-size:30px;
+}
+
+body.texto-grande .selectorResumen,
+body.texto-grande .accionSubtitulo{
+    font-size:40px;
+    line-height:1.2;
+}
+
+
+/* CAJAS DE FILTROS */
+
+body.texto-grande .selectorCard,
+body.texto-grande .tarjetaAccion{
+    min-height:135px;
+    height:auto;
+    padding:16px 24px;
+}
+
+
+/* MENSAJE SOBRE EL MAPA */
+
+body.texto-grande .infoFiltros{
+    font-size:30px;
+    line-height:1.5;
+    padding:14px 20px;
+}
+
+
+/* PANEL DE RESULTADOS */
+
+body.texto-grande #panelResultados h2{
+    font-size:28px;
+    line-height:1.2;
+}
+
+body.texto-grande #panelResultados > p{
+    font-size:18px;
+    line-height:1.5;
+}
+
+
+/* TARJETAS 722 / 236 / 77 */
+
+body.texto-grande .tarjeta{
+    min-height:170px;
+    padding:20px 12px;
+}
+
+body.texto-grande .tarjetaIcono{
+    width:52px;
+    height:52px;
+}
+
+body.texto-grande .tarjeta span{
+    font-size:32px;
+}
+
+body.texto-grande .tarjeta small{
+    font-size:18px;
+    line-height:1.3;
+}
+
+
+/* MUNICIPIOS */
+
+body.texto-grande #listaMunicipios{
+    font-size:24px;
+}
+
+body.texto-grande #listaMunicipios .municipio-item,
+body.texto-grande #listaMunicipios a,
+body.texto-grande #listaMunicipios button,
+body.texto-grande #listaMunicipios div{
+    font-size:24px !important;
+    line-height:1.5;
+}
+
+
+/* BOTÓN RESTABLECER FILTROS */
+
+body.texto-grande #restablecerFiltros{
+    font-size:18px;
+    padding:15px;
+    min-height:52px;
+}
+
+
+/* AVISO "PROYECTO EN ACTUALIZACIÓN CONTINUA" */
+
+body.texto-grande .avisoActualizacion h3{
+    font-size:24px;
+}
+
+body.texto-grande .avisoActualizacion p{
+    font-size:18px;
+    line-height:1.6;
+}
+
+
+/* POPUP DEL MAPA */
+
+body.texto-grande .popup-titulo{
+    font-size:24px;
+    line-height:1.2;
+}
+
+body.texto-grande .popup-provincia{
+    font-size:17px;
+}
+
+body.texto-grande .popup-numero{
+    font-size:30px;
+}
+
+body.texto-grande .popup-card small{
+    font-size:15px;
+}
+
+body.texto-grande .popup-numen{
+    font-size:18px;
+    line-height:1.5;
+}
+
+body.texto-grande .popup-subtitulo{
+    font-size:16px;
+}
+
+body.texto-grande .popup-ficha{
+    font-size:20px;
+    padding:13px;
+}
+
+
+/* PIE DE PÁGINA */
+
+body.texto-grande .footerContenido h3{
+    font-size:2.3rem;
+}
+
+body.texto-grande .footerContenido p{
+    font-size:18px;
+}
+
+body.texto-grande .footerContenido a{
+    font-size:18px;
+}
+
+/* ======================================
+   A+ — ELEMENTOS QUE FALTABAN
+====================================== */
+
+
+/* TÍTULO Y TEXTO DEL PANEL DE RESULTADOS */
+
+body.texto-grande #panelResultados h3{
+    font-size:28px !important;
+    line-height:1.2;
+}
+
+body.texto-grande #panelResultados p{
+    font-size:22px !important;
+    line-height:1.5;
+}
+
+
+/* TARJETAS DE FICHA */
+
+body.texto-grande .tarjetaAccion{
+    min-height:145px;
+    height:auto;
+}
+
+body.texto-grande .tarjetaAccion .accionTitulo{
+    font-size:30px !important;
+}
+
+body.texto-grande .tarjetaAccion .accionSubtitulo{
+    font-size:40px !important;
+    line-height:1.2;
+}
+
+
+/* ======================================
+   A+ — MODALES
+====================================== */
+
+body.texto-grande .modalContenido{
+    width:min(92vw,560px);
+    padding:20px;
+}
+
+body.texto-grande .modalTitulo{
+    gap:20px;
+}
+
+body.texto-grande .modalIcono{
+    width:72px;
+    height:72px;
+}
+
+body.texto-grande .modalTitulo h3{
+    font-size:32px !important;
+    line-height:1.2;
+}
+
+body.texto-grande .modalDescripcion{
+    font-size:20px !important;
+    line-height:1.5;
+}
+
+body.texto-grande .modalContenido input{
+    font-size:19px;
+    padding:16px 18px;
+}
+
+body.texto-grande #listaProvincias,
+body.texto-grande #listaCategorias,
+body.texto-grande #listaBibliografias,
+body.texto-grande #listaNumenes{
+    font-size:18px;
+}
+
+body.texto-grande #listaProvincias label,
+body.texto-grande #listaCategorias label,
+body.texto-grande #listaBibliografias label,
+body.texto-grande #listaNumenes label{
+    font-size:18px !important;
+    line-height:1.4;
+    padding:12px 16px;
+}
+
+body.texto-grande #listaProvincias input,
+body.texto-grande #listaCategorias input,
+body.texto-grande #listaBibliografias input,
+body.texto-grande #listaNumenes input{
+    width:24px;
+    height:24px;
+}
+
+body.texto-grande .modalBotones button{
+    font-size:17px;
+    min-height:44px;
+    height:auto;
+    padding:8px 14px;
+}
+
+
+/* BOTÓN DE CERRAR */
+
+body.texto-grande .cerrarModal{
+    font-size:34px;
+}
+body.texto-grande .modalBotones{
+    display:flex;
+    flex-wrap:nowrap;
+    gap:10px;
+}
+
+body.texto-grande .modalBotones button{
+    flex:1 1 0;
+    width:0;
+    min-width:0;
+    height:48px;
+    padding:8px 10px;
+    font-size:17px;
+}
+
+body.texto-grande #panelResultados h3 small{
+    font-size:22px !important;
+    line-height:1.5;
+}
+body.texto-grande #panelResultados h3 span{
+    font-size:32px !important;
+}
+
+body.texto-grande .accesibilidad{
+    width:48px;
+    height:40px;
+    font-size:30px;
+}
+
+
+/* =========================================================
+   AJUSTES RESPONSIVE MÓVIL — CABECERA, FILTROS Y LEYENDA
+   Se aplican solo al diseño normal; no alteran A+ ni escritorio.
+========================================================= */
+
+@media (max-width:768px){
+
+    /* CABECERA: reducir altura sin quitar idiomas ni accesibilidad */
+    body:not(.texto-grande) header{
+        padding:6px 0 10px;
+    }
+
+    body:not(.texto-grande) .cabecera{
+        min-height:215px;
+        padding:52px 10px 10px;
+    }
+
+    body:not(.texto-grande) .cabeceraIzquierda{
+        gap:5px;
+    }
+
+    body:not(.texto-grande) .logo{
+        width:58px;
+        height:58px;
+    }
+
+    body:not(.texto-grande) header h1{
+        font-size:1.7rem;
+        line-height:1.05;
+    }
+
+    body:not(.texto-grande) header p{
+        font-size:.8rem;
+        line-height:1.25;
+        margin-top:4px;
+    }
+
+    /* CONTROLES SUPERIORES: evitar que se salgan por la derecha */
+    body:not(.texto-grande) #accionesCabecera{
+        top:7px;
+        right:8px;
+        gap:3px;
+    }
+
+    body:not(.texto-grande) #selectorIdioma{
+        gap:2px;
+    }
+
+    body:not(.texto-grande) .idioma{
+        min-width:26px;
+        padding:3px 4px;
+        font-size:12px;
+    }
+
+    body:not(.texto-grande) #selectorIdioma span{
+        font-size:11px;
+    }
+
+    body:not(.texto-grande) .accesibilidad{
+        width:27px;
+        height:22px;
+        font-size:13px;
+    }
+
+    /* FILTROS: mantener las dos columnas y evitar desbordamientos */
+    body:not(.texto-grande) .panel{
+        width:100%;
+        box-sizing:border-box;
+        padding-left:10px;
+        padding-right:10px;
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:10px;
+    }
+
+    body:not(.texto-grande) .selectorCard,
+    body:not(.texto-grande) .tarjetaAccion{
+        width:100%;
+        min-width:0;
+        height:66px;
+        min-height:66px;
+        padding:6px 8px;
+        gap:4px;
+        border-radius:19px;
+        box-sizing:border-box;
+    }
+
+    body:not(.texto-grande) .selectorIcono,
+    body:not(.texto-grande) .accionIcono{
+        width:38px;
+        height:38px;
+        flex:0 0 38px;
+    }
+
+    body:not(.texto-grande) .selectorIcono img,
+    body:not(.texto-grande) .accionIcono img{
+        width:36px;
+        height:36px;
+    }
+
+    body:not(.texto-grande) .selectorTexto,
+    body:not(.texto-grande) .accionTexto{
+        min-width:0;
+        flex:1 1 0;
+        overflow-wrap:normal;
+    }
+
+    body:not(.texto-grande) .selectorTitulo,
+    body:not(.texto-grande) .accionTitulo{
+        font-size:9px;
+        line-height:1.15;
+    }
+
+    body:not(.texto-grande) .selectorResumen,
+    body:not(.texto-grande) .accionSubtitulo{
+        font-size:11px;
+        line-height:1.15;
+        overflow-wrap:anywhere;
+    }
+
+    body:not(.texto-grande) .selectorFlecha,
+    body:not(.texto-grande) .accionFlecha{
+        flex:0 0 auto;
+        font-size:21px;
+        line-height:1;
+    }
+
+    /* LEYENDA: compactar bastante sin cambiar todavía su anclaje Leaflet */
+    body:not(.texto-grande) .info.legend{
+        display:flex;
+        align-items:center;
+        flex-wrap:nowrap;
+        gap:4px;
+        max-width:calc(100vw - 32px);
+        width:max-content;
+        box-sizing:border-box;
+        padding:4px 6px;
+        font-size:9px;
+        line-height:1.1;
+        white-space:nowrap;
+    }
+
+    body:not(.texto-grande) .info.legend h4{
+        margin:0;
+        font-size:10px;
+        line-height:1.1;
+        white-space:nowrap;
+    }
+
+    body:not(.texto-grande) .info.legend div{
+        display:flex;
+        align-items:center;
+        flex-wrap:nowrap;
+        gap:3px;
+        margin:0;
+        white-space:nowrap;
+    }
+
+    body:not(.texto-grande) .info.legend span{
+        width:10px;
+        height:10px;
+        margin-right:2px;
+        flex:0 0 10px;
+    }
+}
+@media (max-width:768px){
+
+    body:not(.texto-grande) .infoFiltros{
+        width:calc(100% - 36px);
+        max-width:900px;
+        box-sizing:border-box;
+        margin:12px auto 16px;
+        padding:9px 14px;
+    }
+
+}
+
+/* ======================================
+   POPUP MUNICIPIOS — MÓVIL
+====================================== */
+
+@media (max-width:768px){
+
+    body:not(.texto-grande) .leaflet-popup-content{
+        width:210px !important;
+        max-width:calc(100vw - 80px) !important;
+        margin:6px !important;
+    }
+
+    body:not(.texto-grande) .leaflet-popup-content-wrapper{
+        padding:2px;
+        border-radius:14px;
+    }
+
+    body:not(.texto-grande) .popup-municipio{
+        width:100%;
+        min-width:0;
+        max-width:100%;
+        box-sizing:border-box;
+    }
+
+    body:not(.texto-grande) .popup-header{
+        gap:6px;
+        margin-bottom:3px;
+    }
+
+    body:not(.texto-grande) .popup-icono{
+        width:30px;
+        height:30px;
+    }
+
+    body:not(.texto-grande) .popup-titulo{
+        font-size:14px;
+        line-height:1.2;
+    }
+
+    body:not(.texto-grande) .popup-provincia{
+        font-size:10px;
+        margin-top:3px;
+    }
+
+    body:not(.texto-grande) .popup-separador{
+        margin:6px 0;
+    }
+
+    body:not(.texto-grande) .popup-estadisticas{
+        gap:4px;
+        margin-bottom:4px;
+    }
+
+    body:not(.texto-grande) .popup-card{
+        padding:5px 3px;
+        gap:3px;
+        border-radius:9px;
+    }
+
+    body:not(.texto-grande) .popup-card-icono{
+        width:22px;
+        height:22px;
+    }
+
+    body:not(.texto-grande) .popup-numero{
+        font-size:16px;
+    }
+
+    body:not(.texto-grande) .popup-card small{
+        font-size:8px;
+        line-height:1.15;
+    }
+
+    body:not(.texto-grande) .popup-ficha{
+        width:95%;
+        margin:5px auto;
+        padding:7px 4px;
+        font-size:12px;
+    }
+
+    body:not(.texto-grande) .popup-subtitulo{
+        margin:6px 0 4px;
+        font-size:8px;
+        line-height:1.2;
+    }
+
+    body:not(.texto-grande) .popup-lista{
+        max-height:50px;
+    }
+
+    body:not(.texto-grande) .popup-numen{
+        padding:6px 8px;
+        font-size:11px;
+    }
+}
+@media (max-width:768px) {
+
+    #botonCentrarMapa {
+        width:22px !important;
+        height:22px !important;
+        min-width:22px !important;
+        min-height:22px !important;
+        padding:3px !important;
+        box-sizing:border-box;
+    }
+
+    #botonCentrarMapa img {
+        width:35px !important;
+        height:35px !important;
+        object-fit:contain;
+    }
+
+    #botonCentrarMapa {
+        line-height:20px;
+    }
+
+}
+
+/* =========================================
+   AJUSTES RESPONSIVE MAPA Y CUADROS
+========================================= */
+
+/* TABLETS: iPad Pro, iPad Air, etc. */
+@media (min-width:769px) and (max-width:1100px){
+
+    #contenedorMapa{
+        width:100%;
+        box-sizing:border-box;
+    }
+
+    #mapa{
+        flex:0 0 auto;
+        width:100%;
+        height:65vh;
+        min-height:400px;
+        box-sizing:border-box;
+    }
+
+    .panel{
+        width:100%;
+        box-sizing:border-box;
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+
+}
+
+/* =========================================
+   TABLETS Y MÓVILES — DISEÑO UNIFICADO
+========================================= */
+
+@media (max-width:1100px){
+
+    /* CONTENEDOR GENERAL */
+
+    #contenedorMapa{
+        width:100%;
+        padding:0 12px 15px;
+        box-sizing:border-box;
+        display:flex;
+        flex-direction:column;
+        gap:16px;
+    }
+
+    /* MAPA */
+
+    #mapa{
+        flex:0 0 auto;
+        width:100%;
+        height:clamp(340px, 45vw, 480px);
+        min-height:340px;
+        max-height:480px;
+        box-sizing:border-box;
+    }
+
+    /* CUADROS DE FILTROS */
+
+    .panel{
+        display:grid;
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        width:100%;
+        max-width:700px;
+        margin:0 auto;
+        padding:10px;
+        gap:10px;
+        box-sizing:border-box;
+    }
+
+    .selectorCard,
+    .tarjetaAccion{
+        width:100%;
+        min-width:0;
+        max-width:none;
+        height:66px;
+        min-height:66px;
+        padding:6px 8px;
+        gap:4px;
+        box-sizing:border-box;
+    }
+
+    /* ICONOS */
+
+    .selectorIcono,
+    .accionIcono{
+        width:38px;
+        height:38px;
+        flex:0 0 38px;
+    }
+
+    .selectorIcono img,
+    .accionIcono img{
+        width:36px;
+        height:36px;
+    }
+
+    /* TEXTO DE LOS CUADROS */
+
+    .selectorTexto,
+    .accionTexto{
+        min-width:0;
+        flex:1 1 0;
+    }
+
+    .selectorTitulo,
+    .accionTitulo{
+        font-size:9px;
+        line-height:1.15;
+    }
+
+    .selectorResumen,
+    .accionSubtitulo{
+        font-size:11px;
+        line-height:1.15;
+        overflow-wrap:anywhere;
+    }
+
+    .selectorFlecha,
+    .accionFlecha{
+        flex:0 0 auto;
+        font-size:21px;
+        line-height:1;
+    }
+
+    /* CUADROS DE FICHAS */
+
+    .explorarBotones{
+        width:100%;
+        max-width:700px;
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:10px;
+    }
+
+    /* PANEL DE RESULTADOS */
+
+    #panelResultados{
+        width:100%;
+        box-sizing:border-box;
+    }
+
+}
+/* =========================================
+   IGUALAR ANCHO DE LOS CUADROS
+========================================= */
+
+@media (max-width:1100px){
+
+    /* Mismo ancho para ambos bloques */
+    .panel,
+    .panelExplorar{
+        width:100%;
+        max-width:700px;
+        margin-left:auto;
+        margin-right:auto;
+        box-sizing:border-box;
+    }
+
+    /* Igualar el espacio interior */
+    .panel{
+        padding:10px;
+    }
+
+    .panelExplorar{
+        padding:10px;
+    }
+
+    .explorarBotones{
+        width:100%;
+        max-width:none;
+        box-sizing:border-box;
+        gap:10px;
+    }
+
+    /* Exactamente las mismas dimensiones */
+    .selectorCard,
+    .tarjetaAccion{
+        width:100%;
+        height:66px;
+        min-height:66px;
+        box-sizing:border-box;
+    }
+
+}
+/* =========================================
+   MEJORAR LEGIBILIDAD DE LOS CUADROS
+========================================= */
+
+@media (max-width:1100px){
+
+    body:not(.texto-grande) .selectorTitulo,
+    body:not(.texto-grande) .accionTitulo{
+        font-size:11px;
+        line-height:1.2;
+    }
+
+    body:not(.texto-grande) .selectorResumen,
+    body:not(.texto-grande) .accionSubtitulo{
+        font-size:13px;
+        line-height:1.25;
+    }
+
+}
+
+/* NUEVA DISTRIBUCIÓN: FILTROS A LA IZQUIERDA, MAPA GRANDE Y RESULTADOS DEBAJO */
+.layoutPrincipal{
+    width:min(1900px,calc(100% - 48px));
+    margin:22px auto 40px;
+    display:grid;
+    grid-template-columns:285px minmax(0,1fr);
+    gap:24px;
+    align-items:start;
+}
+#barraFiltros{
+    min-width:0;background:#fbfaf7;border:1px solid #e8e3d9;border-radius:16px;
+    padding:16px;box-sizing:border-box;box-shadow:0 5px 18px rgba(0,0,0,.045);
+}
+#barraFiltros .panel{
+    display:flex;flex-direction:column;width:100%;max-width:none;padding:0;margin:0;
+    gap:10px;box-sizing:border-box;
+}
+#barraFiltros .selectorCard{width:100%;min-width:0;box-sizing:border-box;}
+#barraFiltros .panelExplorar{width:100%;padding:14px 0 0;justify-content:stretch;box-sizing:border-box;}
+#barraFiltros .explorarBotones{display:flex;flex-direction:column;width:100%;max-width:none;gap:10px;}
+#barraFiltros .tarjetaAccion{width:100%;min-width:0;box-sizing:border-box;padding:12px;}
+#barraFiltros .infoFiltros{margin:14px 0 0;width:100%;box-sizing:border-box;}
+.zonaMapa{min-width:0;display:flex;flex-direction:column;gap:18px;}
+#contenedorMapa{width:100%;max-width:none;display:block;margin:0;}
+#mapa{width:100%;height:min(78vh,900px);min-height:620px;border-radius:16px;}
+#panelResultados{width:100%;max-width:none;box-sizing:border-box;margin:0;}
+#listaMunicipios{height:220px;}
+@media(max-width:1050px){
+ .layoutPrincipal{width:calc(100% - 28px);grid-template-columns:1fr;gap:16px;}
+ #barraFiltros .panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));}
+ #barraFiltros .explorarBotones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));}
+ #mapa{height:65vh;min-height:430px;}
+}
+@media(max-width:600px){
+ .layoutPrincipal{width:calc(100% - 20px);margin-top:12px;}
+ #barraFiltros{padding:12px;}
+ #barraFiltros .panel{grid-template-columns:1fr;}
+ #barraFiltros .explorarBotones{grid-template-columns:1fr;}
+ #mapa{height:58vh;min-height:360px;}
+ #panelResultados{padding:14px;}
+}
+
+
+/* CALENDARIO LATERAL */
+#calendarioLateral{
+    margin-top:20px;
+    padding:17px 15px 16px;
+    background:#fbfaf7;
+    border:1px solid #e8e3d9;
+    border-radius:16px;
+    box-shadow:0 5px 18px rgba(0,0,0,.045);
+    color:#263b30;
+    box-sizing:border-box;
+}
+.calendarioCabecera{
+    display:flex; align-items:center; justify-content:space-between; gap:8px;
+    margin-bottom:15px;
+}
+.calendarioCabecera h2{
+    margin:0; font-family:inherit; font-size:17px; font-weight:700;
+    text-transform:capitalize; color:#214d37;
+}
+.calendarioNavegacion{display:flex; gap:5px;}
+.calendarioNavegacion button{
+    width:29px; height:29px; padding:0; border:1px solid #e1e4dc;
+    border-radius:50%; background:#fff; color:#214d37; font-size:21px;
+    line-height:1; cursor:pointer; transition:background .2s,color .2s;
+}
+.calendarioNavegacion button:hover{background:#214d37;color:#fff;}
+.calendarioDiasSemana,.calendarioDias{
+    display:grid; grid-template-columns:repeat(7,minmax(0,1fr));
+    text-align:center; gap:4px;
+}
+.calendarioDiasSemana{margin-bottom:7px;}
+.calendarioDiasSemana span{
+    font-size:10px; font-weight:700; color:#8a9189; text-transform:uppercase;
+}
+.calendarioDia{
+    aspect-ratio:1/1; display:flex; align-items:center; justify-content:center;
+    border-radius:50%; font-size:12px; color:#39463d;
+}
+.calendarioDia.vacio{visibility:hidden;}
+.calendarioDia.hoy{background:#214d37;color:#fff;font-weight:700;
+    box-shadow:0 2px 7px rgba(33,77,55,.24);}
+@media(max-width:1050px){
+    #calendarioLateral{margin-top:14px;}
+}
+
+
+/* Calendario: semántica visual, contraste y ampliación de texto */
+.calendarioSemana{
+    display:grid;
+    grid-template-columns:repeat(7,minmax(0,1fr));
+    gap:4px;
+}
+.calendarioDiasSemana [role="columnheader"]{
+    font-weight:700;
+}
+#calendarioLateral button:focus-visible{
+    outline:3px solid #a66b00;
+    outline-offset:3px;
+}
+body.alto-contraste #calendarioLateral{
+    background:#fff;
+    color:#000;
+    border:2px solid #000;
+}
+body.alto-contraste #calendarioLateral h2{
+    color:#000;
+}
+body.alto-contraste #calendarioLateral .calendarioDia{
+    color:#000;
+    border:1px solid #000;
+}
+body.alto-contraste #calendarioLateral .calendarioDia.hoy{
+    background:#000;
+    color:#fff;
+    outline:2px solid #000;
+    outline-offset:2px;
+}
+body.alto-contraste #calendarioLateral button{
+    color:#000;
+    background:#fff;
+    border:2px solid #000;
+}
+body.texto-grande #calendarioLateral{
+    font-size:1.2em;
+}
+body.texto-grande #calendarioLateral .calendarioDia,
+body.texto-grande #calendarioLateral .calendarioDiasSemana span{
+    font-size:1.1em;
+    min-height:2em;
+}
+
+
+/* CALENDARIO LATERAL - cuadrícula corregida y mayor legibilidad */
+#calendarioLateral{margin-top:18px;padding:20px 18px 18px;width:100%;box-sizing:border-box;}
+.calendarioCabecera{gap:12px;margin-bottom:18px;}
+.calendarioCabecera h2{font-size:20px;line-height:1.25;}
+.calendarioNavegacion button{width:36px;height:36px;font-size:23px;}
+.calendarioDiasSemana{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:8px;text-align:center;}
+.calendarioDiasSemana span{font-size:12px;line-height:1.5;}
+#calendarioDias{display:flex!important;flex-direction:column;gap:5px;width:100%;}
+#calendarioDias .calendarioSemana{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;width:100%;}
+#calendarioDias .calendarioDia{display:flex;align-items:center;justify-content:center;width:100%;min-width:0;min-height:34px;aspect-ratio:1/1;box-sizing:border-box;font-size:15px;line-height:1;border-radius:50%;}
+#calendarioDias .calendarioDia.hoy{background:#214d37;color:#fff;font-weight:800;outline:2px solid #214d37;outline-offset:2px;}
+.fechasSenaladas{margin-top:14px;padding:18px;background:#fff;border:1px solid #e8e3d9;border-radius:16px;box-shadow:0 5px 18px rgba(0,0,0,.045);color:#263b30;}
+.fechasSenaladas h2{margin:0 0 12px;color:#214d37;font-size:17px;}
+#listaFechasSenaladas{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;}
+#listaFechasSenaladas li{display:flex;align-items:baseline;gap:9px;padding-bottom:9px;border-bottom:1px solid #eeeae2;font-size:14px;line-height:1.4;}
+#listaFechasSenaladas li:last-child{border-bottom:0;padding-bottom:0;}
+#listaFechasSenaladas time{min-width:92px;color:#214d37;font-weight:700;}
+#listaFechasSenaladas .sinFechas{display:block;color:#656b65;}
+body.alto-contraste #calendarioLateral,body.alto-contraste .fechasSenaladas{background:#fff!important;color:#000!important;border:2px solid #000!important;}
+body.alto-contraste .fechasSenaladas h2,body.alto-contraste #listaFechasSenaladas time{color:#000!important;}
+body.alto-contraste #listaFechasSenaladas li{border-color:#000;}
+body.alto-contraste #calendarioDias .calendarioDia.hoy{background:#000!important;color:#fff!important;outline-color:#000;}
+body.texto-grande #calendarioLateral,body.texto-grande .fechasSenaladas{font-size:1.2em;}
+body.texto-grande #calendarioDias .calendarioDia{font-size:1.15em;min-height:40px;}
+@media(max-width:1050px){#calendarioLateral,.fechasSenaladas{margin-top:14px;}}
+
+
+/* =========================================================
+   AJUSTE DE PROPORCIONES V03
+   Filtros más compactos, resultados menos altos y popup equilibrado
+========================================================= */
+
+/* Columna de filtros: reservar espacio para añadir más selectores */
+.layoutPrincipal{
+    grid-template-columns:270px minmax(0,1fr);
+    gap:22px;
+}
+#barraFiltros{
+    padding:13px;
+}
+#barraFiltros .panel{
+    gap:8px;
+}
+#barraFiltros .selectorCard{
+    min-height:58px;
+    height:58px;
+    padding:6px 9px;
+    gap:7px;
+    border-radius:15px;
+}
+#barraFiltros .selectorIcono{
+    width:34px;
+    height:34px;
+    flex:0 0 34px;
+}
+#barraFiltros .selectorIcono img{
+    width:32px;
+    height:32px;
+    object-fit:contain;
+}
+#barraFiltros .selectorTitulo{
+    font-size:10px;
+    line-height:1.15;
+}
+#barraFiltros .selectorResumen{
+    font-size:12px;
+    line-height:1.15;
+}
+#barraFiltros .selectorFlecha{
+    font-size:19px;
+}
+#barraFiltros .panelExplorar{
+    padding-top:10px;
+}
+#barraFiltros .explorarBotones{
+    gap:8px;
+}
+#barraFiltros .tarjetaAccion{
+    height:56px;
+    min-height:56px;
+    padding:6px 9px;
+    gap:7px;
+    border-radius:15px;
+}
+#barraFiltros .accionIcono{
+    width:32px;
+    height:32px;
+    flex:0 0 32px;
+}
+#barraFiltros .accionIcono img{
+    width:30px;
+    height:30px;
+}
+#barraFiltros .accionTitulo{
+    font-size:10px;
+    line-height:1.15;
+}
+#barraFiltros .accionSubtitulo{
+    font-size:11px;
+    line-height:1.15;
+}
+#barraFiltros .infoFiltros{
+    font-size:11px;
+    line-height:1.4;
+    padding:9px 10px;
+}
+
+/* Calendario y fechas: mantenerlos cómodos, con algo más de aire */
+#calendarioLateral{
+    padding:18px 16px 16px;
+}
+#calendarioDias .calendarioDia{
+    min-height:31px;
+    font-size:14px;
+}
+.calendarioDiasSemana{
+    gap:5px;
+}
+#calendarioDias .calendarioSemana{
+    gap:5px;
+}
+.fechasSenaladas{
+    padding:14px 15px;
+}
+.fechasSenaladas h2{
+    font-size:16px;
+    margin-bottom:10px;
+}
+#listaFechasSenaladas{
+    gap:7px;
+}
+#listaFechasSenaladas li{
+    padding-bottom:7px;
+    font-size:13px;
+}
+#listaFechasSenaladas time{
+    min-width:88px;
+}
+
+/* Resultados: tarjetas de resumen más discretas y lista más corta */
+#panelResultados{
+    padding:13px;
+    border-radius:14px;
+}
+#panelResultados .resumen{
+    gap:10px;
+    margin-bottom:13px;
+}
+#panelResultados .tarjeta{
+    min-height:78px;
+    padding:9px 8px;
+    gap:5px;
+    border-radius:10px;
+}
+#panelResultados .tarjetaIcono{
+    width:30px;
+    height:30px;
+}
+#panelResultados .tarjeta span{
+    font-size:18px;
+}
+#panelResultados .tarjeta small{
+    font-size:10px;
+    line-height:1.15;
+}
+#panelResultados h3{
+    margin:10px 0 7px;
+    font-size:18px !important;
+    line-height:1.25;
+}
+#panelResultados h3 span{
+    font-size:18px !important;
+}
+#panelResultados h3 small{
+    font-size:12px !important;
+    line-height:1.35;
+}
+#listaMunicipios{
+    height:145px;
+    max-height:145px;
+    overflow-y:auto;
+    font-size:14px;
+    line-height:1.35;
+}
+#panelResultados #restablecerFiltros{
+    margin-top:10px;
+    min-height:36px;
+    padding:8px 12px;
+    font-size:12px;
+}
+
+/* Popup de municipio: dos tarjetas compactas y sin desbordamientos */
+.leaflet-popup-content-wrapper{
+    border-radius:17px;
+    padding:4px;
+}
+.leaflet-popup-content{
+    width:270px !important;
+    max-width:calc(100vw - 70px) !important;
+    margin:8px !important;
+}
+.popup-municipio{
+    width:100%;
+    min-width:0;
+    max-width:100%;
+    box-sizing:border-box;
+}
+.popup-header{
+    gap:8px;
+    margin-bottom:5px;
+}
+.popup-icono{
+    width:38px;
+    height:38px;
+}
+.popup-titulo{
+    font-size:16px;
+    line-height:1.15;
+}
+.popup-provincia{
+    font-size:11px;
+    margin-top:3px;
+}
+.popup-separador{
+    margin:10px 0;
+}
+.popup-estadisticas{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:6px;
+    margin-bottom:6px;
+}
+.popup-card{
+    min-width:0;
+    box-sizing:border-box;
+    padding:7px 5px;
+    gap:4px;
+    border-radius:11px;
+}
+.popup-card-icono{
+    width:27px;
+    height:27px;
+    flex:0 0 27px;
+}
+.popup-card div{
+    min-width:0;
+    overflow-wrap:anywhere;
+}
+.popup-numero{
+    font-size:19px;
+}
+.popup-card small{
+    font-size:9px;
+    line-height:1.2;
+    overflow-wrap:anywhere;
+}
+.popup-ficha{
+    width:100%;
+    box-sizing:border-box;
+    margin:7px 0;
+    padding:8px 9px;
+    font-size:13px;
+    border-radius:10px;
+}
+.popup-subtitulo{
+    margin:9px 0 6px;
+    font-size:9px;
+    line-height:1.25;
+    letter-spacing:0;
+}
+.popup-lista{
+    max-height:85px;
+    box-sizing:border-box;
+}
+.popup-numen{
+    padding:7px 10px;
+    font-size:12px;
+    overflow-wrap:anywhere;
+}
+
+/* No ampliar de forma desproporcionada el contenido al activar texto grande */
+body.texto-grande #panelResultados h3{
+    font-size:20px !important;
+}
+body.texto-grande #panelResultados h3 span{
+    font-size:20px !important;
+}
+body.texto-grande #panelResultados h3 small{
+    font-size:14px !important;
+}
+body.texto-grande .popup-card small{
+    font-size:10px;
+}
+
+/* Tablet y móvil: conservar la distribución adaptativa existente */
+@media(max-width:1050px){
+    .layoutPrincipal{
+        grid-template-columns:1fr;
+    }
+    #barraFiltros .selectorCard{
+        height:58px;
+        min-height:58px;
+    }
+}
+@media(max-width:600px){
+    #panelResultados .resumen{
+        gap:6px;
+    }
+    #panelResultados .tarjeta{
+        min-height:72px;
+        padding:7px 5px;
+    }
+    #panelResultados .tarjeta small{
+        font-size:9px;
+    }
+    .leaflet-popup-content{
+        width:250px !important;
+        max-width:calc(100vw - 64px) !important;
+    }
+}
+
+
+/* NUEVA DISTRIBUCIÓN: filtros y mapa arriba; calendario y registros abajo */
+.layoutPrincipal{
+    display:grid;
+    grid-template-columns:270px minmax(0,1fr);
+    grid-template-areas:
+        "filtros mapa"
+        "inferior inferior";
+    column-gap:22px;
+    row-gap:20px;
+    align-items:start;
+}
+#barraFiltros{grid-area:filtros;}
+.zonaMapa{grid-area:mapa;min-width:0;}
+.zonaInferior{
+    grid-area:inferior;
+    display:grid;
+    grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr);
+    gap:20px;
+    align-items:start;
+    min-width:0;
+}
+.columnaCalendario{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    min-width:0;
+}
+#calendarioLateral{
+    width:100%;
+    margin:0;
+    padding:20px 22px;
+}
+.fechasSenaladas{width:100%;margin:0;box-sizing:border-box;}
+#panelResultados{
+    width:100%;
+    min-width:0;
+    margin:0;
+    box-sizing:border-box;
+}
+#panelResultados .resumen{
+    grid-template-columns:1fr;
+    gap:8px;
+}
+#panelResultados .tarjeta{
+    min-height:58px;
+    flex-direction:row;
+    justify-content:flex-start;
+    gap:12px;
+    padding:8px 12px;
+}
+#panelResultados .tarjetaIcono{width:28px;height:28px;}
+#panelResultados .tarjeta span{font-size:17px;}
+#panelResultados .tarjeta small{font-size:11px;}
+#listaMunicipios{
+    height:230px;
+    max-height:230px;
+}
+#barraFiltros .infoFiltros{margin-bottom:10px;}
+.accionesFiltros{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    margin:10px 0 14px;
+}
+.accionesFiltros #restablecerFiltros{
+    width:100%;
+    min-height:38px;
+    height:auto;
+    margin:0;
+    padding:9px 10px;
+    font-size:12px;
+}
+.accionesFiltros .tarjetaAccion{
+    width:100%;
+    min-height:54px;
+    height:54px;
+    margin:0;
+    padding:6px 9px;
+}
+.accionesFiltros .accionDesactivada{
+    opacity:.48;
+    cursor:not-allowed;
+    filter:grayscale(.45);
+}
+.accionesFiltros .accionDesactivada:disabled{
+    pointer-events:none;
+}
+@media(max-width:1050px){
+    .layoutPrincipal{
+        grid-template-columns:1fr;
+        grid-template-areas:"filtros" "mapa" "inferior";
+    }
+    .zonaInferior{
+        grid-template-columns:minmax(0,1.3fr) minmax(240px,1fr);
+    }
+}
+@media(max-width:680px){
+    .zonaInferior{grid-template-columns:1fr;}
+    #panelResultados .resumen{grid-template-columns:repeat(3,minmax(0,1fr));}
+    #panelResultados .tarjeta{flex-direction:column;justify-content:center;text-align:center;}
+    #listaMunicipios{height:180px;max-height:180px;}
+}
+
+
+/* MAPA: altura contenida para que no domine toda la página */
+#contenedorMapa{width:100%;min-width:0;}
+#mapa{
+    width:100%;
+    height:clamp(390px,52vh,510px) !important;
+    min-height:390px !important;
+    max-height:510px !important;
+    border-radius:16px;
+}
+@media(max-width:1050px){
+    #mapa{height:clamp(340px,48vh,460px)!important;min-height:340px!important;max-height:460px!important;}
+}
+@media(max-width:600px){
+    #mapa{height:clamp(300px,45vh,400px)!important;min-height:300px!important;max-height:400px!important;}
+}
+/* BOTONES DE DANZAS: atenuados, pero activables para informar */
+.accionesDanzas{display:flex;flex-direction:column;gap:8px;margin:0 0 12px;}
+.accionesDanzas .tarjetaAccion{width:100%;min-height:54px;height:54px;margin:0;box-sizing:border-box;}
+.accionesDanzas .accionDesactivada{opacity:.48;filter:grayscale(.45);cursor:pointer;}
+.accionesDanzas .accionDesactivada:focus-visible{opacity:.82;outline:3px solid #9a6b22;outline-offset:3px;}
+.mensajeProximamente{
+    margin:0 0 12px;padding:10px 12px;border:1px solid #d8c9a7;
+    border-left:4px solid #a77a31;border-radius:9px;background:#fbf6e9;
+    color:#59451f;font-size:12px;line-height:1.45;
+}
+.mensajeProximamente[hidden]{display:none;}
+body.alto-contraste .mensajeProximamente{background:#fff!important;color:#000!important;border:2px solid #000!important;}
+body.alto-contraste .accionesDanzas .accionDesactivada{opacity:.72;filter:none;border:2px dashed #000;}
+
+
+/* REEQUILIBRIO DE LA ZONA INFERIOR: fechas | calendario | registros */
+.zonaInferior{
+    display:grid !important;
+    grid-template-columns: minmax(210px, 240px) minmax(340px, 400px) minmax(300px, 380px) !important;
+    gap:18px !important;
+    align-items:start;
+    justify-content:start;
+}
+.columnaFechas{
+    min-width:0;
+    width:100%;
+}
+.columnaFechas .fechasSenaladas{
+    width:100%;
+    margin:0;
+    padding:16px 15px;
+    box-sizing:border-box;
+}
+.columnaFechas .fechasSenaladas h2{
+    margin:0 0 12px;
+}
+.columnaCalendario{
+    min-width:0;
+    width:100%;
+    display:block;
+}
+#calendarioLateral{
+    width:100%;
+    max-width:400px;
+    min-height:0;
+    height:auto;
+    margin:0;
+    padding:16px 17px 15px;
+    box-sizing:border-box;
+}
+.calendarioCabecera{
+    margin-bottom:12px;
+}
+.calendarioCabecera h2{
+    font-size:18px;
+}
+.calendarioDiasSemana{
+    gap:4px;
+    margin-bottom:5px;
+}
+.calendarioDiasSemana span{
+    font-size:11px;
+}
+#calendarioDias{
+    gap:3px;
+}
+#calendarioDias .calendarioSemana{
+    gap:4px;
+}
+#calendarioDias .calendarioDia{
+    min-height:35px;
+    max-height:40px;
+    aspect-ratio:1 / 1;
+    font-size:13px;
+}
+#calendarioDias .calendarioDia.hoy{
+    outline-offset:1px;
+}
+#panelResultados{
+    width:100%;
+    max-width:380px;
+    min-width:0;
+    margin:0;
+    padding:12px;
+    box-sizing:border-box;
+}
+#panelResultados .resumen{
+    gap:7px;
+    margin-bottom:10px;
+}
+#panelResultados .tarjeta{
+    min-height:58px;
+    padding:7px 6px;
+}
+#panelResultados h3{
+    font-size:16px !important;
+    margin:8px 0 6px;
+}
+#panelResultados h3 span{
+    font-size:16px !important;
+}
+#panelResultados h3 small{
+    font-size:11px !important;
+}
+#listaMunicipios{
+    height:180px;
+    max-height:180px;
+    font-size:13px;
+    line-height:1.35;
+}
+@media(max-width:1100px){
+    .zonaInferior{
+        grid-template-columns:minmax(190px,.8fr) minmax(300px,1.2fr) !important;
+    }
+    #panelResultados{
+        grid-column:1 / -1;
+        max-width:none;
+    }
+}
+@media(max-width:680px){
+    .zonaInferior{
+        grid-template-columns:1fr !important;
+        gap:12px !important;
+    }
+    .columnaFechas,#calendarioLateral,#panelResultados{
+        max-width:none;
+    }
+    #panelResultados{
+        grid-column:auto;
+    }
+}
+
+
+/* MAPA: más grande y proporcionado */
+#contenedorMapa{position:relative;width:100%;min-width:0;}
+#mapa{
+    width:100%;
+    height:clamp(540px,68vh,700px)!important;
+    min-height:540px!important;
+    max-height:700px!important;
+    border-radius:16px;
+}
+@media(max-width:1050px){
+    #mapa{height:clamp(430px,58vh,590px)!important;min-height:430px!important;max-height:590px!important;}
+}
+@media(max-width:600px){
+    #mapa{height:clamp(340px,52vh,480px)!important;min-height:340px!important;max-height:480px!important;}
+}
+
+/* Colocar cada acción de danzas junto a su función equivalente de mitología */
+#abrirDanzas{margin-top:8px;margin-bottom:0;}
+#abrirFichaDanzas{margin-top:8px;margin-bottom:0;}
+#barraFiltros .panel .tarjetaAccion{width:100%;box-sizing:border-box;}
+#barraFiltros .panelExplorar .explorarBotones{display:flex;flex-direction:column;gap:8px;}
+
+/* Aviso flotante: no ocupa espacio en la columna de filtros */
+.mensajeProximamente{
+    position:absolute;z-index:1000;left:16px;bottom:16px;
+    width:min(340px,calc(100% - 32px));display:flex;align-items:flex-start;gap:12px;
+    box-sizing:border-box;padding:12px 12px 12px 14px;
+    border:1px solid #d8c9a7;border-left:4px solid #a77a31;border-radius:12px;
+    background:#fffdf7;color:#59451f;box-shadow:0 6px 24px rgba(0,0,0,.18);
+    font-size:13px;line-height:1.45;
+}
+.mensajeProximamente[hidden]{display:none!important;}
+#textoProximamente{flex:1;min-width:0;}
+#cerrarAvisoProximamente{
+    flex:0 0 26px;width:26px;height:26px;margin:-4px -4px 0 0;
+    border:0;border-radius:50%;background:transparent;color:inherit;
+    font-size:21px;line-height:1;cursor:pointer;
+}
+#cerrarAvisoProximamente:hover,#cerrarAvisoProximamente:focus-visible{
+    background:#efe8d8;outline:2px solid #59451f;outline-offset:1px;
+}
+body.alto-contraste .mensajeProximamente{background:#fff!important;color:#000!important;border:2px solid #000!important;}
+body.alto-contraste #cerrarAvisoProximamente{color:#000!important;border:1px solid #000;}
+
+
+/* Dantza hautatu: tarjeta independiente, alineada con los demás filtros */
+#barraFiltros .panel > #abrirDanzas{
+    display:flex;width:100%;min-width:0;max-width:none;
+    height:58px;min-height:58px;margin:0;padding:6px 12px;
+    box-sizing:border-box;flex:0 0 auto;border-radius:15px;
+}
+#barraFiltros .panel > #abrirDanzas .accionIcono{width:34px;height:34px;flex:0 0 34px;}
+#barraFiltros .panel > #abrirDanzas .accionTexto{flex:1;min-width:0;text-align:center;}
+#barraFiltros .panel > #abrirDanzas .accionTitulo{font-size:12px;line-height:1.2;}
+#barraFiltros .panel > #abrirDanzas .accionSubtitulo{display:none;}
+
+
+/* ESTRUCTURA: eliminar la fila vacía que generaba el gran hueco bajo el mapa.
+   La zona inferior es hermana de .layoutPrincipal, no una fila de su grid. */
+.layoutPrincipal{
+    grid-template-areas:"filtros mapa" !important;
+    grid-template-rows:auto !important;
+    row-gap:0 !important;
+    align-items:stretch !important;
+}
+.zonaMapa{
+    align-self:stretch;
+    min-height:0;
+}
+#contenedorMapa{
+    width:100%;
+    height:auto;
+}
+#mapa{
+    width:100%;
+    height:clamp(620px,78vh,900px) !important;
+    min-height:620px !important;
+    max-height:900px !important;
+}
+.zonaInferior{
+    margin-top:20px !important;
+    grid-area:auto !important;
+}
+@media(max-width:1050px){
+    .layoutPrincipal{
+        grid-template-areas:"filtros" "mapa" !important;
+        grid-template-rows:auto auto !important;
+        row-gap:16px !important;
+    }
+    #mapa{
+        height:clamp(480px,65vh,700px) !important;
+        min-height:480px !important;
+        max-height:700px !important;
+    }
+}
+@media(max-width:600px){
+    #mapa{
+        height:58vh !important;
+        min-height:360px !important;
+        max-height:560px !important;
+    }
+}
+
+/* Iconos de danzas y fichas, con el mismo tamaño que el resto de acciones */
+#abrirDanzas .accionIcono,
+#abrirFichaDanzas .accionIcono{
+    width:34px;
+    height:34px;
+    flex:0 0 34px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+#abrirDanzas .accionIcono img,
+#abrirFichaDanzas .accionIcono img{
+    width:32px;
+    height:32px;
+    object-fit:contain;
+}
+
+/* Las dos funciones de danzas se identifican claramente como no disponibles */
+#abrirDanzas,
+#abrirFichaDanzas{
+    background:#f0f0ee !important;
+    border:1px solid #deded9 !important;
+    color:#858780 !important;
+    opacity:.72 !important;
+    filter:grayscale(1);
+    cursor:pointer;
+    box-shadow:none !important;
+}
+#abrirDanzas .accionTitulo,
+#abrirDanzas .accionSubtitulo,
+#abrirFichaDanzas .accionTitulo,
+#abrirFichaDanzas .accionSubtitulo,
+#abrirDanzas .accionFlecha,
+#abrirFichaDanzas .accionFlecha{
+    color:#858780 !important;
+}
+#abrirDanzas:hover,
+#abrirFichaDanzas:hover{
+    background:#e9e9e6 !important;
+    opacity:.9 !important;
+}
+#abrirDanzas:focus-visible,
+#abrirFichaDanzas:focus-visible{
+    outline:3px solid #9a6b22;
+    outline-offset:2px;
+}
+
+
+/* DISTRIBUCIÓN PRINCIPAL: filtros | registros | mapa */
+.layoutPrincipal{
+    display:grid !important;
+    width:calc(100% - 32px);
+    max-width:1800px;
+    margin:20px auto 0;
+    grid-template-columns:minmax(220px,250px) minmax(330px,390px) minmax(0,1fr) !important;
+    grid-template-areas:"filtros resultados mapa" !important;
+    grid-template-rows:auto !important;
+    column-gap:18px !important;
+    row-gap:18px !important;
+    align-items:start !important;
+}
+#barraFiltros{grid-area:filtros;min-width:0;}
+#panelResultados{
+    grid-area:resultados;
+    display:block;
+    width:100% !important;
+    max-width:none !important;
+    min-width:0;
+    margin:0 !important;
+    box-sizing:border-box;
+    align-self:start;
+}
+.zonaMapa{
+    grid-area:mapa;
+    min-width:0;
+    width:100%;
+    align-self:stretch;
+}
+#contenedorMapa{width:100%;max-width:none;margin:0;}
+#mapa{
+    width:100%;
+    height:clamp(620px,76vh,850px) !important;
+    min-height:620px !important;
+    max-height:850px !important;
+    border-radius:16px;
+}
+#panelResultados .resumen{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:8px;
+}
+#panelResultados .tarjeta{
+    min-width:0;
+    padding:10px 6px;
+}
+#listaMunicipios{
+    height:clamp(300px,55vh,560px);
+    max-height:none;
+    overflow-y:auto;
+}
+.zonaInferior{
+    display:grid !important;
+    grid-template-columns:minmax(230px,280px) minmax(320px,420px) !important;
+    grid-area:auto !important;
+    width:calc(100% - 32px);
+    max-width:1800px;
+    margin:20px auto 30px !important;
+    gap:18px !important;
+    justify-content:start;
+    align-items:start;
+}
+.columnaFechas,.columnaCalendario{min-width:0;width:100%;}
+#calendarioLateral{width:100%;box-sizing:border-box;}
+
+/* Tablet: mantener registros junto al mapa cuando haya espacio */
+@media(max-width:1180px){
+    .layoutPrincipal{
+        grid-template-columns:minmax(200px,230px) minmax(280px,340px) minmax(0,1fr) !important;
+        column-gap:12px !important;
+        width:calc(100% - 24px);
+    }
+    #mapa{height:clamp(520px,68vh,720px) !important;min-height:520px !important;}
+}
+@media(max-width:900px){
+    .layoutPrincipal{
+        grid-template-columns:minmax(210px,250px) minmax(0,1fr) !important;
+        grid-template-areas:"filtros mapa" "resultados mapa" !important;
+        align-items:start !important;
+    }
+    #panelResultados{grid-area:resultados;}
+    .zonaMapa{grid-area:mapa;position:sticky;top:12px;}
+    #mapa{height:72vh !important;min-height:500px !important;}
+    .zonaInferior{
+        grid-template-columns:minmax(220px,1fr) minmax(280px,1.3fr) !important;
+    }
+}
+@media(max-width:680px){
+    .layoutPrincipal{
+        grid-template-columns:1fr !important;
+        grid-template-areas:"filtros" "mapa" "resultados" !important;
+        width:calc(100% - 20px);
+        row-gap:14px !important;
+    }
+    .zonaMapa{position:static;}
+    #mapa{height:58vh !important;min-height:360px !important;max-height:560px !important;}
+    #listaMunicipios{height:240px;}
+    .zonaInferior{
+        width:calc(100% - 20px);
+        grid-template-columns:1fr !important;
+        gap:12px !important;
+    }
+}
+
+
+/* EUSKALATLAS - mapa protagonista arriba; datos y calendario debajo */
+.layoutPrincipal{
+    display:grid !important;
+    grid-template-columns:minmax(230px,260px) minmax(0,1fr) !important;
+    grid-template-areas:"filtros mapa" !important;
+    grid-template-rows:auto !important;
+    width:calc(100% - 28px);
+    max-width:1900px;
+    margin:20px auto 0;
+    column-gap:20px !important;
+    row-gap:0 !important;
+    align-items:start !important;
+}
+#barraFiltros{grid-area:filtros !important;width:100%;min-width:0;}
+.zonaMapa{grid-area:mapa !important;width:100%;min-width:0;align-self:stretch;}
+#contenedorMapa{position:relative;width:100%;height:auto;min-width:0;margin:0;}
+#mapa{
+    width:100%;
+    height:clamp(620px,calc(100vh - 170px),850px) !important;
+    min-height:620px !important;
+    max-height:850px !important;
+    border-radius:16px;
+}
+
+/* Zona inferior: resultados | calendario | fechas señaladas */
+.zonaInferior{
+    display:grid !important;
+    grid-template-columns:minmax(360px,1.25fr) minmax(300px,1fr) minmax(250px,.85fr) !important;
+    grid-template-areas:"resultados calendario fechas" !important;
+    width:calc(100% - 28px);
+    max-width:1900px;
+    margin:20px auto 32px !important;
+    gap:18px !important;
+    align-items:start !important;
+}
+.columnaResultados{grid-area:resultados;min-width:0;width:100%;}
+.columnaCalendario{grid-area:calendario;min-width:0;width:100%;}
+.columnaFechas{grid-area:fechas;min-width:0;width:100%;}
+#panelResultados{
+    display:block;width:100% !important;max-width:none !important;min-width:0;
+    margin:0 !important;padding:14px !important;box-sizing:border-box;
+}
+#panelResultados .resumen{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:8px;margin-bottom:12px;
+}
+#panelResultados .tarjeta{min-width:0;min-height:72px;padding:8px 6px;box-sizing:border-box;}
+#panelResultados .tarjeta small{font-size:10px;line-height:1.2;}
+#panelResultados h3{margin:8px 0 6px;font-size:17px !important;}
+#panelResultados h3 span{font-size:17px !important;}
+#panelResultados h3 small{font-size:11px !important;line-height:1.35;}
+#listaMunicipios{width:100%;height:260px;max-height:260px;overflow-y:auto;font-size:13px;line-height:1.4;}
+#calendarioLateral{width:100%;max-width:none;margin:0;padding:16px;box-sizing:border-box;}
+.columnaFechas .fechasSenaladas{width:100%;margin:0;box-sizing:border-box;}
+
+/* Tablet */
+@media(max-width:1100px){
+    .layoutPrincipal{grid-template-columns:220px minmax(0,1fr) !important;width:calc(100% - 20px);column-gap:14px !important;}
+    #mapa{height:clamp(520px,68vh,720px) !important;min-height:520px !important;}
+    .zonaInferior{
+        grid-template-columns:minmax(300px,1.2fr) minmax(260px,1fr) !important;
+        grid-template-areas:"resultados calendario" "fechas fechas" !important;
+        width:calc(100% - 20px);
+    }
+}
+@media(max-width:700px){
+    .layoutPrincipal{grid-template-columns:1fr !important;grid-template-areas:"filtros" "mapa" !important;row-gap:14px !important;}
+    #mapa{height:58vh !important;min-height:360px !important;max-height:560px !important;}
+    .zonaInferior{
+        grid-template-columns:1fr !important;
+        grid-template-areas:"resultados" "calendario" "fechas" !important;
+        gap:12px !important;
+    }
+    #listaMunicipios{height:220px;max-height:220px;}
+}
+
+
+/* AJUSTE FINO DE LA ZONA INFERIOR Y DEL TAMAÑO DEL MAPA */
+.zonaInferior{
+    grid-template-columns:minmax(440px,1.5fr) minmax(330px,1fr) minmax(270px,.9fr) !important;
+    justify-content:stretch !important;
+    align-items:start !important;
+    gap:18px !important;
+}
+.columnaResultados,
+.columnaCalendario,
+.columnaFechas{
+    justify-self:stretch;
+    align-self:start;
+    width:100%;
+    min-width:0;
+}
+#panelResultados{
+    width:100% !important;
+    max-width:none !important;
+}
+#calendarioLateral{
+    width:100% !important;
+    max-width:none !important;
+    margin-left:0 !important;
+    margin-right:0 !important;
+}
+
+/* Un poco más de altura para que el mapa tenga más presencia */
+#mapa{
+    height:clamp(680px, calc(100vh - 120px), 900px) !important;
+    min-height:680px !important;
+    max-height:900px !important;
+}
+@media(max-width:1100px){
+    .zonaInferior{
+        grid-template-columns:minmax(340px,1.3fr) minmax(290px,1fr) !important;
+        grid-template-areas:"resultados calendario" "fechas fechas" !important;
+    }
+    #mapa{
+        height:clamp(560px,70vh,760px) !important;
+        min-height:560px !important;
+        max-height:760px !important;
+    }
+}
+@media(max-width:700px){
+    .zonaInferior{
+        grid-template-columns:1fr !important;
+        grid-template-areas:"resultados" "calendario" "fechas" !important;
+    }
+    #mapa{
+        height:58vh !important;
+        min-height:360px !important;
+        max-height:560px !important;
+    }
+}
+
+
+/* AJUSTE FINAL DE LA ZONA INFERIOR:
+   más espacio para registros y calendario desplazado hacia la derecha */
+.zonaInferior{
+    display:grid !important;
+    grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr) minmax(0,.7fr) !important;
+    grid-template-areas:"resultados calendario fechas" !important;
+    gap:18px !important;
+    width:calc(100% - 28px) !important;
+    max-width:1900px !important;
+    margin:20px auto 32px !important;
+    align-items:start !important;
+    justify-content:stretch !important;
+}
+.columnaResultados{
+    grid-area:resultados !important;
+    min-width:0;
+    width:100%;
+}
+.columnaCalendario{
+    grid-area:calendario !important;
+    min-width:0;
+    width:100%;
+    justify-self:stretch;
+    margin-left:0 !important;
+}
+.columnaFechas{
+    grid-area:fechas !important;
+    min-width:0;
+    width:100%;
+}
+#panelResultados{
+    width:100% !important;
+    max-width:none !important;
+    box-sizing:border-box;
+}
+#calendarioLateral{
+    width:100% !important;
+    max-width:none !important;
+    margin:0 !important;
+    box-sizing:border-box;
+}
+.columnaFechas .fechasSenaladas{
+    width:100%;
+    box-sizing:border-box;
+}
+
+/* En pantallas estrechas se mantienen dos columnas y luego una */
+@media(max-width:1050px){
+    .zonaInferior{
+        grid-template-columns:minmax(0,1.15fr) minmax(0,.9fr) !important;
+        grid-template-areas:"resultados calendario" "fechas fechas" !important;
+        gap:16px !important;
+    }
+}
+@media(max-width:700px){
+    .zonaInferior{
+        grid-template-columns:minmax(0,1fr) !important;
+        grid-template-areas:"resultados" "calendario" "fechas" !important;
+        gap:12px !important;
+    }
+}
+
+/* Tamaño del mapa: variable principal fácil de localizar y modificar */
+:root{
+    --euskalatlas-map-height: 920px;
+}
+@media(min-width:1051px){
+    #mapa{
+        height:min(var(--euskalatlas-map-height), calc(100vh - 100px)) !important;
+        min-height:700px !important;
+        max-height:920px !important;
+    }
+}
+
+
+
+/* =========================================================
+   DISTRIBUCIÓN DEFINITIVA EUSKALATLAS
+   Filtros a la izquierda + mapa protagonista.
+   Resultados, calendario y fechas debajo, a ancho completo.
+   ========================================================= */
+
+.layoutPrincipal{
+    display:grid !important;
+    grid-template-columns:minmax(230px,260px) minmax(0,1fr) !important;
+    grid-template-areas:"filtros mapa" !important;
+    grid-template-rows:auto !important;
+    width:calc(100% - 32px) !important;
+    max-width:1900px !important;
+    margin:20px auto 0 !important;
+    column-gap:20px !important;
+    row-gap:0 !important;
+    align-items:start !important;
+}
+
+#barraFiltros{
+    grid-area:filtros !important;
+    width:100% !important;
+    min-width:0 !important;
+}
+
+#barraFiltros .panel{
+    display:flex !important;
+    flex-direction:column !important;
+    width:100% !important;
+    max-width:none !important;
+    padding:0 !important;
+    margin:0 !important;
+    gap:10px !important;
+    box-sizing:border-box !important;
+}
+
+#barraFiltros .selectorCard,
+#barraFiltros .panel > .tarjetaAccion{
+    width:100% !important;
+    max-width:none !important;
+    min-width:0 !important;
+    box-sizing:border-box !important;
+}
+
+.zonaMapa{
+    grid-area:mapa !important;
+    width:100% !important;
+    min-width:0 !important;
+    align-self:stretch !important;
+}
+
+#contenedorMapa{
+    position:relative !important;
+    width:100% !important;
+    max-width:none !important;
+    min-width:0 !important;
+    height:auto !important;
+    margin:0 !important;
+}
+
+:root{
+    --euskalatlas-map-height:920px;
+}
+
+#mapa{
+    width:100% !important;
+    height:min(var(--euskalatlas-map-height), calc(100vh - 110px)) !important;
+    min-height:620px !important;
+    max-height:920px !important;
+    border-radius:16px !important;
+}
+
+/* Zona inferior: resultados anchos a la izquierda,
+   calendario en el centro y fechas señaladas a la derecha. */
+.zonaInferior{
+    display:grid !important;
+    grid-template-columns:minmax(360px,1.45fr) minmax(300px,.9fr) minmax(260px,.8fr) !important;
+    grid-template-areas:"resultados calendario fechas" !important;
+    width:calc(100% - 32px) !important;
+    max-width:1900px !important;
+    margin:20px auto 32px !important;
+    padding:0 !important;
+    gap:18px !important;
+    align-items:start !important;
+    justify-content:stretch !important;
+    box-sizing:border-box !important;
+}
+
+.columnaResultados{
+    grid-area:resultados !important;
+    width:100% !important;
+    min-width:0 !important;
+}
+
+.columnaCalendario{
+    grid-area:calendario !important;
+    display:block !important;
+    width:100% !important;
+    min-width:0 !important;
+}
+
+.columnaFechas{
+    grid-area:fechas !important;
+    width:100% !important;
+    min-width:0 !important;
+}
+
+#panelResultados{
+    display:block !important;
+    width:100% !important;
+    max-width:none !important;
+    min-width:0 !important;
+    margin:0 !important;
+    padding:14px !important;
+    box-sizing:border-box !important;
+}
+
+#panelResultados .resumen{
+    display:grid !important;
+    grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+    gap:8px !important;
+    margin:0 0 12px !important;
+}
+
+#panelResultados .tarjeta{
+    min-width:0 !important;
+    min-height:72px !important;
+    padding:8px 6px !important;
+    box-sizing:border-box !important;
+}
+
+#panelResultados .tarjetaIcono{
+    width:28px !important;
+    height:28px !important;
+}
+
+#panelResultados .tarjeta span{
+    font-size:17px !important;
+}
+
+#panelResultados .tarjeta small{
+    font-size:10px !important;
+    line-height:1.2 !important;
+}
+
+#panelResultados h3{
+    margin:8px 0 6px !important;
+    font-size:17px !important;
+}
+
+#panelResultados h3 small{
+    font-size:11px !important;
+    line-height:1.35 !important;
+}
+
+#listaMunicipios{
+    width:100% !important;
+    height:260px !important;
+    max-height:260px !important;
+    overflow-y:auto !important;
+    overflow-x:hidden !important;
+    font-size:13px !important;
+    line-height:1.4 !important;
+}
+
+#calendarioLateral{
+    width:100% !important;
+    max-width:none !important;
+    min-width:0 !important;
+    height:auto !important;
+    margin:0 !important;
+    padding:16px !important;
+    box-sizing:border-box !important;
+}
+
+.columnaFechas .fechasSenaladas{
+    width:100% !important;
+    max-width:none !important;
+    margin:0 !important;
+    box-sizing:border-box !important;
+}
+
+/* Tablet */
+@media(max-width:1050px){
+    .layoutPrincipal{
+        grid-template-columns:minmax(205px,235px) minmax(0,1fr) !important;
+        width:calc(100% - 24px) !important;
+        column-gap:14px !important;
+    }
+    #mapa{
+        height:clamp(500px,65vh,700px) !important;
+        min-height:500px !important;
+    }
+    .zonaInferior{
+        grid-template-columns:minmax(300px,1.15fr) minmax(260px,.9fr) !important;
+        grid-template-areas:"resultados calendario" "fechas fechas" !important;
+        width:calc(100% - 24px) !important;
+    }
+}
+
+/* Móvil */
+@media(max-width:700px){
+    .layoutPrincipal{
+        grid-template-columns:minmax(0,1fr) !important;
+        grid-template-areas:"filtros" "mapa" !important;
+        width:calc(100% - 20px) !important;
+        row-gap:14px !important;
+    }
+    #mapa{
+        height:58vh !important;
+        min-height:360px !important;
+        max-height:560px !important;
+    }
+    .zonaInferior{
+        grid-template-columns:minmax(0,1fr) !important;
+        grid-template-areas:"resultados" "calendario" "fechas" !important;
+        width:calc(100% - 20px) !important;
+        gap:12px !important;
+    }
+    #listaMunicipios{
+        height:220px !important;
+        max-height:220px !important;
+    }
+}
+
+
+/* Filtros simplificados: una sola etiqueta por tarjeta, sin texto repetido. */
+#barraFiltros .selectorTitulo,#barraFiltros .accionTitulo{display:none!important;}
+#barraFiltros .selectorTexto,#barraFiltros .accionTexto{min-width:0;flex:1;display:flex;align-items:center;justify-content:center;}
+#barraFiltros .selectorResumen,#barraFiltros .accionSubtitulo,#barraFiltros .etiquetaIdioma{display:block;width:100%;margin:0;text-align:center;font-size:14px;line-height:1.3;font-weight:500;color:#173c2c;overflow-wrap:anywhere;}
+#barraFiltros .selectorCard,#barraFiltros .tarjetaAccion{min-height:58px;height:auto;padding:8px 12px;}
+#barraFiltros .selectorIcono,#barraFiltros .accionIcono{width:42px;height:42px;flex:0 0 42px;}
+#barraFiltros .selectorIcono img,#barraFiltros .accionIcono img{width:38px;height:38px;}
+
+/* Solo se muestra el texto del idioma activo; idioma.js actualiza html[lang]. */
+.etiquetaIdioma>span[lang]{display:none;}
+html[lang="eu"] .etiquetaIdioma>span[lang="eu"],html[lang="es"] .etiquetaIdioma>span[lang="es"],html[lang="en"] .etiquetaIdioma>span[lang="en"],html[lang="fr"] .etiquetaIdioma>span[lang="fr"]{display:inline;}
+
+/* Aviso discreto y accesible del calendario. */
+.avisoCalendario{margin:12px 0 14px;padding:9px 11px;border:1px solid #e8dfca;border-left:3px solid #b18a43;border-radius:10px;background:#fbf8f0;color:#6b5b3e;font-size:12px;line-height:1.45;text-align:left;}
+body.alto-contraste .avisoCalendario{background:#fff!important;color:#000!important;border:2px solid #000!important;}
+body.texto-grande .avisoCalendario{font-size:1rem;}
+@media(max-width:700px){.avisoCalendario{font-size:12px;margin:9px 0 11px;}}
+
+
+/* Tarjeta de danzas desactivada: mismo fondo y borde que el resto de filtros. */
+#abrirDanzas,
+#abrirDanzas.accionDesactivada{
+    background:#f0f0ee !important;
+    border:1px solid #e6e3dd !important;
+    outline:none;
+    box-shadow:0 2px 8px rgba(30,48,38,.06) !important;
+    filter:grayscale(.7);
+    opacity:.72;
+}
+#abrirDanzas:hover{
+    background:#fff !important;
+    opacity:.82;
+}
+#abrirDanzas:focus-visible{
+    outline:2px solid #9a7a3d !important;
+    outline-offset:2px;
+    box-shadow:none !important;
+}
+
+/* Centrar icono, cifra y etiqueta dentro de cada tarjeta de resumen. */
+#panelResultados .resumen .tarjeta{
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:center !important;
+    justify-content:center !important;
+    text-align:center !important;
+    gap:4px;
+    min-height:82px;
+}
+#panelResultados .resumen .tarjeta > img,
+#panelResultados .resumen .tarjeta .tarjetaIcono{
+    display:block;
+    margin:0 auto 2px !important;
+}
+#panelResultados .resumen .tarjeta > div{
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:center !important;
+    justify-content:center !important;
+    width:100%;
+    text-align:center !important;
+}
+#panelResultados .resumen .tarjeta span,
+#panelResultados .resumen .tarjeta small{
+    display:block;
+    width:100%;
+    text-align:center !important;
+}
+
+/* Pie más compacto, con apartado Guri buruz. */
+footer{
+    margin-top:32px !important;
+    padding:20px 24px 12px !important;
+}
+.footerContenido{
+    max-width:1200px !important;
+    display:grid !important;
+    grid-template-columns:minmax(230px,1fr) minmax(280px,1.4fr) minmax(210px,.9fr) !important;
+    gap:20px 30px !important;
+    align-items:center !important;
+    text-align:left !important;
+}
+.footerMarca{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    min-width:0;
+}
+.footerLogo{
+    width:46px !important;
+    max-height:58px;
+    object-fit:contain;
+    margin:0 !important;
+    flex:0 0 auto;
+}
+.footerContenido h3{
+    font-size:1.35rem !important;
+    line-height:1.15;
+    margin:0 0 4px !important;
+}
+.footerContenido p{
+    font-size:.84rem;
+    line-height:1.45;
+    margin:4px 0 !important;
+}
+.footerSobre h4{
+    font-size:.95rem;
+    margin:0 0 5px;
+    color:#fff;
+}
+.footerSobre p{
+    opacity:.9;
+}
+.footerContacto{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:7px;
+    font-size:.84rem;
+}
+.footerContacto a{
+    color:#fff;
+    text-decoration:none;
+}
+.footerContacto a:hover{
+    color:#d8c17a;
+}
+.footerLinks{
+    display:flex;
+    justify-content:flex-start !important;
+    gap:12px;
+    margin:2px 0 0 !important;
+}
+.footerContenido .copyright{
+    grid-column:1 / -1;
+    width:100%;
+    border-top:1px solid rgba(255,255,255,.2);
+    padding-top:9px;
+    margin:0 !important;
+    text-align:center;
+    font-size:.75rem;
+}
+@media(max-width:760px){
+    footer{padding:18px 16px 10px !important;}
+    .footerContenido{
+        grid-template-columns:1fr !important;
+        gap:14px !important;
+        text-align:center !important;
+    }
+    .footerMarca{justify-content:center;}
+    .footerSobre{text-align:center;}
+    .footerContacto{align-items:center;}
+    .footerLinks{justify-content:center !important;}
+}
+body.texto-grande .footerContenido p,
+body.texto-grande .footerContacto,
+body.texto-grande .footerSobre p{
+    font-size:1rem !important;
+}
+
+
+/* Ajuste visual: reducir el círculo del día actual sin cambiar el tamaño de las celdas. */
+#calendarioDias .calendarioDia.hoy{
+    width:32px !important;
+    height:32px !important;
+    min-height:32px !important;
+    max-height:32px !important;
+    padding:0 !important;
+    margin:auto !important;
+    box-sizing:border-box !important;
+    outline-offset:1px !important;
+}
+#abrirDanzas,
+#abrirDanzas:hover,
+#abrirDanzas:active,
+#abrirDanzas:focus,
+#abrirFichaDanzas,
+#abrirFichaDanzas:hover,
+#abrirFichaDanzas:active,
+#abrirFichaDanzas:focus {
+    background: #f0f0ee !important;
+    border-color: #deded9 !important;
+    color: #858780 !important;
+    opacity: .72 !important;
+    filter: grayscale(1) !important;
+    box-shadow: none !important;
+    cursor: not-allowed !important;
+    transform: none !important;
+}
+
+/* =========================================================
+   RESPONSIVE V02 — TABLETAREN EGITURA + MAPA MUGIKORREAN LEHENIK
+   ========================================================= */
+
+/* Tablet: ia ordenagailuko egitura bera, baina proportzio egokituak. */
+@media (min-width:701px) and (max-width:1050px){
+    .layoutPrincipal{
+        display:grid !important;
+        grid-template-columns:minmax(195px,220px) minmax(0,1fr) !important;
+        grid-template-areas:"filtros mapa" !important;
+        width:calc(100% - 24px) !important;
+        column-gap:14px !important;
+        row-gap:0 !important;
+        align-items:start !important;
+    }
+
+    #barraFiltros{grid-area:filtros !important;min-width:0 !important;}
+    .zonaMapa{grid-area:mapa !important;min-width:0 !important;width:100% !important;}
+    #contenedorMapa{width:100% !important;min-width:0 !important;margin:0 !important;}
+
+    #mapa{
+        width:100% !important;
+        height:clamp(520px,68vh,700px) !important;
+        min-height:520px !important;
+        max-height:700px !important;
+    }
+
+    .zonaInferior{
+        grid-template-columns:minmax(0,1.15fr) minmax(0,.9fr) !important;
+        grid-template-areas:"resultados calendario" "fechas fechas" !important;
+        width:calc(100% - 24px) !important;
+        gap:14px !important;
+    }
+}
+
+/* Móvil: primero se ve el mapa; filtros y datos quedan debajo. */
+@media (max-width:700px){
+    .layoutPrincipal{
+        display:grid !important;
+        grid-template-columns:minmax(0,1fr) !important;
+        grid-template-areas:"mapa" "filtros" !important;
+        width:calc(100% - 20px) !important;
+        row-gap:12px !important;
+        margin-top:12px !important;
+    }
+
+    .zonaMapa{grid-area:mapa !important;min-width:0 !important;}
+    #barraFiltros{grid-area:filtros !important;min-width:0 !important;}
+
+    #contenedorMapa{
+        width:100% !important;
+        min-width:0 !important;
+        margin:0 !important;
+    }
+
+    #mapa{
+        width:100% !important;
+        height:clamp(380px,58vh,560px) !important;
+        min-height:380px !important;
+        max-height:560px !important;
+    }
+
+    .zonaInferior{
+        grid-template-columns:minmax(0,1fr) !important;
+        grid-template-areas:"resultados" "calendario" "fechas" !important;
+        width:calc(100% - 20px) !important;
+        gap:12px !important;
+    }
+}
+
+/* Guri buruz: página editorial y legible en todas las pantallas. */
+.paginaInformativa{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+}
+.paginaInformativa header{
+    position:relative;
+    width:100%;
+    box-sizing:border-box;
+}
+.paginaInformativa .cabecera{
+    min-height:100px;
+}
+.paginaGuriBuruz{
+    width:min(900px,calc(100% - 40px));
+    margin:36px auto 44px;
+    flex:1 0 auto;
+    box-sizing:border-box;
+}
+.contenidoGuriBuruz{
+    background:#fbfaf7;
+    border:1px solid #e8e4dc;
+    border-radius:18px;
+    padding:clamp(24px,4vw,48px);
+    box-sizing:border-box;
+    box-shadow:0 8px 24px rgba(28,48,37,.05);
+}
+.contenidoGuriBuruz h1{
+    margin:0 0 24px;
+    color:#1b4332;
+    font-size:clamp(28px,4vw,38px);
+    line-height:1.2;
+}
+.contenidoGuriBuruz p{
+    margin:0 0 18px;
+    color:#343a35;
+    font-size:15px;
+    line-height:1.8;
+    text-align:justify;
+    text-align-last:left;
+    text-justify:inter-word;
+    hyphens:auto;
+    -webkit-hyphens:auto;
+}
+.contenidoGuriBuruz .lemaGuriBuruz{
+    margin:28px 0;
+    padding:18px 20px;
+    border-left:4px solid #b18a43;
+    border-radius:0 10px 10px 0;
+    background:#f2eee5;
+    color:#214d37;
+    font-weight:600;
+    text-align:left;
+}
+.kontaktuaGuriBuruz{
+    margin-top:30px;
+    padding-top:22px;
+    border-top:1px solid #e3ded4;
+}
+.kontaktuaGuriBuruz h2{
+    margin:0 0 10px;
+    color:#1b4332;
+    font-size:20px;
+}
+.kontaktuaGuriBuruz a{
+    color:#1b4332;
+    font-weight:600;
+    text-decoration:none;
+}
+.kontaktuaGuriBuruz a:hover{text-decoration:underline;}
+.footerPaginaInformativa{
+    margin-top:auto !important;
+}
+/* Contenedor que agrupa filtros y mapa */
+.contenedor-principal {
+    align-items: stretch;
+}
+
+/* Contenedor del mapa */
+#mapa {
+    height: 100%;
+    min-height: 500px;
+}
+@media(max-width:700px){
+    .paginaInformativa .cabecera{
+        min-height:0;
+        padding:16px 12px;
+        flex-direction:column;
+        gap:12px;
+    }
+    .paginaInformativa .cabeceraIzquierda{
+        flex-direction:column;
+        gap:8px;
+        text-align:center;
+    }
+    .paginaInformativa .logo{
+        width:62px;
+        height:62px;
+    }
+    .paginaInformativa header h1{font-size:1.9rem;}
+    .paginaInformativa header p{font-size:.82rem;}
+    .paginaInformativa #accionesCabecera{
+        position:static;
+        align-items:center;
+        flex-direction:row;
+        gap:12px;
+    }
+    .paginaGuriBuruz{
+        width:calc(100% - 24px);
+        margin:18px auto 24px;
+    }
+    .contenidoGuriBuruz{
+        padding:22px 18px;
+        border-radius:14px;
+    }
+    .contenidoGuriBuruz h1{margin-bottom:18px;}
+    .contenidoGuriBuruz p{
+        font-size:14px;
+        line-height:1.7;
+        margin-bottom:15px;
+    }
+}
+
+/* =========================================
+   MODALES COMPACTOS — TABLET Y MÓVIL
+========================================= */
+
+@media (max-width: 1100px) {
+
+    body:not(.texto-grande) .modalContenido {
+        width: min(92vw, 460px);
+        max-height: 78vh;
+        padding: 12px;
+        box-sizing: border-box;
+        border-radius: 18px;
+        overflow: hidden;
+    }
+
+    body:not(.texto-grande) .modalCabecera {
+        margin-bottom: 6px;
+        gap: 8px;
+    }
+
+    body:not(.texto-grande) .modalTitulo {
+        gap: 10px;
+    }
+
+    body:not(.texto-grande) .modalIcono {
+        width: 42px;
+        height: 42px;
+    }
+
+    body:not(.texto-grande) .modalTitulo h3 {
+        font-size: 21px;
+        line-height: 1.2;
+    }
+
+    body:not(.texto-grande) .modalDescripcion {
+        font-size: 12px;
+        line-height: 1.35;
+    }
+
+    body:not(.texto-grande) .cerrarModal {
+        font-size: 24px;
+    }
+
+    body:not(.texto-grande) .modalContenido input {
+        padding: 10px 12px;
+        font-size: 13px;
+        margin-bottom: 8px;
+    }
+
+    body:not(.texto-grande) #listaProvincias,
+    body:not(.texto-grande) #listaCategorias,
+    body:not(.texto-grande) #listaBibliografias,
+    body:not(.texto-grande) #listaNumenes {
+        width: 100%;
+        height: auto;
+        min-height: 90px;
+        max-height: 34vh;
+        flex: 1 1 auto;
+        padding: 6px;
+        box-sizing: border-box;
+    }
+
+    body:not(.texto-grande) #listaProvincias label,
+    body:not(.texto-grande) #listaCategorias label,
+    body:not(.texto-grande) #listaBibliografias label,
+    body:not(.texto-grande) #listaNumenes label {
+        font-size: 13px;
+        padding: 6px 10px;
+        margin: 2px 4px;
+    }
+
+    body:not(.texto-grande) #listaProvincias input,
+    body:not(.texto-grande) #listaCategorias input,
+    body:not(.texto-grande) #listaBibliografias input,
+    body:not(.texto-grande) #listaNumenes input {
+        width: 18px;
+        height: 18px;
+    }
+
+    body:not(.texto-grande) .modalBotones {
+        gap: 6px;
+        margin-top: 6px;
+        padding-top: 6px;
+        flex-wrap: nowrap;
+    }
+
+    body:not(.texto-grande) .modalBotones button {
+        flex: 1;
+        min-width: 0;
+        height: auto;
+        min-height: 34px;
+        padding: 6px 4px;
+        font-size: 11px;
+        border-radius: 12px;
+    }
+}
+
+/* MÓVIL */
+@media (max-width: 600px) {
+
+    body:not(.texto-grande) .modalContenido {
+        width: 92vw;
+        max-height: 76vh;
+        padding: 10px;
+    }
+
+    body:not(.texto-grande) .modalTitulo h3 {
+        font-size: 18px;
+    }
+
+    body:not(.texto-grande) .modalDescripcion {
+        font-size: 11px;
+    }
+
+    body:not(.texto-grande) #listaProvincias,
+    body:not(.texto-grande) #listaCategorias,
+    body:not(.texto-grande) #listaBibliografias,
+    body:not(.texto-grande) #listaNumenes {
+        max-height: 32vh;
+    }
+}
+/* CABECERA GURI BURUZ — MISMO ESTILO QUE LAS FICHAS */
+
+.paginaInformativa .cabecera {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 10px 25px;
+    box-sizing: border-box;
+}
+
+.paginaInformativa .cabeceraIzquierda {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.paginaInformativa #accionesCabecera {
+    position: absolute;
+    top: 18px;
+    right: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+.paginaInformativa .volver {
+    position: static;
+    transform: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: auto;
+    margin: 0;
+}
+
+.paginaInformativa .volver a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.paginaInformativa .volver a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 700px) {
+    .paginaInformativa #accionesCabecera {
+        position: static;
+        align-items: center;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .paginaInformativa .volver {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+}
+
+/* =========================================================
+   AJUSTE ESCRITORIO: MAPA A LA MISMA ALTURA QUE LOS FILTROS
+   El alto de la fila lo determina el panel lateral.
+   Tablet y móvil conservan sus alturas responsive anteriores.
+========================================================= */
+@media (min-width: 1051px) {
+    .layoutPrincipal {
+        align-items: stretch !important;
+        grid-template-rows: auto !important;
+    }
+
+    .zonaMapa {
+        display: flex !important;
+        flex-direction: column !important;
+        align-self: stretch !important;
+        min-height: 0 !important;
+    }
+
+    #contenedorMapa {
+        display: flex !important;
+        flex: 1 1 auto !important;
+        width: 100% !important;
+        height: 100% !important;
+        min-height: 0 !important;
+    }
+
+    #mapa {
+        flex: 1 1 auto !important;
+        width: 100% !important;
+        height: 100% !important;
+        min-height: 0 !important;
+        max-height: none !important;
+    }
+}
+
+
+/* UNIFICAR EL FONDO DE TODA LA COLUMNA DE FILTROS */
+#barraFiltros{
+    background:#ffffff !important;
+    border-color:#e8e3d9 !important;
+    box-shadow:none !important;
+}
+#barraFiltros .panel,
+#barraFiltros .panelExplorar,
+#barraFiltros .explorarBotones{
+    background:transparent !important;
+}
+#barraFiltros .selectorCard,
+#barraFiltros .tarjetaAccion{
+    background:#ffffff !important;
+}
+/* Dantzak conserva su aspecto no disponible sin crear una mancha gris. */
+#barraFiltros #abrirDanzas,
+#barraFiltros #abrirDanzas.accionDesactivada{
+    background:#ffffff !important;
+    border:1px solid #e6e6e6 !important;
+    box-shadow:0 4px 12px rgba(0,0,0,.05) !important;
+    filter:grayscale(.55);
+    opacity:.58;
+}
+#barraFiltros #abrirDanzas:hover{
+    background:#ffffff !important;
+    opacity:.72;
+}
+
+/* Selector de las tres vistas cartográficas */
+.selectorModosMapa{
+    display:flex;
+    flex-direction:column;
+    gap:7px;
+    margin:0 0 12px;
+    width:100%;
+}
+.selectorModosMapa .modoMapa{
+    appearance:none;
+    width:100%;
+    min-height:42px;
+    padding:9px 12px;
+    border:1px solid #e4e0dc;
+    border-radius:14px;
+    background:#fff;
+    color:#29483b;
+    font:500 .84rem/1.3 Montserrat,sans-serif;
+    text-align:left;
+    cursor:pointer;
+    transition:background .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.selectorModosMapa .modoMapa:hover{border-color:#b9c9bf;background:#fbfcfa;}
+.selectorModosMapa .modoMapa.activo{
+    background:#f2eaf8;
+    border-color:#a982c5;
+    color:#563078;
+    box-shadow:inset 3px 0 0 #8051a5;
+}
+.selectorModosMapa .modoMapa:focus-visible{outline:2px solid #8051a5;outline-offset:2px;}
+.selectorModosMapa [lang]{display:none;}
+html[lang="eu"] .selectorModosMapa [lang="eu"],
+html[lang="es"] .selectorModosMapa [lang="es"],
+html[lang="en"] .selectorModosMapa [lang="en"],
+html[lang="fr"] .selectorModosMapa [lang="fr"]{display:inline;}
+@media(max-width:700px){.selectorModosMapa{gap:6px;margin-bottom:10px}.selectorModosMapa .modoMapa{min-height:40px}}
+
+/* Los modos del mapa deben ocultar realmente los filtros que no corresponden. */
+#barraFiltros [hidden], #panelResultados [hidden] { display: none !important; }
+
+
+/* Modal de selección de danzas */
+#listaDanzasFiltro { max-height: min(52vh, 480px); overflow-y: auto; margin: 14px 0; }
+#listaDanzasFiltro > div { padding: 7px 4px; border-bottom: 1px solid #eee9e2; }
+#listaDanzasFiltro label { display: flex; align-items: center; gap: 9px; cursor: pointer; }
+#listaDanzasFiltro input[type="checkbox"] { accent-color: #d97724; }
+#abrirDanzas[hidden], #abrirFichaDanzas[hidden] { display: none !important; }
+
+
+/* Resultados por tipo de patrimonio: columnas independientes en el modo combinado */
+#tarjetaDanzas[hidden], #columnaDanzas[hidden], #columnaSeres[hidden] { display:none !important; }
+#panelResultados .resumen { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+#panelResultados .resumen:has(#tarjetaDanzas:not([hidden])) { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.listadosMunicipios { display:grid; grid-template-columns:minmax(0,1fr); gap:16px; }
+.listadosMunicipios:has(#columnaDanzas:not([hidden])) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.columnaListado { min-width:0; }
+.columnaListado h4 { margin:8px 0 10px; font-size:.95rem; font-weight:600; color:#214d37; }
+#listaMunicipios, #listaMunicipiosDanzas { height:220px; max-height:220px; overflow-y:auto; overscroll-behavior:contain; padding-right:8px; }
+@media(max-width:700px){
+  .listadosMunicipios:has(#columnaDanzas:not([hidden])) { grid-template-columns:minmax(0,1fr); }
+  #panelResultados .resumen:has(#tarjetaDanzas:not([hidden])) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+
+
+/* EuskalAtlas — pausa temporal de la sección de danzas.
+   Se conservan sus archivos y datos; solo se ocultan de la página principal. */
+.selectorModosMapa[hidden],
+#abrirDanzas[hidden],
+#abrirFichaDanzas[hidden],
+#tarjetaDanzas[hidden],
+#columnaDanzas[hidden],
+#modalDanzasFiltro[hidden],
+#avisoDanzasDesactivadas[hidden]{
+    display:none !important;
+}
+/* Al quedar solo mitología, el listado utiliza una única columna. */
+#listadosMunicipios{
+    grid-template-columns:minmax(0,1fr) !important;
+}
+
+
+/* =========================================================
+   PIE DE PÁGINA UNIFICADO — INDEX
+   Logo, identidad y enlaces centrados en una única columna.
+========================================================= */
+footer {
+    width: 100%;
+    margin-top: 40px;
+    padding: 30px 20px;
+    background: #1f4d37;
+    color: #fff;
+}
+footer .footerContenido {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    text-align: center;
+}
+footer .footerLogo {
+    display: block;
+    width: 65px;
+    height: auto;
+    max-width: 65px;
+    max-height: 80px;
+    object-fit: contain;
+    margin: 0 auto 8px;
+}
+footer .footerContenido h3,
+footer .footerContenido p,
+footer .footerContenido a,
+footer .footerLinks,
+footer .copyright {
+    text-align: center;
+}
+footer .footerLinks {
+    justify-content: center;
+    align-items: center;
+    margin: 18px 0 14px;
+}
+
+
+
+/* FOOTER GLOBAL UNIFICADO — mismo contenido y alineación en todas las páginas */
+footer {
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 40px;
+    padding: 30px 20px;
+    background: #1f4d37;
+    color: #fff;
+    text-align: center;
+}
+footer .footerContenido {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    text-align: center;
+}
+footer .footerMarca {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    text-align: center;
+}
+footer .footerLogo {
+    display: block;
+    width: 65px;
+    max-width: 65px;
+    height: auto;
+    max-height: 80px;
+    object-fit: contain;
+    margin: 0 auto 8px;
+}
+footer .footerMarca h3 {
+    margin: 0 0 8px;
+    color: #fff;
+    text-align: center;
+    font-family: 'Cinzel', serif;
+    font-size: 1.9rem;
+}
+footer .footerMarca p {
+    margin: 6px 0;
+    color: #fff;
+    text-align: center;
+    line-height: 1.5;
+}
+footer .footerContacto {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px 24px;
+    margin: 18px 0 14px;
+    text-align: center;
+}
+footer .footerContacto a {
+    color: #fff;
+    text-decoration: none;
+    text-align: center;
+    transition: color .2s ease;
+}
+footer .footerContacto a:hover {
+    color: #d8c17a;
+}
+footer .copyright {
+    margin: 14px 0 0;
+    color: rgba(255,255,255,.65);
+    font-size: .85rem;
+    text-align: center;
+}
+@media (max-width: 700px) {
+    footer { padding: 26px 16px; }
+    footer .footerContacto { flex-direction: column; gap: 10px; }
+}

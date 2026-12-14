@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="eu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Euskal Atlas | Guri buruz</title>
+    <meta name="description" content="Euskal Atlasen jatorria, helburua eta garapena.">
+    <meta name="theme-color" content="#214D37">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/footer.css">
+</head>
+<body class="paginaInformativa">
+<header>
+    <div class="cabecera">
+        <div class="cabeceraIzquierda">
+            <a href="index.html">
+                <img src="imagenes/logo.webp" alt="Logotipo de Euskal Atlas" class="logo">
+            </a>
+            <div class="titulo">
+                <h1>Euskal Atlas</h1>
+                <p data-i18n="subtitulo">Euskal kultur ondarearen atlas digitala</p>
+            </div>
+        </div>
+        <div id="accionesCabecera">
+            <nav class="volver" aria-label="Navegación de la página">
+                <a class="volver-atras" href="index.html" onclick="if (history.length > 1) { history.back(); return false; }">
+                    <span data-i18n="volver">← Itzuli</span>
+                </a>
+                <span aria-hidden="true">|</span>
+                <a class="volver-mapa" href="index.html" data-i18n="volverMapa">Hasiera-orria</a>
+            </nav>
+        </div>
+    </div>
+</header>
+<main class="paginaGuriBuruz">
+    <article class="contenidoGuriBuruz">
+        <h1 data-i18n="guriBuruzTitulo">Euskal Atlasi buruz</h1>
+        <p data-i18n="guriBuruzIntro">Euskal Atlas Euskal Herriko mitologia eta dantzak biltzen dituen atlas digitala da. Herriz herri, mapa interaktibo batean, informazioa arakatu, iragazi eta gurutzatu dezakezu.</p>
+
+        <h2 data-i18n="guriBuruzComoEmpezo">Nola hasi zen</h2>
+        <p data-i18n="guriBuruzP1">Haizea eta Aritz gara. Hainbat urtez euskal mitologiari eta dantzei buruzko informazioa bildu dugu.</p>
+        <p data-i18n="guriBuruzP2">Horrela sortu zen Euskal Atlas: informazio hori lurraldean kokatzeko tresna.</p>
+
+        <h2 data-i18n="guriBuruzTiempoLibre">Aisialdian egindako proiektua</h2>
+        <p data-i18n="guriBuruzP3">Euskal Atlas proiektu independentea da, gure aisialdian egiten duguna.</p>
+
+        <h2 data-i18n="guriBuruzFuentes">Iturriak</h2>
+        <p data-i18n="guriBuruzP4">Informazio guztia bibliografia-lanetatik, ikerketetatik eta dokumentazio espezializatutik dator.</p>
+
+        <h2 data-i18n="guriBuruzColabora">Lagundu iezaguzu</h2>
+        <p data-i18n="guriBuruzP5">Akatsen bat aurkitzen baduzu edo ekarpenen bat egin nahi baduzu, idatzi.</p>
+        <div class="kontaktuaGuriBuruz">
+            <p><strong data-i18n="guriBuruzCorreo">Posta elektronikoa</strong>: <a href="mailto:euskalatlas@gmail.com">euskalatlas@gmail.com</a></p>
+            <p><strong data-i18n="guriBuruzInstagram">Instagram</strong>: <a href="https://www.instagram.com/euskalatlas/" target="_blank" rel="noopener noreferrer">@euskalatlas</a></p>
+        </div>
+        <p class="firmaGuriBuruz"><em>Haizea eta Aritz</em></p>
+    </article>
+</main>
+<footer>
+    <div class="footerContenido">
+        <div class="footerMarca">
+            <img src="imagenes/logo.webp" class="footerLogo" alt="Euskal Atlas">
+            <div>
+                <h3>EUSKAL ATLAS</h3>
+                <p data-i18n="footerDescripcion">Euskal ondare mitologikoaren atlas interaktiboa.</p>
+            </div>
+        </div>
+
+        <nav class="footerContacto" aria-label="Enlaces e información">
+            <a href="guri-buruz.html" data-i18n="guriBuruz">Guri buruz</a>
+            <a href="mailto:euskalatlas@gmail.com">✉ euskalatlas@gmail.com</a>
+            <a href="https://www.instagram.com/euskalatlas/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de EuskalAtlas">Instagram · @euskalatlas</a>
+            <a href="avisolegal.html" data-i18n="avisoLegal">Aviso legal</a>
+        </nav>
+
+        <p class="copyright">© 2026 Euskal Atlas</p>
+    </div>
+</footer>
+<script src="js/idioma.js"></script>
+</body>
+</html>

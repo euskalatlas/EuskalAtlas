@@ -318,38 +318,15 @@ const resultados = mitologia.filter(r =>
                 ${ficha ? `
 
                 <div class="contenidoPrincipal">
+                    <section class="imagen-numen" aria-label="${interfaz[idioma].imagenNumen || "Imagen del ser mitológico"}">
+                        <img
+                            id="imagenNumen"
+                            src="${escaparHTML(nombreImagen)}"
+                            alt="${escaparHTML(ficha.nombre[idioma] || ficha.nombre.es)}"
+                            loading="eager">
+                    </section>
 
-                <section class="bloque bloqueDescripcion">
-
-                    <h3>${interfaz[idioma].descripcion}</h3>
-
-                    <div class="descripcionSuperior">
-
-    <div class="textoDescripcion">
-
-        <p>${escaparHTML(ficha.descripcion[idioma])}</p>
-
-    </div>
-
-    <div class="imagenDescripcion">
-
-        <img
-            id="imagenNumen"
-            
-            src="${escaparHTML(nombreImagen)}"
-
-            class="imagenNumen"
-
-            alt="${escaparHTML(interfaz[idioma].imagenNumenAlt.replace("{nombre}", ficha.nombre[idioma]))}"
-        >
-
-    </div>
-
-    </div>
-
-                </section>
-
-                    <section class="bloque bloqueMapa">
+<section class="bloque bloqueMapa">
 
                         <h3>${interfaz[idioma].mapaDistribucion}</h3>
 
@@ -419,11 +396,8 @@ const resultados = mitologia.filter(r =>
 
             imagen.onerror = function(){
 
-                const descripcion = document.querySelector(".descripcionSuperior");
-
-                this.parentElement.remove();
-
-                descripcion.style.gridTemplateColumns = "1fr";
+                const contenedorImagen = this.closest(".imagen-numen");
+                if (contenedorImagen) contenedorImagen.remove();
 
             };
 

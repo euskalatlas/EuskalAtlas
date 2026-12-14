@@ -265,15 +265,9 @@ document
 .getElementById("abrirBibliografia")
 .addEventListener("click", function(){
 
-    if(!bibliografiaAbiertoAntes){
+actualizarListaBibliografias();
 
-    autoresSeleccionados = [];
-
-    bibliografiaAbiertoAntes = true;
-
-}
-
-    actualizarListaBibliografias();
+    window.EA_modalFiltros?.preparar("bibliografia", "#listaBibliografias", autoresSeleccionados);
 
     modalBibliografia.classList.remove("oculto");
 
@@ -321,7 +315,9 @@ document
     // en los demás filtros
     actualizarListasDependientes();
 
-    actualizarResumenBibliografias();
+    window.EA_modalFiltros?.confirmar("bibliografia");
+
+actualizarResumenBibliografias();
 
     actualizarMapa();
 
