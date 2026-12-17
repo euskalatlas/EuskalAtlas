@@ -51,19 +51,90 @@ body.paginaAvisoLegal {
   color:#777d77; font-size:12px; line-height:1.5;
 }
 .paginaAvisoLegal footer { margin-top:auto; }
+
+/* =========================================
+   AVISO LEGAL — CABECERA Y TEXTO EN MÓVIL
+========================================= */
+
 @media (max-width:760px) {
-  .paginaAvisoLegal .cabecera { width:calc(100% - 28px); padding:14px 0; min-height:0; flex-wrap:wrap; gap:10px; }
-  .paginaAvisoLegal .izquierda { gap:12px; }
-  .paginaAvisoLegal .logo { width:48px; height:62px; }
-  .paginaAvisoLegal header .titulo h1 { font-size:25px; }
-  .paginaAvisoLegal header .titulo p { font-size:11px; }
-  .paginaAvisoLegal .volver { width:100%; justify-content:flex-end; font-size:12px; }
-  .paginaAvisoLegal main.contenido { width:calc(100% - 36px); margin:25px auto 32px; }
-  .paginaAvisoLegal .bloque { margin-bottom:18px; }
-  .paginaAvisoLegal .bloque h2 { font-size:25px; }
-  .paginaAvisoLegal .bloque h3 { font-size:17px; }
-  .paginaAvisoLegal .bloque p { font-size:13px; line-height:1.65; }
+
+    .paginaAvisoLegal .cabecera {
+        width: calc(100% - 24px);
+        min-height: 0;
+        padding: 14px 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .paginaAvisoLegal .izquierda {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .paginaAvisoLegal .logo {
+        width: 48px;
+        height: 62px;
+        flex-shrink: 0;
+    }
+
+    .paginaAvisoLegal header .titulo {
+        text-align: center;
+    }
+
+    .paginaAvisoLegal header .titulo h1 {
+        font-size: 23px;
+        line-height: 1.15;
+        text-align: center;
+    }
+
+    .paginaAvisoLegal header .titulo p {
+        font-size: 11px;
+        line-height: 1.35;
+        text-align: center;
+    }
+
+    .paginaAvisoLegal .volver {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+        font-size: 12px;
+        flex-wrap: wrap;
+    }
+
+    /* CONTENIDO LEGAL */
+
+    .paginaAvisoLegal main.contenido {
+        width: calc(100% - 32px);
+        max-width: 880px;
+        margin: 22px auto 30px;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    .paginaAvisoLegal .bloque h2 {
+        font-size: 24px;
+        line-height: 1.25;
+    }
+
+    .paginaAvisoLegal .bloque h3 {
+        font-size: 16px;
+        line-height: 1.4;
+    }
+
+    .paginaAvisoLegal .bloque p {
+        font-size: 13px;
+        line-height: 1.7;
+        text-align: left;
+        overflow-wrap: anywhere;
+    }
 }
+
 
 
 /* Evita que el logotipo del pie de página se muestre a tamaño natural. */
