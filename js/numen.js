@@ -130,52 +130,42 @@ const resultados = mitologia.filter(r =>
 
     });
 
-   let htmlMunicipios = "";
+   
+let htmlMunicipios = "";
 
-    provinciasOrden.forEach(provincia => {
+provinciasOrden.forEach(provincia => {
+
+    const lista = municipiosPorProvincia[provincia];
+
+    // Si no hay municipios documentados, no mostrar la provincia.
+    if (!lista || lista.size === 0) return;
 
     const nombreProvincia =
         textos[idioma].provinciasTraducidas[provincia] || provincia;
+
+    const municipiosOrdenados = [...lista]
+        .sort((a, b) => a.localeCompare(b, "es"));
 
     htmlMunicipios += `
         <div class="provincia">
             ${escaparHTML(nombreProvincia)}
         </div>
-    `;
 
-    if (!municipiosPorProvincia[provincia]) {
-
-        htmlMunicipios += `
-            <div class="sin-municipios">
-                —
-            </div>
-        `;
-
-        return;
-    }
-
-    const lista = [...municipiosPorProvincia[provincia]]
-        .sort((a, b) => a.localeCompare(b, "es"));
-
-    htmlMunicipios += `
         <div class="lista-municipios">
             <ul>
-
-                ${lista.map(municipio => `
+                ${municipiosOrdenados.map(municipio => `
                     <li>
                         <a class="municipio-link"
                            href="municipio.html?municipio=${encodeURIComponent(municipio)}">
-
                             ${escaparHTML(municipio)}
-
                         </a>
                     </li>
                 `).join("")}
-
             </ul>
         </div>
     `;
 });
+
 
         // ==========================
         // HTML
