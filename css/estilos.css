@@ -10210,3 +10210,52 @@ footer .copyright {
     footer { padding: 26px 16px; }
     footer .footerContacto { flex-direction: column; gap: 10px; }
 }
+
+/* =========================================
+   A+ EN MÓVIL — CORRECCIÓN DE TAMAÑOS
+========================================= */
+
+@media (max-width: 768px) {
+
+    body.texto-grande .selectorCard,
+    body.texto-grande .tarjetaAccion {
+        min-height: 85px !important;
+        height: auto !important;
+        padding: 10px 8px !important;
+        gap: 5px;
+        box-sizing: border-box;
+    }
+
+    body.texto-grande .selectorTitulo,
+    body.texto-grande .accionTitulo {
+        font-size: 14px !important;
+        line-height: 1.2;
+    }
+
+    body.texto-grande .selectorResumen,
+    body.texto-grande .accionSubtitulo {
+        font-size: 18px !important;
+        line-height: 1.25 !important;
+        overflow-wrap: break-word;
+    }
+
+    body.texto-grande .selectorIcono,
+    body.texto-grande .accionIcono {
+        width: 38px;
+        height: 38px;
+        flex: 0 0 38px;
+    }
+
+    body.texto-grande .selectorIcono img,
+    body.texto-grande .accionIcono img {
+        width: 36px;
+        height: 36px;
+    }
+
+    body.texto-grande .selectorFlecha,
+    body.texto-grande .accionFlecha {
+        font-size: 24px;
+        flex-shrink: 0;
+    }
+
+}
