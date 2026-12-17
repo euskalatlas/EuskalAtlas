@@ -131,13 +131,13 @@ const resultados = mitologia.filter(r =>
     });
 
    
+
 let htmlMunicipios = "";
 
 provinciasOrden.forEach(provincia => {
 
     const lista = municipiosPorProvincia[provincia];
 
-    // Si no hay municipios documentados, no mostrar la provincia.
     if (!lista || lista.size === 0) return;
 
     const nombreProvincia =
