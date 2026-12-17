@@ -10259,3 +10259,50 @@ footer .copyright {
     }
 
 }
+
+/* FOOTER — AJUSTE EN MÓVIL */
+@media (max-width: 600px) {
+
+    footer {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 22px 15px;
+        text-align: center;
+    }
+
+    .footerContenido {
+        width: 100%;
+        max-width: 100%;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        box-sizing: border-box;
+    }
+
+    .footerContenido h3,
+    .footerContenido p {
+        width: 100%;
+        text-align: center;
+    }
+
+    .footerLogo {
+        display: block;
+        margin: 0 auto 8px;
+    }
+
+    .footerLinks {
+        width: 100%;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+        margin: 14px 0;
+    }
+
+    .copyright {
+        width: 100%;
+        text-align: center;
+    }
+}
+
