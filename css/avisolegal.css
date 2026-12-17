@@ -109,13 +109,16 @@ body.paginaAvisoLegal {
 
     /* CONTENIDO LEGAL */
 
-    .paginaAvisoLegal main.contenido {
-        width: calc(100% - 32px);
-        max-width: 880px;
-        margin: 22px auto 30px;
-        padding: 0;
-        box-sizing: border-box;
-    }
+    .paginaAvisoLegal .bloque p {
+    margin: 0 0 12px;
+    color: #454b46;
+    font-size: 14px;
+    line-height: 1.75;
+    text-align: justify;
+    overflow-wrap: break-word;
+    word-break: normal;
+    hyphens: auto;
+}
 
     .paginaAvisoLegal .bloque h2 {
         font-size: 24px;
