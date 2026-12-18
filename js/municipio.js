@@ -123,10 +123,6 @@ function pintarFichaMunicipio(contenido, registrosMitologia, registrosDantzak) {
         </div>
       </div>
     `;
-
-    if (typeof gtag === "function") {
-        gtag("event", "abrir_municipio", {municipio_nombre:municipio, municipio_provincia:provincia, idioma:idioma});
-    }
 }
 
 window.cargarMunicipio = cargarMunicipioCompleto;
