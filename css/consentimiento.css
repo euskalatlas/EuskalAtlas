@@ -1,0 +1,244 @@
+
+/* =========================================
+   AVISO DE CONSENTIMIENTO - EUSKALATLAS
+   ========================================= */
+
+#ea-consent-container {
+    font-family: inherit;
+}
+
+/* Panel principal */
+
+.ea-consent-panel {
+    position: fixed;
+    z-index: 99999;
+    left: 24px;
+    bottom: 24px;
+    width: min(460px, calc(100vw - 48px));
+    box-sizing: border-box;
+    padding: 26px 28px;
+    background: #ffffff;
+    color: #333333;
+    border: 1px solid #e6e1e4;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.16);
+    animation: ea-consent-appear 0.25s ease-out;
+}
+
+.ea-consent-panel[hidden],
+.ea-consent-change[hidden] {
+    display: none !important;
+}
+
+.ea-consent-panel h2 {
+    margin: 0 0 12px;
+    color: #333333;
+    font-size: 19px;
+    line-height: 1.35;
+    font-weight: 600;
+}
+
+.ea-consent-panel p {
+    margin: 0 0 20px;
+    color: #666666;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Botones */
+
+.ea-consent-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 9px;
+}
+
+.ea-consent-button {
+    min-height: 40px;
+    padding: 10px 16px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.ea-consent-primary {
+    background: #344f68;
+    color: #ffffff;
+}
+
+.ea-consent-primary:hover {
+    background: #263d53;
+}
+
+.ea-consent-secondary {
+    background: #f3f3f3;
+    color: #333333;
+    border-color: #dddddd;
+}
+
+.ea-consent-secondary:hover {
+    background: #e8e8e8;
+}
+
+.ea-consent-link {
+    padding: 8px 4px;
+    border: none;
+    background: transparent;
+    color: #344f68;
+    font-family: inherit;
+    font-size: 13px;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.ea-consent-button:focus-visible,
+.ea-consent-link:focus-visible,
+.ea-consent-change:focus-visible {
+    outline: 2px solid #344f68;
+    outline-offset: 3px;
+}
+
+/* Configuración de preferencias */
+
+.ea-consent-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 16px 0;
+    margin-bottom: 18px;
+    border-top: 1px solid #eeeeee;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.ea-consent-option strong {
+    display: block;
+    margin-bottom: 5px;
+    color: #333333;
+    font-size: 14px;
+}
+
+.ea-consent-option p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* Interruptor */
+
+.ea-consent-switch {
+    position: relative;
+    display: inline-block;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 24px;
+}
+
+.ea-consent-switch input {
+    width: 0;
+    height: 0;
+    opacity: 0;
+}
+
+.ea-consent-slider {
+    position: absolute;
+    inset: 0;
+    background: #cccccc;
+    border-radius: 24px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.ea-consent-slider::before {
+    content: "";
+    position: absolute;
+    left: 3px;
+    bottom: 3px;
+    width: 18px;
+    height: 18px;
+    background: #ffffff;
+    border-radius: 50%;
+    transition: transform 0.2s ease;
+}
+
+.ea-consent-switch input:checked + .ea-consent-slider {
+    background: #344f68;
+}
+
+.ea-consent-switch input:checked + .ea-consent-slider::before {
+    transform: translateX(20px);
+}
+
+.ea-consent-switch input:focus-visible + .ea-consent-slider {
+    outline: 2px solid #344f68;
+    outline-offset: 3px;
+}
+
+/* Acceso permanente a la configuración */
+
+.ea-consent-change {
+    position: fixed;
+    z-index: 99998;
+    left: 16px;
+    bottom: 14px;
+    padding: 8px 12px;
+    border: 1px solid #dddddd;
+    border-radius: 5px;
+    background: #ffffff;
+    color: #555555;
+    font-family: inherit;
+    font-size: 11px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.ea-consent-change:hover {
+    background: #f3f3f3;
+}
+
+/* Animación */
+
+@keyframes ea-consent-appear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Móviles */
+
+@media (max-width: 600px) {
+    .ea-consent-panel {
+        left: 12px;
+        bottom: 12px;
+        width: calc(100vw - 24px);
+        padding: 22px 20px;
+    }
+
+    .ea-consent-panel h2 {
+        font-size: 17px;
+    }
+
+    .ea-consent-actions {
+        align-items: stretch;
+    }
+
+    .ea-consent-button {
+        flex: 1 1 auto;
+    }
+
+    .ea-consent-link {
+        width: 100%;
+        text-align: center;
+    }
+}
