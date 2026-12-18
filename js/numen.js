@@ -364,15 +364,7 @@ provinciasOrden.forEach(provincia => {
 
         `;
         if(ficha){
-            if (typeof gtag === "function") {
-                console.log("ENVIANDO EVENTO", ficha.nombre.es);
-                gtag("event", "abrir_numen", {
-                    numen_nombre: ficha.nombre.es,
-                    numen_categoria: ficha.categoria.es,
-                    idioma: idioma
-                });
-
-            }
+        
             crearMapaNumen(municipios);
             const imagen = document.getElementById("imagenNumen");
 
